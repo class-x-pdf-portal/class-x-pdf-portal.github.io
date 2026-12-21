@@ -195,7 +195,7 @@ async function openViewer(file,name){
   if(token!==viewerToken)return;
   box.innerHTML="";
   const fr=document.createElement("iframe");
-  fr.src=file;fr.style.cssText="width:100%;height:100%;border:0;background:#fff";
+  fr.src="https://docs.google.com/viewer?url="+encodeURIComponent(file)+"&embedded=true";fr.style.cssText="width:100%;height:100%;border:0;background:#fff";
   box.appendChild(fr);
  }
 }
