@@ -222,7 +222,7 @@ function curSubjects(){return engMode?ENG_SUBJECTS:SUBJECTS}
 const HIDE_ONE=["bongaigaon_top15_arabic_translations.pdf", "hslc_examination_2027_programme_clean_text-v2.pdf", "2nd_unit_test_syllabus_science.pdf", "bongaigaon_2nd_unit_test_2026_27_programme.pdf", "maths_ch1_real_numbers_assamese.pdf", "maths_ch2_polynomials_assamese.pdf", "maths_ch3_pair_of_linear_equations_assamese.pdf", "science_ch1_chemical_reactions_english_medium.pdf", "maths_ch1_real_numbers_english_medium.pdf", "social_science_history_ch1_english_medium.pdf", "advanced_maths_ch1_english_medium.pdf"];
 let pdfs=[],filter="Maths",engMode=false;
 function isEng(p){return /english|eng[_ ]?medium/i.test(p.name)}
-function mediumPdfs(){return pdfs.filter(p=>engMode?isEng(p):!isEng(p)||p.subject==="English")}
+function mediumPdfs(){return pdfs.filter(p=>p.subject==="English"||(engMode?isEng(p):!isEng(p)))}
 function toggleMedium(){engMode=!engMode;document.getElementById("mediumBtn").textContent=engMode?"Open Assamese Medium":"Open English Medium";document.getElementById("latestTitle").textContent=engMode?"English Medium PDFs":"Latest PDFs";filter="Maths";show("home");render()}
 const SB_URL="https://nltftrmuowpassjohnke.supabase.co",SB_KEY="sb_publishable_SO2DDFqXZRWQVi-kfkQmTQ_urGCaeIA";
 fetch(SB_URL+"/rest/v1/pdfs?select=*&order=id.desc",{headers:{apikey:SB_KEY,Authorization:"Bearer "+SB_KEY}})
