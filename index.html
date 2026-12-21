@@ -224,7 +224,7 @@ const HIDE_ONE=["bongaigaon_top15_arabic_translations.pdf", "hslc_examination_20
 let pdfs=[],filter="All",engMode=false;
 function isEng(p){return /english|eng[_ ]?medium/i.test(p.name)}
 function mediumPdfs(){return pdfs.filter(p=>p.subject==="English"||(engMode?isEng(p):!isEng(p)))}
-function toggleMedium(){engMode=!engMode;document.getElementById("mediumBtn").textContent=engMode?"Open Assamese Medium":"Open English Medium";document.getElementById("latestTitle").textContent=engMode?"English Medium PDFs":"Latest PDFs";filter="All";show("home");render()}
+function toggleMedium(){engMode=!engMode;document.getElementById("mediumBtn").innerHTML=(engMode?"Open Assamese Medium":"Open English Medium")+" &nbsp;&gt;";document.getElementById("latestTitle").textContent=engMode?"English Medium PDFs":"Latest PDFs";filter="All";show("home");render()}
 const SB_URL="https://nltftrmuowpassjohnke.supabase.co",SB_KEY="sb_publishable_SO2DDFqXZRWQVi-kfkQmTQ_urGCaeIA";
 fetch(SB_URL+"/rest/v1/pdfs?select=*&order=id.desc",{headers:{apikey:SB_KEY,Authorization:"Bearer "+SB_KEY}})
 .then(r=>r.json()).then(d=>{pdfs=d.filter(x=>x.type!=="visit").map(x=>({name:x.name,subject:x.subject,type:x.type,size:x.size,file:x.file_url}));
@@ -294,7 +294,7 @@ function render(){
  document.getElementById("mcqGrid").innerHTML=mcq.length?mcq.map(card).join(""):"<p>No MCQ uploaded yet.</p>";
  document.getElementById("subjectCards").innerHTML=curSubjects().map(s=>{
   const n=mp.filter(p=>s==="Eng Advanced Math"?/advanced/i.test(p.name):p.subject===s&&!/advanced/i.test(p.name)).length;
-  const ic=p=>`<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;const icons={"Maths":'\u221ax',"Science":ic('<path d="M10 3h4M11 3v6l-5 9a2 2 0 0 0 2 3h8a2 2 0 0 0 2-3l-5-9V3"/>'),"Social Science":ic('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>'),"English":ic('<path d="M12 6c-2-2-6-2-8-1v14c2-1 6-1 8 1 2-2 6-2 8-1V5c-2-1-6-1-8 1zM12 6v14"/>'),"Elective":ic('<path d="M8 6h13M8 12h13M8 18h13M4 6h.01M4 12h.01M4 18h.01"/>'),"Assamese":"\u0985","Eng Advanced Math":ic('<path d="M18 5H8l6 7-6 7h10"/>')};return `<div class="subject ${filter===s?"active":""}" onclick="setFilter('${s}')"><span style="font-size:20px;line-height:1.2">${icons[s]||""}</span><b>${s}</b></div>`}).join("");
+  const ic=p=>`<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;const icons={"Maths":'\u221ax',"Science":ic('<path d="M10 3h4M11 3v6l-5 9a2 2 0 0 0 2 3h8a2 2 0 0 0 2-3l-5-9V3"/>'),"Social Science":ic('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>'),"English":ic('<path d="M12 6c-2-2-6-2-8-1v14c2-1 6-1 8 1 2-2 6-2 8-1V5c-2-1-6-1-8 1zM12 6v14"/>'),"Elective":ic('<path d="M8 6h13M8 12h13M8 18h13M4 6h.01M4 12h.01M4 18h.01"/>'),"Assamese":"\u0985","Eng Advanced Math":"\u221ax+"};return `<div class="subject ${filter===s?"active":""}" onclick="setFilter('${s}')"><span style="font-size:20px;line-height:1.2">${icons[s]||""}</span><b>${s}</b></div>`}).join("");
  document.getElementById("sideSubjects").innerHTML=curSubjects().map(s=>`<a onclick="setFilter('${s}')">${s}</a>`).join("");
  
 }
