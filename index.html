@@ -301,7 +301,7 @@ function detect(input){
   const type=(name.includes("pyq")||name.includes("previous")||name.includes("question paper"))?"PYQ":"Notes";
   const div=document.createElement("div");div.className="card";div.id="card-"+id;div.style.marginTop="14px";
   div.innerHTML=`
-   <button onclick="cancelPending('${id}')" style="position:absolute;top:10px;right:10px;width:32px;height:32px;border-radius:50%;border:2px solid #000;background:#fff;font-size:16px;font-weight:700;cursor:pointer;line-height:1">X</button>
+   <button onclick="cancelPending('${id}')" style="position:absolute;top:8px;right:10px;width:32px;height:32px;border:none;background:transparent;color:#d00;font-size:22px;font-weight:700;cursor:pointer;line-height:1">X</button>
    <div class="tag">AI DETECTED</div><h4 style="padding-right:36px">${esc(f.name)}</h4>
    <p>Size: ${(f.size/1048576).toFixed(2)} MB</p>
    <div style="background:#eee;border-radius:99px;height:14px;overflow:hidden;margin:14px 0 6px"><div id="bar-${id}" style="background:#000;height:100%;width:0%"></div></div>
