@@ -253,6 +253,10 @@ function detect(input){
 }
 function startUpload(id){
  const f=pendingFiles[id];if(!f)return;
+ if(pdfs.some(p=>p.name.toLowerCase()===f.name.toLowerCase())){
+  const ub=document.getElementById("upBtn-"+id);ub.disabled=true;ub.textContent="Already on website";
+  const pct=document.getElementById("pct-"+id);if(pct)pct.textContent="This PDF is already on the website, so it will not be uploaded again.";
+  return;}
  const ub=document.getElementById("upBtn-"+id);ub.disabled=true;ub.textContent="Uploading...";
  const subj=document.getElementById("subj-"+id).value,typ=document.getElementById("type-"+id).value;
  const path=Date.now()+"-"+f.name.replace(/[^a-zA-Z0-9._-]/g,"_");
