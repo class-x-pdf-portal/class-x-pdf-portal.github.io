@@ -106,17 +106,17 @@ section{animation:fadeUp .35s ease both}
 </div>
 
 <div style="display:flex;justify-content:space-between;align-items:center"><h3 id="latestTitle" style="margin-bottom:10px;font-size:15.5px">Latest PDFs</h3></div>
-<div class="grid" id="pdfGrid"></div>
+<div class="grid" id="pdfGrid"></div><button id="dlAll-pdfGrid" onclick="downloadAll('pdfGrid',this)" style="display:none;width:100%;margin:16px 0;padding:16px;border:none;border-radius:18px;background:#000;color:#fff;font-size:16px;font-weight:700;cursor:pointer">Download all PDFs shown on this screen</button>
 
 </section>
-<section id="view-all" style="display:none"><h2>All PDFs</h2><p class="sub">PDFs from all subjects</p><div class="grid" id="allGrid"></div></section>
+<section id="view-all" style="display:none"><h2>All PDFs</h2><p class="sub">PDFs from all subjects</p><div class="grid" id="allGrid"></div><button id="dlAll-allGrid" onclick="downloadAll('allGrid',this)" style="display:none;width:100%;margin:16px 0;padding:16px;border:none;border-radius:18px;background:#000;color:#fff;font-size:16px;font-weight:700;cursor:pointer">Download all PDFs shown on this screen</button></section>
 <section id="view-pyq" style="display:none">
 <h2>PYQ - Previous Year Questions</h2><p class="sub">Question papers from previous years</p>
 
-<div id="pyqSubjects" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px"></div><div class="grid" id="pyqGrid"></div>
+<div id="pyqSubjects" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px"></div><div class="grid" id="pyqGrid"></div><button id="dlAll-pyqGrid" onclick="downloadAll('pyqGrid',this)" style="display:none;width:100%;margin:16px 0;padding:16px;border:none;border-radius:18px;background:#000;color:#fff;font-size:16px;font-weight:700;cursor:pointer">Download all PDFs shown on this screen</button>
 </section>
-<section id="view-essay" style="display:none"><h2>Essay</h2><p class="sub">Essay PDFs</p><div id="essaySubjects" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px"></div><div class="grid" id="essayGrid"></div></section>
-<section id="view-mcq" style="display:none"><h2>MCQ</h2><p class="sub">MCQ practice PDFs</p><div id="mcqSubjects" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px"></div><div class="grid" id="mcqGrid"></div></section>
+<section id="view-essay" style="display:none"><h2>Essay</h2><p class="sub">Essay PDFs</p><div id="essaySubjects" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px"></div><div class="grid" id="essayGrid"></div><button id="dlAll-essayGrid" onclick="downloadAll('essayGrid',this)" style="display:none;width:100%;margin:16px 0;padding:16px;border:none;border-radius:18px;background:#000;color:#fff;font-size:16px;font-weight:700;cursor:pointer">Download all PDFs shown on this screen</button></section>
+<section id="view-mcq" style="display:none"><h2>MCQ</h2><p class="sub">MCQ practice PDFs</p><div id="mcqSubjects" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px"></div><div class="grid" id="mcqGrid"></div><button id="dlAll-mcqGrid" onclick="downloadAll('mcqGrid',this)" style="display:none;width:100%;margin:16px 0;padding:16px;border:none;border-radius:18px;background:#000;color:#fff;font-size:16px;font-weight:700;cursor:pointer">Download all PDFs shown on this screen</button></section>
 <section id="view-upload" style="display:none">
 <h2>Upload PDF</h2><p class="sub">Choose a PDF and AI will automatically detect the subject.</p>
 <div class="drop" onclick="document.getElementById('file').click()">Click here to choose PDFs<input type="file" id="file" accept="application/pdf" multiple hidden onchange="detect(this)"></div>
@@ -283,6 +283,10 @@ function typeChips(t,list){return ["All",...curSubjects()].map(s=>`<button oncli
 function byTypeSubject(list,t){const s=typeSubject[t];return s==="All"?list:list.filter(p=>s==="Eng Advanced Math"?/advanced/i.test(p.name):p.subject===s&&!/advanced/i.test(p.name))}
 
 function serialSort(list){const key=p=>{const n=p.name.replace(/_/g," ");const multi=/all chapters|ch \d+ to \d+|ch \d+ \d+|lesson \d+ to|unit test|important qa|special|ebook|programme|syllabus/i.test(n);const m=n.match(/ch(?:apter)?\s*(\d+)/i)||n.match(/lesson\s*(\d+)/i);const ch=m?parseInt(m[1]):999;const subj=curSubjects().indexOf(/advanced/i.test(n)?"Eng Advanced Math":p.subject);return [multi?1:0,subj<0?99:subj,ch,n]};return [...list].sort((a,b)=>{const ka=key(a),kb=key(b);for(let i=0;i<3;i++)if(ka[i]!==kb[i])return ka[i]-kb[i];return ka[3].localeCompare(kb[3])})}
+
+let currentLists={};
+async function downloadAll(gid,btn){const list=currentLists[gid]||[];if(!list.length)return;btn.disabled=true;const old=btn.textContent;let done=0;for(const p of list){btn.textContent="Downloading "+(++done)+" / "+list.length;await downloadPdf(p.file,p.name,null);await new Promise(r=>setTimeout(r,600))}btn.textContent="All downloaded";setTimeout(()=>{btn.textContent=old;btn.disabled=false},2000)}
+function setDl(gid,list){currentLists[gid]=serialSort(list);const b=document.getElementById("dlAll-"+gid);if(b)b.style.display=list.length?"block":"none"}
 function render(){
  const q=(document.getElementById("search").value||"").trim().toLowerCase();
  const searchedSubject=subjectFromSearch(q);
@@ -290,14 +294,14 @@ function render(){
  const words=q.split(/\s+/).filter(Boolean);
  const mp=mediumPdfs();
  const list=mp.filter(p=>p.type!=="pyq"&&!/essay|mcq|pyq/i.test(p.name)).filter(p=>q?words.every(w=>(p.name+" "+p.subject).toLowerCase().includes(w)):(filter==="All"||(filter==="Eng Advanced Math"?/advanced/i.test(p.name):p.subject===filter&&!/advanced/i.test(p.name))));
- document.getElementById("pdfGrid").innerHTML=list.length?serialSort(list).map(card).join(""):q?"<p style=\"font-size:13.5px;color:#555\">No results found.</p>":"<p style=\"font-size:13.5px;color:#555\">No PDFs yet. Upload to get started.</p>";
- document.getElementById("allGrid").innerHTML=mp.length?serialSort(mp).map(card).join(""):"<p>No PDFs yet.</p>";
+ setDl("pdfGrid",list);document.getElementById("pdfGrid").innerHTML=list.length?serialSort(list).map(card).join(""):q?"<p style=\"font-size:13.5px;color:#555\">No results found.</p>":"<p style=\"font-size:13.5px;color:#555\">No PDFs yet. Upload to get started.</p>";
+ setDl("allGrid",mp);document.getElementById("allGrid").innerHTML=mp.length?serialSort(mp).map(card).join(""):"<p>No PDFs yet.</p>";
  const pyqAll=mp.filter(p=>p.type==="pyq"||/pyq/i.test(p.name));document.getElementById("pyqSubjects").innerHTML=typeChips("pyq",pyqAll);const pyq=byTypeSubject(pyqAll,"pyq");
- document.getElementById("pyqGrid").innerHTML=pyq.length?serialSort(pyq).map(card).join(""):"<p>No PYQ uploaded yet.</p>";
+ setDl("pyqGrid",pyq);document.getElementById("pyqGrid").innerHTML=pyq.length?serialSort(pyq).map(card).join(""):"<p>No PYQ uploaded yet.</p>";
  const essayAll=mp.filter(p=>/essay/i.test(p.name));document.getElementById("essaySubjects").innerHTML=typeChips("essay",essayAll);const essay=byTypeSubject(essayAll,"essay");
- document.getElementById("essayGrid").innerHTML=essay.length?serialSort(essay).map(card).join(""):"<p>No Essay uploaded yet.</p>";
+ setDl("essayGrid",essay);document.getElementById("essayGrid").innerHTML=essay.length?serialSort(essay).map(card).join(""):"<p>No Essay uploaded yet.</p>";
  const mcqAll=mp.filter(p=>/mcq/i.test(p.name));document.getElementById("mcqSubjects").innerHTML=typeChips("mcq",mcqAll);const mcq=byTypeSubject(mcqAll,"mcq");
- document.getElementById("mcqGrid").innerHTML=mcq.length?serialSort(mcq).map(card).join(""):"<p>No MCQ uploaded yet.</p>";
+ setDl("mcqGrid",mcq);document.getElementById("mcqGrid").innerHTML=mcq.length?serialSort(mcq).map(card).join(""):"<p>No MCQ uploaded yet.</p>";
  document.getElementById("subjectCards").innerHTML=curSubjects().map(s=>{
   const n=mp.filter(p=>s==="Eng Advanced Math"?/advanced/i.test(p.name):p.subject===s&&!/advanced/i.test(p.name)).length;
   const ic=p=>`<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;const icons={"Maths":'\u221ax',"Science":ic('<path d="M10 3h4M11 3v6l-5 9a2 2 0 0 0 2 3h8a2 2 0 0 0 2-3l-5-9V3"/>'),"Social Science":ic('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>'),"English":ic('<path d="M12 6c-2-2-6-2-8-1v14c2-1 6-1 8 1 2-2 6-2 8-1V5c-2-1-6-1-8 1zM12 6v14"/>'),"Elective":ic('<path d="M8 6h13M8 12h13M8 18h13M4 6h.01M4 12h.01M4 18h.01"/>'),"Assamese":"\u0985","Eng Advanced Math":"\u221ax+"};return `<div class="subject ${filter===s?"active":""}" onclick="setFilter('${s}')"><span style="font-size:20px;line-height:1.2">${icons[s]||""}</span><b>${s}</b></div>`}).join("");
