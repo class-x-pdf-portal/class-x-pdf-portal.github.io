@@ -59,6 +59,9 @@ h2{font-size:22px;margin-bottom:5px}.sub{color:#555;margin-bottom:14px;font-size
 @keyframes popIn{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:scale(1)}}
 @keyframes viewerPop{from{opacity:0;transform:scale(.85) translateY(30px)}to{opacity:1;transform:scale(1) translateY(0)}}
 @keyframes fadeBg{from{opacity:0}to{opacity:1}}
+@keyframes viewerClose{from{opacity:1;transform:scale(1)}to{opacity:0;transform:scale(.85) translateY(30px)}}
+#viewer.closing>div{animation:viewerClose .25s ease both}
+#viewer.closing{animation:fadeBg .25s ease reverse both}
 #viewer{animation:fadeBg .25s ease both}
 #viewer>div{animation:viewerPop .35s cubic-bezier(.2,.9,.3,1.2) both}
 section{animation:fadeUp .35s ease both}
@@ -141,7 +144,7 @@ section{animation:fadeUp .35s ease both}
 <div id="viewer" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:100;align-items:center;justify-content:center;padding:54px 8px 8px" onclick="if(event.target===this)closeViewer()">
 <div style="background:#fff;border-radius:16px;width:100%;max-width:900px;height:calc(100dvh - 62px);display:flex;flex-direction:column;overflow:hidden">
 <div style="display:flex;gap:8px;align-items:center;padding:10px;flex-shrink:0;border-bottom:1px solid #e5e5e5">
-<button class="btn" onclick="closeViewer()">Back</button>
+<button class="btn" onclick="closeViewer()">Close</button>
 <b id="viewerName" style="flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"></b>
 <button class="btn" id="viewerDownload">Download</button>
 </div>
@@ -160,7 +163,7 @@ section{animation:fadeUp .35s ease both}
 let viewerToken=0;
 async function openViewer(file,name){
  const token=++viewerToken;
- document.getElementById("viewer").style.display="flex";
+ const vv=document.getElementById("viewer");vv.classList.remove("closing");vv.style.display="flex";
  document.getElementById("viewerName").textContent=name;
  const d=document.getElementById("viewerDownload");d.onclick=()=>downloadPdf(file,name);
  const box=document.getElementById("viewerPages");
@@ -193,7 +196,8 @@ async function openViewer(file,name){
   box.appendChild(fr);
  }
 }
-function closeViewer(){viewerToken++;document.getElementById("viewer").style.display="none";document.getElementById("viewerPages").innerHTML="";document.body.style.overflow=""}
+function closeViewer(){viewerToken++;const v=document.getElementById("viewer");v.classList.add("closing");
+ setTimeout(()=>{v.style.display="none";v.classList.remove("closing");document.getElementById("viewerPages").innerHTML="";document.body.style.overflow=""},240)}
 let pickerTarget=null;
 function openPicker(target,title,options){pickerTarget=target;document.getElementById("pickerTitle").textContent=title;
  const cur=document.getElementById(target).value;
