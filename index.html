@@ -274,7 +274,7 @@ function doSearch(){const q=(document.getElementById("search").value||"").trim()
  document.getElementById("search").blur();}
 let typeSubject={pyq:"All",essay:"All",mcq:"All"};
 function setTypeSubject(t,s){typeSubject[t]=s;render()}
-function typeChips(t,list){const allowed=t==="essay"?["English","Assamese","Elective"]:t==="mcq"?["Maths","Science","Social Science","English","Eng Advanced Math"]:curSubjects();const subs=curSubjects().filter(s=>allowed.includes(s));return ["All",...subs].map(s=>`<button onclick="setTypeSubject('${t}','${s}')" style="padding:8px 14px;border-radius:99px;border:1px solid #000;background:${typeSubject[t]===s?"#000":"#fff"};color:${typeSubject[t]===s?"#fff":"#000"};font-size:13px;cursor:pointer">${s}</button>`).join("")}
+function typeChips(t,list){return ["All",...curSubjects()].map(s=>`<button onclick="setTypeSubject('${t}','${s}')" style="padding:8px 14px;border-radius:99px;border:1px solid #000;background:${typeSubject[t]===s?"#000":"#fff"};color:${typeSubject[t]===s?"#fff":"#000"};font-size:13px;cursor:pointer">${s}</button>`).join("")}
 function byTypeSubject(list,t){const s=typeSubject[t];return s==="All"?list:list.filter(p=>p.subject===s||(s==="Eng Advanced Math"&&/advanced/i.test(p.name)))}
 function render(){
  const q=(document.getElementById("search").value||"").trim().toLowerCase();
