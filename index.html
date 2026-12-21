@@ -57,6 +57,10 @@ h2{font-size:22px;margin-bottom:5px}.sub{color:#555;margin-bottom:14px;font-size
 <style>
 @keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 @keyframes popIn{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:scale(1)}}
+@keyframes viewerPop{from{opacity:0;transform:scale(.85) translateY(30px)}to{opacity:1;transform:scale(1) translateY(0)}}
+@keyframes fadeBg{from{opacity:0}to{opacity:1}}
+#viewer{animation:fadeBg .25s ease both}
+#viewer>div{animation:viewerPop .35s cubic-bezier(.2,.9,.3,1.2) both}
 section{animation:fadeUp .35s ease both}
 .card{animation:fadeUp .4s ease both;transition:transform .2s ease,box-shadow .2s ease}
 .card:hover{transform:translateY(-3px);box-shadow:0 8px 22px rgba(0,0,0,.12)}
