@@ -189,7 +189,7 @@ async function openViewer(file,name){
    if(token!==viewerToken)return;
    const base=page.getViewport({scale:1});
    const width=Math.max(box.clientWidth-16,320);
-   const scale=Math.min((width/base.width)*1.6,2);
+   const scale=Math.max((width/base.width)*2.2,3);
    const vp=page.getViewport({scale});
    const canvas=document.createElement("canvas");
    canvas.width=vp.width;canvas.height=vp.height;
