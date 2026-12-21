@@ -381,11 +381,11 @@ function startUpload(id){
    const item={name:upName,subject:subj,type:typ==="PYQ"?"pyq":"notes",size:(f.size/1048576).toFixed(2)+" MB",file:SB_URL+"/storage/v1/object/public/pdfs/"+encodeURIComponent(path)};
    await fetch(SB_URL+"/rest/v1/pdfs",{method:"POST",headers:{apikey:SB_KEY,Authorization:"Bearer "+SB_KEY,"Content-Type":"application/json"},
     body:JSON.stringify({name:item.name,subject:item.subject,type:item.type,size:item.size,file_url:item.file})});
-   pdfs.unshift(item);filter=subj;delete pendingFiles[id];
+   const keepY=window.scrollY;pdfs.unshift(item);delete pendingFiles[id];
    document.getElementById("card-"+id).remove();
    const below=document.getElementById("uploadedBelow");
    if(!below.dataset.has){below.innerHTML="";below.dataset.has="1"}
-   below.insertAdjacentHTML("afterbegin",card(item));render();
+   below.insertAdjacentHTML("afterbegin",card(item));render();window.scrollTo(0,keepY);
   }else{ub.disabled=false;ub.textContent="Upload failed, try again"}
  };
  xhr.onerror=()=>{ub.disabled=false;ub.textContent="Upload failed, try again"};
