@@ -26,8 +26,8 @@ h2{font-size:22px;margin-bottom:5px}.sub{color:#555;margin-bottom:14px;font-size
 .card h4{margin:10px 0 6px;font-size:16px;word-break:break-word}
 .card p{color:#666;font-size:13px;margin-bottom:14px}
 .card a{display:inline-block;background:#000;color:#fff;text-decoration:none;padding:9px 16px;border-radius:8px}
-.card .actions{display:flex;gap:8px;margin-top:10px}
-.card .actions .btn{flex:1;min-width:0;padding:9px 2px;font-size:12.5px;text-align:center;white-space:nowrap;overflow:hidden}
+.card .actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:auto;padding-top:12px}.grid{align-items:stretch}
+.card .actions .btn{min-width:0;height:40px;padding:0 2px;font-size:12px;text-align:center;white-space:nowrap;overflow:hidden;display:flex;align-items:center;justify-content:center;box-sizing:border-box}
 .subjects{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;margin-bottom:18px}
 .subject{border:1px solid #e5e5e5;border-radius:10px;padding:8px 2px;cursor:pointer;text-align:center;min-width:0;display:flex;flex-direction:column;justify-content:center;min-height:50px;overflow:hidden}
 .subject:hover{border-color:#000}.subject.active{background:#000;color:#fff}.subject.active span{color:#ccc}.subject b{display:block;font-size:12px;margin-bottom:3px;line-height:1.2;overflow-wrap:anywhere}.subject span{color:#666;font-size:10px;white-space:nowrap}
