@@ -169,6 +169,7 @@ section{animation:fadeUp .35s ease both}
 </div>
 <script>
 let viewerToken=0;
+try{const _sp=new URLSearchParams(location.search).get("pdf");if(_sp){document.getElementById("viewer").style.display="flex";document.getElementById("viewerName").textContent=_sp.replace(/_/g," ").replace(/\.pdf$/i,"");document.getElementById("viewerPages").innerHTML="<div style='padding:60px 30px;text-align:center'><span style='width:34px;height:34px;border:4px solid #ddd;border-top-color:#000;border-radius:50%;display:inline-block;animation:spin .8s linear infinite'></span><p>Loading PDF...</p></div>";document.body.style.overflow="hidden"}}catch(e){}
 async function openViewer(file,name){
  const token=++viewerToken;
  const vv=document.getElementById("viewer");vv.classList.remove("closing");vv.style.display="flex";
@@ -232,7 +233,7 @@ try{const c=JSON.parse(localStorage.getItem("pdfsCache")||"[]");if(c.length){pdf
 .then(r=>r.json()).then(d=>{pdfs=d.filter(x=>x.type!=="visit").map(x=>({id:x.id,name:x.name,subject:x.subject,type:x.type,size:x.size,file:x.file_url}));
 const seen={};const TEXTBOOK_SIZES={"Textbook_Maths_Assamese.pdf": "487.44 MB", "Textbook_Social_Science_Geography_Assamese.pdf": "321.54 MB", "Textbook_Social_Science_Political_Economics_Assamese.pdf": "119.63 MB", "Textbook_Assamese_Baichitramoy_Axom.pdf": "790.68 MB", "Textbook_Elective_Arabic_Assamese.pdf": "2.45 MB", "Textbook_Maths_English_Medium.pdf": "635.70 MB", "Textbook_Social_Science_Geography_English_Medium.pdf": "39.27 MB", "Textbook_Social_Science_Political_Economics_English_Medium.pdf": "233.02 MB"};pdfs.forEach(p=>{if(TEXTBOOK_SIZES[p.name])p.size=TEXTBOOK_SIZES[p.name]});pdfs.forEach(p=>{if(p.name.toLowerCase().includes("classification of elements"))p.subject="Science"});pdfs=pdfs.filter(p=>![861,862,863,873,874,875,876,877,878,879,880,881,883,884,885,886,888,889,890,891].includes(p.id));pdfs=pdfs.filter(p=>!p.name.toLowerCase().startsWith("textbook_"));pdfs=pdfs.filter(p=>!HIDE_ONE.includes(p.name.toLowerCase()));pdfs=pdfs.filter(p=>{const base=p.name.replace(/-v\d+(\.pdf)$/i,"$1");if(seen[base])return false;seen[base]=1;p.name=base;applyCleanName(p);return true});try{localStorage.setItem("pdfsCache",JSON.stringify(pdfs))}catch(e){}render();
 const shared=new URLSearchParams(location.search).get("pdf");
-if(shared){const p=pdfs.find(x=>x.name===shared);history.replaceState(null,"",location.pathname);if(p)openViewer(p.file,p.name);}
+if(shared){const p=pdfs.find(x=>x.name===shared||x.name.replace(/\.pdf$/i,"")===shared.replace(/\.pdf$/i,""));history.replaceState(null,"",location.pathname);if(p)openViewer(p.file,p.name);else{document.getElementById("viewer").style.display="flex";document.getElementById("viewerName").textContent=shared;document.getElementById("viewerPages").innerHTML="<p style='padding:30px'>Loading PDF...</p>"}}
 }).catch(()=>render());
 let currentView="home";
 function menuOrBack(){if(currentView!=="home"){show("home")}else{toggleMenu()}}
