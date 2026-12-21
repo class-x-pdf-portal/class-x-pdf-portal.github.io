@@ -112,10 +112,10 @@ section{animation:fadeUp .35s ease both}
 <section id="view-pyq" style="display:none">
 <h2>PYQ - Previous Year Questions</h2><p class="sub">Question papers from previous years</p>
 
-<div class="grid" id="pyqGrid"></div>
+<div id="pyqSubjects" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px"></div><div class="grid" id="pyqGrid"></div>
 </section>
-<section id="view-essay" style="display:none"><h2>Essay</h2><p class="sub">Essay PDFs</p><div class="grid" id="essayGrid"></div></section>
-<section id="view-mcq" style="display:none"><h2>MCQ</h2><p class="sub">MCQ practice PDFs</p><div class="grid" id="mcqGrid"></div></section>
+<section id="view-essay" style="display:none"><h2>Essay</h2><p class="sub">Essay PDFs</p><div id="essaySubjects" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px"></div><div class="grid" id="essayGrid"></div></section>
+<section id="view-mcq" style="display:none"><h2>MCQ</h2><p class="sub">MCQ practice PDFs</p><div id="mcqSubjects" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px"></div><div class="grid" id="mcqGrid"></div></section>
 <section id="view-upload" style="display:none">
 <h2>Upload PDF</h2><p class="sub">Choose a PDF and AI will automatically detect the subject.</p>
 <div class="drop" onclick="document.getElementById('file').click()">Click here to choose PDFs<input type="file" id="file" accept="application/pdf" multiple hidden onchange="detect(this)"></div>
@@ -272,6 +272,10 @@ function doSearch(){const q=(document.getElementById("search").value||"").trim()
  if(subj)filter=subj;
  show("home");render();
  document.getElementById("search").blur();}
+let typeSubject={pyq:"All",essay:"All",mcq:"All"};
+function setTypeSubject(t,s){typeSubject[t]=s;render()}
+function typeChips(t){return ["All",...curSubjects()].map(s=>`<button onclick="setTypeSubject('${t}','${s}')" style="padding:8px 14px;border-radius:99px;border:1px solid #000;background:${typeSubject[t]===s?"#000":"#fff"};color:${typeSubject[t]===s?"#fff":"#000"};font-size:13px;cursor:pointer">${s}</button>`).join("")}
+function byTypeSubject(list,t){const s=typeSubject[t];return s==="All"?list:list.filter(p=>p.subject===s||(s==="Eng Advanced Math"&&/advanced/i.test(p.name)))}
 function render(){
  const q=(document.getElementById("search").value||"").trim().toLowerCase();
  const searchedSubject=subjectFromSearch(q);
@@ -281,11 +285,11 @@ function render(){
  const list=mp.filter(p=>q?words.every(w=>(p.name+" "+p.subject).toLowerCase().includes(w)):(filter==="All"||p.subject===filter||(filter==="Eng Advanced Math"&&/advanced/i.test(p.name))));
  document.getElementById("pdfGrid").innerHTML=list.length?list.map(card).join(""):q?"<p style=\"font-size:13.5px;color:#555\">No results found.</p>":"<p style=\"font-size:13.5px;color:#555\">No PDFs yet. Upload to get started.</p>";
  document.getElementById("allGrid").innerHTML=mp.length?mp.map(card).join(""):"<p>No PDFs yet.</p>";
- const pyq=mp.filter(p=>p.type==="pyq");
+ document.getElementById("pyqSubjects").innerHTML=typeChips("pyq");const pyq=byTypeSubject(mp.filter(p=>p.type==="pyq"),"pyq");
  document.getElementById("pyqGrid").innerHTML=pyq.length?pyq.map(card).join(""):"<p>No PYQ uploaded yet.</p>";
- const essay=mp.filter(p=>/essay/i.test(p.name));
+ document.getElementById("essaySubjects").innerHTML=typeChips("essay");const essay=byTypeSubject(mp.filter(p=>/essay/i.test(p.name)),"essay");
  document.getElementById("essayGrid").innerHTML=essay.length?essay.map(card).join(""):"<p>No Essay uploaded yet.</p>";
- const mcq=mp.filter(p=>/mcq/i.test(p.name));
+ document.getElementById("mcqSubjects").innerHTML=typeChips("mcq");const mcq=byTypeSubject(mp.filter(p=>/mcq/i.test(p.name)),"mcq");
  document.getElementById("mcqGrid").innerHTML=mcq.length?mcq.map(card).join(""):"<p>No MCQ uploaded yet.</p>";
  document.getElementById("subjectCards").innerHTML=curSubjects().map(s=>{
   const n=mp.filter(p=>p.subject===s||(s==="Eng Advanced Math"&&/advanced/i.test(p.name))).length;
