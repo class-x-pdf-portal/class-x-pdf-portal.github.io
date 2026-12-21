@@ -211,7 +211,10 @@ function toggleMedium(){engMode=!engMode;document.getElementById("mediumBtn").te
 const SB_URL="https://nltftrmuowpassjohnke.supabase.co",SB_KEY="sb_publishable_SO2DDFqXZRWQVi-kfkQmTQ_urGCaeIA";
 fetch(SB_URL+"/rest/v1/pdfs?select=*&order=id.desc",{headers:{apikey:SB_KEY,Authorization:"Bearer "+SB_KEY}})
 .then(r=>r.json()).then(d=>{pdfs=d.filter(x=>x.type!=="visit").map(x=>({name:x.name,subject:x.subject,type:x.type,size:x.size,file:x.file_url}));
-const seen={};pdfs=pdfs.filter(p=>!HIDE_ONE.includes(p.name.toLowerCase()));pdfs=pdfs.filter(p=>{const base=p.name.replace(/-v\d+(\.pdf)$/i,"$1");if(seen[base])return false;seen[base]=1;p.name=base;return true});render()}).catch(()=>render());
+const seen={};pdfs=pdfs.filter(p=>!HIDE_ONE.includes(p.name.toLowerCase()));pdfs=pdfs.filter(p=>{const base=p.name.replace(/-v\d+(\.pdf)$/i,"$1");if(seen[base])return false;seen[base]=1;p.name=base;return true});render();
+const shared=new URLSearchParams(location.search).get("pdf");
+if(shared){const p=pdfs.find(x=>x.name===shared);if(p)openViewer(p.file,p.name);}
+}).catch(()=>render());
 let currentView="home";
 function menuOrBack(){if(currentView!=="home"){show("home")}else{toggleMenu()}}
 function toggleMenu(){document.getElementById("side").classList.toggle("open");document.getElementById("backdrop").classList.toggle("show")}
@@ -231,12 +234,10 @@ async function downloadPdf(url,name){
  }catch(e){if(e&&e.name!=="AbortError")alert("Download nahi ho paya, phir se try karo")}
 }
 async function sharePdf(url,name){
+ const link=location.origin+location.pathname+"?pdf="+encodeURIComponent(name);
  try{
-  const r=await fetch(url);const b=await r.blob();
-  const file=new File([b],name,{type:"application/pdf"});
-  if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:name});return;}
-  if(navigator.share){await navigator.share({title:name,url:location.href});return;}
-  await navigator.clipboard.writeText(location.href);alert("Website link copy ho gaya");
+  if(navigator.share){await navigator.share({title:name,text:name,url:link});return;}
+  await navigator.clipboard.writeText(link);alert("PDF link copy ho gaya");
  }catch(e){}
 }
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
