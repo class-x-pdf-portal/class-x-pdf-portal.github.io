@@ -12,11 +12,11 @@ aside h1{font-size:22px}aside p{color:#bbb;font-size:12px;margin:4px 0 24px}
 aside a{display:block;color:#ddd;text-decoration:none;padding:10px 12px;border-radius:8px;margin:2px 0;cursor:pointer}
 aside a:hover,aside a.active{background:#fff;color:#000}
 aside h3{color:#888;font-size:11px;letter-spacing:2px;margin:24px 0 8px}
-main{flex:1;margin:0 auto;padding:24px 20px;max-width:1100px;width:100%}
-.top{display:flex;gap:8px;flex-wrap:nowrap;margin-bottom:18px;align-items:stretch}.top input{min-width:0;flex:1}.top .btn{white-space:nowrap}@media(max-width:700px){.top .btn{padding:12px 14px;font-size:14px}}
-.top input{flex:1;min-width:0;padding:10px 14px;border:1px solid #ddd;border-radius:9px;font-size:14px}
-.btn{background:#000;color:#fff;border:0;padding:10px 16px;border-radius:9px;cursor:pointer;font-size:14px}
-h2{font-size:26px;margin-bottom:6px}.sub{color:#555;margin-bottom:22px}
+main{flex:1;margin:0 auto;padding:18px 16px;max-width:1100px;width:100%;min-width:0}
+.top{display:flex;gap:7px;flex-wrap:nowrap;margin-bottom:12px;align-items:stretch;width:100%}.top input{min-width:0;flex:1}.top .btn{white-space:nowrap;flex:none}@media(max-width:700px){.top .btn{padding:9px 11px;font-size:13px}}
+.top input{flex:1;min-width:0;padding:9px 11px;border:1px solid #ddd;border-radius:8px;font-size:13.5px}
+.btn{background:#000;color:#fff;border:0;padding:9px 14px;border-radius:8px;cursor:pointer;font-size:13.5px}
+h2{font-size:22px;margin-bottom:5px}.sub{color:#555;margin-bottom:14px;font-size:13.5px;line-height:1.45}
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
 .chip{border:1px solid #ccc;background:#fff;padding:8px 16px;border-radius:99px;cursor:pointer}
 .chip.active{background:#000;color:#fff}
@@ -28,22 +28,22 @@ h2{font-size:26px;margin-bottom:6px}.sub{color:#555;margin-bottom:22px}
 .card a{display:inline-block;background:#000;color:#fff;text-decoration:none;padding:9px 16px;border-radius:8px}
 .card .actions{display:flex;gap:8px;margin-top:10px}
 .card .actions .btn{flex:1;min-width:0;padding:10px 4px;font-size:14px;text-align:center;white-space:nowrap}
-.subjects{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-bottom:30px}
-.subject{border:1px solid #e5e5e5;border-radius:12px;padding:12px 4px;cursor:pointer;text-align:center;min-width:0;display:flex;flex-direction:column;justify-content:center;min-height:56px}
-.subject:hover{border-color:#000}.subject.active{background:#000;color:#fff}.subject.active span{color:#ccc}.subject b{display:block;font-size:13px;margin-bottom:4px;line-height:1.25}.subject span{color:#666;font-size:11px}
+.subjects{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;margin-bottom:18px}
+.subject{border:1px solid #e5e5e5;border-radius:10px;padding:8px 2px;cursor:pointer;text-align:center;min-width:0;display:flex;flex-direction:column;justify-content:center;min-height:50px;overflow:hidden}
+.subject:hover{border-color:#000}.subject.active{background:#000;color:#fff}.subject.active span{color:#ccc}.subject b{display:block;font-size:12px;margin-bottom:3px;line-height:1.2;overflow-wrap:anywhere}.subject span{color:#666;font-size:10px;white-space:nowrap}
 .ad{border:2px dashed #bbb;border-radius:14px;padding:28px;text-align:center;color:#777;margin:26px 0}
 .ai{background:#000;color:#fff;border-radius:14px;padding:22px;margin:26px 0}
 .ai p{color:#ccc;margin-top:6px}
 .drop{border:2px dashed #999;border-radius:14px;padding:34px;text-align:center;margin:20px 0;cursor:pointer}
-.menu{display:flex;align-items:center;background:#000;color:#fff;border:0;padding:8px 14px;border-radius:9px;cursor:pointer;font-size:20px;font-weight:900;line-height:1}
+.menu{display:flex;align-items:center;justify-content:center;flex:none;background:#000;color:#fff;border:0;padding:8px 11px;border-radius:8px;cursor:pointer;font-size:18px;font-weight:900;line-height:1}
 #backdrop{display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:40}
 #backdrop.show{display:block}
 @media(max-width:900px){
  aside{transform:translateX(-110%);transition:.3s;z-index:50;width:260px;visibility:hidden}
  aside.open{transform:none;visibility:visible;box-shadow:0 0 40px rgba(0,0,0,.3)}
- main{margin:0 auto;padding:18px 14px}
- .menu{display:block;background:#000;color:#fff;border:0;padding:12px 16px;border-radius:10px;cursor:pointer}
- h2{font-size:27px}.subject{padding:10px 2px}.subject b{font-size:10.5px}.subject span{font-size:10px}.subjects{gap:5px}
+ main{margin:0 auto;padding:14px 12px}
+ .menu{display:flex;background:#000;color:#fff;border:0;padding:8px 11px;border-radius:8px;cursor:pointer}
+ h2{font-size:21px}.subject{padding:7px 1px;min-height:48px}.subject b{font-size:10px}.subject span{font-size:9.5px}.subjects{gap:4px}
 }
 </style>
 </head>
@@ -60,9 +60,9 @@ h2{font-size:26px;margin-bottom:6px}.sub{color:#555;margin-bottom:22px}
 </aside>
 <div id="backdrop" onclick="toggleMenu()"></div>
 <main>
-<h2 style="text-align:center;font-size:clamp(22px,6vw,36px);letter-spacing:2px;white-space:nowrap;margin:10px 0 12px">CLASS X PORTAL</h2>
+<h2 style="text-align:center;font-size:clamp(20px,5.4vw,32px);letter-spacing:1.5px;white-space:nowrap;margin:4px 0 10px">CLASS X PORTAL</h2>
 <div class="top">
-<button class="menu" id="menuBtn" onclick="menuOrBack()"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+<button class="menu" id="menuBtn" onclick="menuOrBack()"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
 <input id="search" type="search" enterkeyhint="search" placeholder="Search notes, chapters, PDFs..." oninput="render()" onfocus="searchMode(true)" onblur="setTimeout(()=>searchMode(false),200)" onkeydown="if(event.key==='Enter'){event.preventDefault();doSearch()}">
 <button class="btn" id="topBtn" onclick="topBtnClick()">Upload PDF</button>
 </div>
@@ -70,7 +70,7 @@ h2{font-size:26px;margin-bottom:6px}.sub{color:#555;margin-bottom:22px}
 <p class="sub" style="text-align:center">Notes for Maths, Science, Social Science, English, Elective and Assamese in one place.</p>
 <div class="subjects" id="subjectCards"></div>
 
-<h3 style="margin-bottom:14px">Latest PDFs</h3>
+<h3 style="margin-bottom:10px;font-size:15.5px">Latest PDFs</h3>
 <div class="grid" id="pdfGrid"></div>
 
 </section>
@@ -96,8 +96,8 @@ h2{font-size:26px;margin-bottom:6px}.sub{color:#555;margin-bottom:22px}
 <section id="view-disclaimer" style="display:none"><h2>Disclaimer</h2><p class="sub">Please read carefully.</p><p style="line-height:1.7">All study material on this website is provided for educational help only. We try to keep information correct, but we do not guarantee that every note is complete or error-free. Always verify important answers with your school textbook and teacher. This website is not affiliated with any school, board or government body.</p></section>
 <section id="view-copyright" style="display:none"><h2>Copyright / DMCA</h2><p class="sub">Copyright owners can contact us.</p><p style="line-height:1.7">If you believe any PDF on this website violates your copyright, contact us with the file name and proof of ownership. We will review and remove the content as soon as possible.</p></section>
 <section id="view-contact" style="display:none"><h2>Contact</h2><p class="sub">Questions, corrections or copyright requests.</p><p style="line-height:1.7">Email: ai8472826472@gmail.com<br>Please write the PDF name clearly in your message.</p></section>
-<footer style="border-top:1px solid #e5e5e5;margin-top:40px;padding:22px 0;color:#555;font-size:14px">
-<div style="display:flex;gap:16px;flex-wrap:wrap;margin-bottom:12px">
+<footer style="border-top:1px solid #e5e5e5;margin-top:26px;padding:16px 0;color:#555;font-size:12.5px;line-height:1.5">
+<div style="display:flex;gap:8px 14px;flex-wrap:wrap;margin-bottom:9px">
 <a href="#" onclick="show('terms');return false" style="color:#111">Terms &amp; Conditions</a>
 <a href="#" onclick="show('privacy');return false" style="color:#111">Privacy Policy</a>
 <a href="#" onclick="show('disclaimer');return false" style="color:#111">Disclaimer</a>
@@ -174,11 +174,13 @@ function closePicker(){document.getElementById("picker").style.display="none"}
 <script>
 const SUBJECTS=["Maths","Science","Social Science","English","Elective","Assamese"];
 let pdfs=[],filter="Maths";
-fetch("pdfs.json").then(r=>r.json()).then(d=>{pdfs=d;render()}).catch(()=>render());
+const SB_URL="https://nltftrmuowpassjohnke.supabase.co",SB_KEY="sb_publishable_SO2DDFqXZRWQVi-kfkQmTQ_urGCaeIA";
+fetch(SB_URL+"/rest/v1/pdfs?select=*&order=id.desc",{headers:{apikey:SB_KEY,Authorization:"Bearer "+SB_KEY}})
+.then(r=>r.json()).then(d=>{pdfs=d.map(x=>({name:x.name,subject:x.subject,type:x.type,size:x.size,file:x.file_url}));render()}).catch(()=>render());
 let currentView="home";
 function menuOrBack(){if(currentView!=="home"){show("home")}else{toggleMenu()}}
 function toggleMenu(){document.getElementById("side").classList.toggle("open");document.getElementById("backdrop").classList.toggle("show")}
-function show(v,el){currentView=v;document.getElementById("menuBtn").innerHTML=v==="home"?'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>':'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H5"/><path d="M11 5l-7 7 7 7"/></svg>';
+function show(v,el){currentView=v;document.getElementById("menuBtn").innerHTML=v==="home"?'<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>':'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H5"/><path d="M11 5l-7 7 7 7"/></svg>';
  ["home","all","pyq","upload","ai","terms","privacy","disclaimer","copyright","contact"].forEach(x=>document.getElementById("view-"+x).style.display=x===v?"block":"none");
  document.querySelectorAll("aside a").forEach(a=>a.classList.remove("active"));
  if(el)el.classList.add("active");
@@ -207,7 +209,7 @@ function render(){
  if(searchedSubject)filter=searchedSubject;
  const words=q.split(/\s+/).filter(Boolean);
  const list=pdfs.filter(p=>q?words.every(w=>(p.name+" "+p.subject).toLowerCase().includes(w)):(filter==="All"||p.subject===filter));
- document.getElementById("pdfGrid").innerHTML=list.length?list.map(card).join(""):q?"<p>No results found.</p>":"<p>No PDFs yet. Upload to get started.</p>";
+ document.getElementById("pdfGrid").innerHTML=list.length?list.map(card).join(""):q?"<p style=\"font-size:13.5px;color:#555\">No results found.</p>":"<p style=\"font-size:13.5px;color:#555\">No PDFs yet. Upload to get started.</p>";
  document.getElementById("allGrid").innerHTML=pdfs.length?pdfs.map(card).join(""):"<p>No PDFs yet.</p>";
  const pyq=pdfs.filter(p=>p.type==="pyq");
  document.getElementById("pyqGrid").innerHTML=pyq.length?pyq.map(card).join(""):"<p>No PYQ uploaded yet.</p>";
@@ -251,17 +253,31 @@ function detect(input){
 function startUpload(id){
  const f=pendingFiles[id];if(!f)return;
  const ub=document.getElementById("upBtn-"+id);ub.disabled=true;ub.textContent="Uploading...";
- let p=0;const iv=setInterval(()=>{p+=Math.random()*14;
+ const subj=document.getElementById("subj-"+id).value,typ=document.getElementById("type-"+id).value;
+ const path=Date.now()+"-"+f.name.replace(/[^a-zA-Z0-9._-]/g,"_");
+ const xhr=new XMLHttpRequest();
+ xhr.open("POST",SB_URL+"/storage/v1/object/pdfs/"+encodeURIComponent(path));
+ xhr.setRequestHeader("apikey",SB_KEY);xhr.setRequestHeader("Authorization","Bearer "+SB_KEY);
+ xhr.setRequestHeader("Content-Type","application/pdf");
+ xhr.upload.onprogress=e=>{if(e.lengthComputable){const p=Math.floor(e.loaded/e.total*100);
   const bar=document.getElementById("bar-"+id),pct=document.getElementById("pct-"+id);
-  if(p>=100){p=100;clearInterval(iv);
-   const subj=document.getElementById("subj-"+id).value,typ=document.getElementById("type-"+id).value;
-   const item={name:f.name,subject:subj,file:URL.createObjectURL(f),size:(f.size/1048576).toFixed(2)+" MB",type:typ==="PYQ"?"pyq":"notes"};
+  if(bar)bar.style.width=p+"%";if(pct)pct.textContent="Uploading "+p+"%"}};
+ xhr.onload=async()=>{
+  if(xhr.status>=200&&xhr.status<300){
+   const item={name:f.name,subject:subj,type:typ==="PYQ"?"pyq":"notes",size:(f.size/1048576).toFixed(2)+" MB",file:SB_URL+"/storage/v1/object/public/pdfs/"+encodeURIComponent(path)};
+   await fetch(SB_URL+"/rest/v1/pdfs",{method:"POST",headers:{apikey:SB_KEY,Authorization:"Bearer "+SB_KEY,"Content-Type":"application/json"},
+    body:JSON.stringify({name:item.name,subject:item.subject,type:item.type,size:item.size,file_url:item.file})});
    pdfs.unshift(item);filter=subj;delete pendingFiles[id];
    document.getElementById("card-"+id).remove();
    const below=document.getElementById("uploadedBelow");
    if(!below.dataset.has){below.innerHTML="";below.dataset.has="1"}
-   below.insertAdjacentHTML("afterbegin",card(item));
-   render();}
+   below.insertAdjacentHTML("afterbegin",card(item));render();
+  }else{ub.disabled=false;ub.textContent="Upload failed, try again"}
+ };
+ xhr.onerror=()=>{ub.disabled=false;ub.textContent="Upload failed, try again"};
+ xhr.send(f);
+}
+render();}
   if(bar)bar.style.width=p+"%";if(pct)pct.textContent="Uploading "+Math.floor(p)+"%";
  },220);
 }
