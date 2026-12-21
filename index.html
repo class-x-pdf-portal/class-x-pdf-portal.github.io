@@ -12,7 +12,7 @@ aside h1{font-size:22px}aside p{color:#bbb;font-size:12px;margin:4px 0 24px}
 aside a{display:block;color:#ddd;text-decoration:none;padding:10px 12px;border-radius:8px;margin:2px 0;cursor:pointer}
 aside a:hover,aside a.active{background:#fff;color:#000}
 aside h3{color:#888;font-size:11px;letter-spacing:2px;margin:24px 0 8px}
-main{flex:1;margin-left:0;padding:28px;max-width:1200px;width:100%}
+main{flex:1;margin:0 auto;padding:24px 20px;max-width:1100px;width:100%}
 .top{display:flex;gap:10px;flex-wrap:nowrap;margin-bottom:24px;align-items:stretch}.top input{min-width:0;flex:1}.top .btn{white-space:nowrap}@media(max-width:700px){.top .btn{padding:12px 14px;font-size:14px}}
 .top input{flex:1;min-width:200px;padding:13px 16px;border:1px solid #ddd;border-radius:10px;font-size:15px}
 .btn{background:#000;color:#fff;border:0;padding:13px 20px;border-radius:10px;cursor:pointer;font-size:15px}
@@ -29,7 +29,7 @@ h2{font-size:34px;margin-bottom:8px}.sub{color:#555;margin-bottom:22px}
 .card .actions{display:flex;gap:8px;margin-top:10px}
 .card .actions .btn{flex:1;min-width:0;padding:10px 4px;font-size:14px;text-align:center;white-space:nowrap}
 .subjects{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-bottom:30px}
-.subject{border:1px solid #e5e5e5;border-radius:12px;padding:14px 4px;cursor:pointer;text-align:center;min-width:0}
+.subject{border:1px solid #e5e5e5;border-radius:12px;padding:12px 4px;cursor:pointer;text-align:center;min-width:0;display:flex;flex-direction:column;justify-content:center;min-height:64px}
 .subject:hover{border-color:#000}.subject.active{background:#000;color:#fff}.subject.active span{color:#ccc}.subject b{display:block;font-size:13px;margin-bottom:4px;line-height:1.25}.subject span{color:#666;font-size:11px}
 .ad{border:2px dashed #bbb;border-radius:14px;padding:28px;text-align:center;color:#777;margin:26px 0}
 .ai{background:#000;color:#fff;border-radius:14px;padding:22px;margin:26px 0}
@@ -41,7 +41,7 @@ h2{font-size:34px;margin-bottom:8px}.sub{color:#555;margin-bottom:22px}
 @media(max-width:900px){
  aside{transform:translateX(-110%);transition:.3s;z-index:50;width:260px;visibility:hidden}
  aside.open{transform:none;visibility:visible;box-shadow:0 0 40px rgba(0,0,0,.3)}
- main{margin-left:0;padding:18px}
+ main{margin:0 auto;padding:18px 14px}
  .menu{display:block;background:#000;color:#fff;border:0;padding:12px 16px;border-radius:10px;cursor:pointer}
  h2{font-size:27px}.subject{padding:10px 2px}.subject b{font-size:10.5px}.subject span{font-size:10px}.subjects{gap:5px}
 }
@@ -60,7 +60,7 @@ h2{font-size:34px;margin-bottom:8px}.sub{color:#555;margin-bottom:22px}
 </aside>
 <div id="backdrop" onclick="toggleMenu()"></div>
 <main>
-<h2 style="text-align:center;font-size:clamp(28px,8vw,52px);letter-spacing:2px;white-space:nowrap;margin:10px 0 12px">CLASS X PORTAL</h2>
+<h2 style="text-align:center;font-size:clamp(26px,7vw,46px);letter-spacing:2px;white-space:nowrap;margin:10px 0 12px">CLASS X PORTAL</h2>
 <div class="top">
 <button class="menu" id="menuBtn" onclick="menuOrBack()"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
 <input id="search" type="search" enterkeyhint="search" placeholder="Search notes, chapters, PDFs..." oninput="render()" onfocus="searchMode(true)" onblur="setTimeout(()=>searchMode(false),200)" onkeydown="if(event.key==='Enter'){event.preventDefault();doSearch()}">
