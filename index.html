@@ -339,7 +339,7 @@ function startUpload(id){
  xhr.setRequestHeader("Content-Type","application/pdf");
  xhr.upload.onprogress=e=>{if(e.lengthComputable){const p=Math.floor(e.loaded/e.total*100);
   const bar=document.getElementById("bar-"+id),pct=document.getElementById("pct-"+id);
-  if(bar)bar.style.width=p+"%";if(pct)pct.textContent="Uploading "+p+"%"}};
+  if(bar)bar.style.width=p+"%";if(pct)pct.textContent=p>=100?"Publishing...":"Uploading "+p+"%"}};
  xhr.onload=async()=>{
   if(xhr.status>=200&&xhr.status<300){
    const med=(document.getElementById("med-"+id)||{}).value||"";
