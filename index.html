@@ -69,7 +69,11 @@ h2{font-size:22px;margin-bottom:5px}.sub{color:#555;margin-bottom:14px;font-size
 <section id="view-home">
 <p class="sub" style="text-align:center">Notes for Maths, Science, Social Science, English, Elective and Assamese in one place.</p>
 <div class="subjects" id="subjectCards"></div>
-<button class="btn" style="width:100%;margin-bottom:22px" onclick="show('pyq')">PYQ - Previous Year Questions</button>
+<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:22px">
+<button class="btn" style="padding:11px 2px;font-size:13.5px" onclick="show('pyq')">PYQ</button>
+<button class="btn" style="padding:11px 2px;font-size:13.5px" onclick="show('essay')">Essay</button>
+<button class="btn" style="padding:11px 2px;font-size:13.5px" onclick="show('mcq')">MCQ</button>
+</div>
 
 <h3 style="margin-bottom:10px;font-size:15.5px">Latest PDFs</h3>
 <div class="grid" id="pdfGrid"></div>
@@ -81,6 +85,8 @@ h2{font-size:22px;margin-bottom:5px}.sub{color:#555;margin-bottom:14px;font-size
 
 <div class="grid" id="pyqGrid"></div>
 </section>
+<section id="view-essay" style="display:none"><h2>Essay</h2><p class="sub">Essay PDFs</p><div class="grid" id="essayGrid"></div></section>
+<section id="view-mcq" style="display:none"><h2>MCQ</h2><p class="sub">MCQ practice PDFs</p><div class="grid" id="mcqGrid"></div></section>
 <section id="view-upload" style="display:none">
 <h2>Upload PDF</h2><p class="sub">Choose a PDF and AI will automatically detect the subject.</p>
 <div class="drop" onclick="document.getElementById('file').click()">Click here to choose PDFs<input type="file" id="file" accept="application/pdf" multiple hidden onchange="detect(this)"></div>
@@ -107,9 +113,9 @@ h2{font-size:22px;margin-bottom:5px}.sub{color:#555;margin-bottom:14px;font-size
 </div>
 <p>&copy; 2026 CLASS X PORTAL. All rights reserved.</p>
 </footer>
-<div id="viewer" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:100;align-items:center;justify-content:center;padding:12px" onclick="if(event.target===this)closeViewer()">
-<div style="background:#fff;border-radius:16px;width:100%;max-width:900px;height:94vh;display:flex;flex-direction:column;overflow:hidden">
-<div style="display:flex;gap:10px;align-items:center;padding:12px;border-bottom:1px solid #e5e5e5">
+<div id="viewer" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:100;align-items:center;justify-content:center;padding:54px 8px 8px" onclick="if(event.target===this)closeViewer()">
+<div style="background:#fff;border-radius:16px;width:100%;max-width:900px;height:calc(100dvh - 62px);display:flex;flex-direction:column;overflow:hidden">
+<div style="display:flex;gap:8px;align-items:center;padding:10px;flex-shrink:0;border-bottom:1px solid #e5e5e5">
 <button class="btn" onclick="closeViewer()">Back</button>
 <b id="viewerName" style="flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"></b>
 <a class="btn" id="viewerDownload" href="#" download style="text-decoration:none">Download</a>
@@ -214,6 +220,10 @@ function render(){
  document.getElementById("allGrid").innerHTML=pdfs.length?pdfs.map(card).join(""):"<p>No PDFs yet.</p>";
  const pyq=pdfs.filter(p=>p.type==="pyq");
  document.getElementById("pyqGrid").innerHTML=pyq.length?pyq.map(card).join(""):"<p>No PYQ uploaded yet.</p>";
+ const essay=pdfs.filter(p=>/essay/i.test(p.name));
+ document.getElementById("essayGrid").innerHTML=essay.length?essay.map(card).join(""):"<p>No Essay uploaded yet.</p>";
+ const mcq=pdfs.filter(p=>/mcq/i.test(p.name));
+ document.getElementById("mcqGrid").innerHTML=mcq.length?mcq.map(card).join(""):"<p>No MCQ uploaded yet.</p>";
  document.getElementById("subjectCards").innerHTML=SUBJECTS.map(s=>{
   const n=pdfs.filter(p=>p.subject===s).length;
   return `<div class="subject ${filter===s?"active":""}" onclick="setFilter('${s}')"><b>${s}</b><span>${n} PDFs</span></div>`}).join("");
