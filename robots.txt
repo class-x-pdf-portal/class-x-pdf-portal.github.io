@@ -1,2 +1,3 @@
 User-agent: *
-Disallow: /
+Allow: /
+Sitemap: https://class-x-pdf-portal.github.io/sitemap.xml
