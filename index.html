@@ -311,7 +311,7 @@ function detect(input){
    <p id="pct-${id}">Ready to upload</p>
    <label style="display:block;margin:14px 0 6px"><b>Subject</b></label>
    <input type="hidden" id="subj-${id}" value="${subject}">
-   <button type="button" id="subj-${id}Btn" onclick="openPicker('subj-${id}','Choose Subject',SUBJECTS)" style="width:100%;padding:14px;border:1px solid #ccc;border-radius:10px;background:#fff;text-align:left;font-size:16px;cursor:pointer">${subject}</button>
+   <button type="button" id="subj-${id}Btn" onclick="openPicker('subj-${id}','Choose Subject',curSubjects())" style="width:100%;padding:14px;border:1px solid #ccc;border-radius:10px;background:#fff;text-align:left;font-size:16px;cursor:pointer">${subject}</button>
    <label style="display:block;margin:14px 0 6px"><b>Type</b></label>
    <input type="hidden" id="type-${id}" value="${type}">
    <button type="button" id="type-${id}Btn" onclick="openPicker('type-${id}','Choose Type',['Notes','PYQ','MCQ','Essay'])" style="width:100%;padding:14px;border:1px solid #ccc;border-radius:10px;background:#fff;text-align:left;font-size:16px;cursor:pointer">${type}</button>
