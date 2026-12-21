@@ -191,6 +191,7 @@ function closePicker(){document.getElementById("picker").style.display="none"}
 const SUBJECTS=["Maths","Science","Social Science","English","Elective","Assamese"];
 const ENG_SUBJECTS=["Maths","Science","Social Science","English","Elective","Advanced Maths"];
 function curSubjects(){return engMode?ENG_SUBJECTS:SUBJECTS}
+const HIDE_ONE=["bongaigaon_top15_arabic_translations.pdf", "hslc_examination_2027_programme_clean_text-v2.pdf", "2nd_unit_test_syllabus_science.pdf", "bongaigaon_2nd_unit_test_2026_27_programme.pdf", "maths_ch1_real_numbers_assamese.pdf", "maths_ch2_polynomials_assamese.pdf", "maths_ch3_pair_of_linear_equations_assamese.pdf", "science_ch1_chemical_reactions_english_medium.pdf", "maths_ch1_real_numbers_english_medium.pdf", "social_science_history_ch1_english_medium.pdf", "advanced_maths_ch1_english_medium.pdf"];
 let pdfs=[],filter="Maths",engMode=false;
 function isEng(p){return /english|eng[_ ]?medium/i.test(p.name)}
 function mediumPdfs(){return pdfs.filter(p=>engMode?isEng(p):!isEng(p)||p.subject==="English")}
@@ -198,7 +199,7 @@ function toggleMedium(){engMode=!engMode;document.getElementById("mediumBtn").te
 const SB_URL="https://nltftrmuowpassjohnke.supabase.co",SB_KEY="sb_publishable_SO2DDFqXZRWQVi-kfkQmTQ_urGCaeIA";
 fetch(SB_URL+"/rest/v1/pdfs?select=*&order=id.desc",{headers:{apikey:SB_KEY,Authorization:"Bearer "+SB_KEY}})
 .then(r=>r.json()).then(d=>{pdfs=d.filter(x=>x.type!=="visit").map(x=>({name:x.name,subject:x.subject,type:x.type,size:x.size,file:x.file_url}));
-const seen={};pdfs=pdfs.filter(p=>parseFloat(p.size||"1")>0.015);pdfs=pdfs.filter(p=>{const base=p.name.replace(/-v\d+(\.pdf)$/i,"$1");if(seen[base])return false;seen[base]=1;p.name=base;return true});render()}).catch(()=>render());
+const seen={};pdfs=pdfs.filter(p=>parseFloat(p.size||"1")>0.015&&!HIDE_ONE.includes(p.name.toLowerCase()));pdfs=pdfs.filter(p=>{const base=p.name.replace(/-v\d+(\.pdf)$/i,"$1");if(seen[base])return false;seen[base]=1;p.name=base;return true});render()}).catch(()=>render());
 let currentView="home";
 function menuOrBack(){if(currentView!=="home"){show("home")}else{toggleMenu()}}
 function toggleMenu(){document.getElementById("side").classList.toggle("open");document.getElementById("backdrop").classList.toggle("show")}
