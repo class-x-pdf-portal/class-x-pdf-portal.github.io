@@ -91,6 +91,7 @@ section{animation:fadeUp .35s ease both}
 <main>
 <h2 style="text-align:center;font-size:clamp(20px,5.4vw,32px);letter-spacing:1.5px;white-space:nowrap;margin:4px 0 10px">CLASS X PORTAL</h2><p style="text-align:center;color:#666;font-size:12px;margin:-4px 0 12px">Study Materials &bull; PDF Resources</p>
 <div class="top">
+<button class="btn" id="backBtn" style="display:none;padding:10px 14px" onclick="show('home')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H5"/><path d="M11 5l-7 7 7 7"/></svg></button>
 
 <input id="search" type="search" enterkeyhint="search" placeholder="Search notes, chapters, PDFs..." oninput="render()" onfocus="searchMode(true)" onblur="setTimeout(()=>searchMode(false),200)" onkeydown="if(event.key==='Enter'){event.preventDefault();doSearch()}">
 <button class="btn" id="topBtn" onclick="topBtnClick()">Upload PDF</button>
@@ -234,7 +235,7 @@ if(shared){const p=pdfs.find(x=>x.name===shared);history.replaceState(null,"",lo
 let currentView="home";
 function menuOrBack(){if(currentView!=="home"){show("home")}else{toggleMenu()}}
 function toggleMenu(){document.getElementById("side").classList.toggle("open");document.getElementById("backdrop").classList.toggle("show")}
-function show(v,el){currentView=v;
+function show(v,el){currentView=v;document.getElementById("backBtn").style.display=v==="home"?"none":"block";
  ["home","all","pyq","essay","mcq","upload","ai","terms","privacy","disclaimer","copyright","contact","about","cookie"].forEach(x=>document.getElementById("view-"+x).style.display=x===v?"block":"none");
  document.querySelectorAll("aside a").forEach(a=>a.classList.remove("active"));
  if(el)el.classList.add("active");
