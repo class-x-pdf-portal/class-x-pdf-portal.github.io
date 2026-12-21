@@ -74,7 +74,7 @@ h2{font-size:22px;margin-bottom:5px}.sub{color:#555;margin-bottom:14px;font-size
 <button class="btn" id="topBtn" onclick="topBtnClick()">Upload PDF</button>
 </div>
 <section id="view-home">
-<button class="btn" id="mediumBtn" style="width:100%;padding:13px 2px;font-size:15px;margin-bottom:12px" onclick="toggleMedium()">For English Medium</button>
+<button class="btn" id="mediumBtn" style="width:100%;padding:13px 2px;font-size:15px;margin-bottom:12px" onclick="toggleMedium()">Open English Medium</button>
 <div class="subjects" id="subjectCards"></div>
 <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:22px">
 <button class="btn" style="padding:11px 2px;font-size:13.5px" onclick="show('pyq')">PYQ</button>
@@ -192,7 +192,7 @@ const SUBJECTS=["Maths","Science","Social Science","English","Elective","Assames
 let pdfs=[],filter="Maths",engMode=false;
 function isEng(p){return /english|eng[_ ]?medium/i.test(p.name)}
 function mediumPdfs(){return pdfs.filter(p=>engMode?isEng(p):!isEng(p)||p.subject==="English")}
-function toggleMedium(){engMode=!engMode;document.getElementById("mediumBtn").textContent=engMode?"For Assamese Medium":"For English Medium";document.getElementById("latestTitle").textContent=engMode?"English Medium PDFs":"Latest PDFs";filter="Maths";show("home");render()}
+function toggleMedium(){engMode=!engMode;document.getElementById("mediumBtn").textContent=engMode?"Open Assamese Medium":"Open English Medium";document.getElementById("latestTitle").textContent=engMode?"English Medium PDFs":"Latest PDFs";filter="Maths";show("home");render()}
 const SB_URL="https://nltftrmuowpassjohnke.supabase.co",SB_KEY="sb_publishable_SO2DDFqXZRWQVi-kfkQmTQ_urGCaeIA";
 fetch(SB_URL+"/rest/v1/pdfs?select=*&order=id.desc",{headers:{apikey:SB_KEY,Authorization:"Bearer "+SB_KEY}})
 .then(r=>r.json()).then(d=>{pdfs=d.filter(x=>x.type!=="visit").map(x=>({name:x.name,subject:x.subject,type:x.type,size:x.size,file:x.file_url}));render()}).catch(()=>render());
