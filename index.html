@@ -28,15 +28,15 @@ h2{font-size:22px;margin-bottom:5px}.sub{color:#555;margin-bottom:14px;font-size
 .chip{border:1px solid #ccc;background:#fff;padding:8px 16px;border-radius:99px;cursor:pointer}
 .chip.active{background:#000;color:#fff}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}@media(max-width:700px){.grid{grid-template-columns:repeat(2,1fr);gap:10px}.card{padding:14px}.card h4{font-size:14px;word-break:break-word}}
-.card{border:1px solid #e8e8e8;border-radius:18px;padding:16px;box-shadow:0 3px 14px rgba(0,0,0,.06);background:#fff;min-width:0;position:relative;display:flex;flex-direction:column;overflow:hidden}.card .actions{margin-top:auto;padding-top:12px}.pdflogo{width:52px;height:64px;background:#fff;border:2px solid #ddd;border-radius:6px;position:relative;display:flex;align-items:flex-end;justify-content:center;margin-bottom:10px;box-shadow:0 2px 6px rgba(0,0,0,.12)}.pdflogo:before{content:"";position:absolute;top:0;right:0;border-style:solid;border-width:0 14px 14px 0;border-color:#fff #fff #ddd #ddd}.pdflogo b{background:#d40000;color:#fff;font-size:11px;font-weight:800;letter-spacing:1px;padding:3px 7px;border-radius:3px;margin-bottom:8px}
-.card .tag{font-size:11px;letter-spacing:1px;color:#666}
+.card{border:1px solid #e8e8e8;border-radius:18px;padding:16px;box-shadow:0 3px 14px rgba(0,0,0,.06);background:#fff;min-width:0;position:relative;display:flex;flex-direction:column;overflow:hidden}.card .actions{margin-top:auto;padding-top:12px}.pdflogo{width:84px;height:104px;margin:6px auto 14px;background:#fff;border:2px solid #ddd;border-radius:6px;position:relative;display:flex;align-items:flex-end;justify-content:center;margin-bottom:10px;box-shadow:0 2px 6px rgba(0,0,0,.12)}.pdflogo:before{content:"";position:absolute;top:0;right:0;border-style:solid;border-width:0 14px 14px 0;border-color:#fff #fff #ddd #ddd}.pdflogo:after{content:"A";color:#d40000;font-size:52px;font-family:Georgia,serif;position:absolute;top:10px;left:0;right:0;text-align:center}.pdflogo b{background:#d40000;color:#fff;font-size:15px;width:100%;text-align:center;font-weight:800;letter-spacing:1px;padding:3px 7px;border-radius:0 0 4px 4px;margin-bottom:0;padding:5px 0}
+.card .tag{display:inline-block;background:#f0f0f0;border-radius:5px;padding:3px 7px;font-size:10px;letter-spacing:1px;color:#444;align-self:flex-start}
 .card h4{margin:10px 0 6px;font-size:16px;word-break:break-word}
 .card p{color:#666;font-size:13px;margin-bottom:14px}
 .card a{display:inline-block;background:#000;color:#fff;text-decoration:none;padding:9px 16px;border-radius:8px}
-.card .actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:auto;padding-top:12px}.grid{align-items:stretch}
+.card .actions{display:grid;grid-template-columns:1fr 1.35fr 1fr;gap:8px;margin-top:auto;padding-top:12px}.grid{align-items:stretch}
 .card .actions .btn{min-width:0;height:40px;padding:0 2px;font-size:12px;text-align:center;white-space:nowrap;overflow:hidden;display:flex;align-items:center;justify-content:center;box-sizing:border-box}
 .subjects{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;margin-bottom:18px}
-.subject{border:1px solid #e5e5e5;border-radius:14px;padding:6px 1px;cursor:pointer;text-align:center;min-width:0;display:flex;flex-direction:column;justify-content:center;height:44px;overflow:hidden;box-sizing:border-box}
+.subject{border:1px solid #e5e5e5;border-radius:14px;padding:6px 1px;cursor:pointer;text-align:center;min-width:0;display:flex;flex-direction:column;justify-content:center;height:64px;overflow:hidden;box-sizing:border-box}
 .subject:hover{border-color:#000}.subject.active{background:#000;color:#fff}.subject.active span{color:#ccc}.subject b{display:block;font-size:11px;margin-bottom:3px;line-height:1.2;overflow-wrap:anywhere}.subject span{color:#666;font-size:10px;white-space:nowrap}
 .ad{border:2px dashed #bbb;border-radius:14px;padding:28px;text-align:center;color:#777;margin:26px 0}
 .ai{background:#000;color:#fff;border-radius:14px;padding:22px;margin:26px 0}
@@ -50,7 +50,7 @@ h2{font-size:22px;margin-bottom:5px}.sub{color:#555;margin-bottom:14px;font-size
  aside.open{transform:none;visibility:visible;box-shadow:0 0 40px rgba(0,0,0,.3)}
  main{margin:0 auto;padding:14px 12px}
  .menu{display:flex;background:#000;color:#fff;border:0;padding:8px 11px;border-radius:8px;cursor:pointer}
- h2{font-size:21px}.subject{padding:5px 0;height:42px}.subject b{font-size:9.5px}.subject span{font-size:9px}.subjects{gap:4px}
+ h2{font-size:21px}.subject{padding:5px 0;height:62px}.subject b{font-size:9.5px}.subject span{font-size:9px}.subjects{gap:4px}
 }
 </style>
 
@@ -89,7 +89,7 @@ section{animation:fadeUp .35s ease both}
 </aside>
 <div id="backdrop" onclick="toggleMenu()"></div>
 <main>
-<h2 style="text-align:center;font-size:clamp(20px,5.4vw,32px);letter-spacing:1.5px;white-space:nowrap;margin:4px 0 10px">CLASS X PORTAL</h2>
+<h2 style="text-align:center;font-size:clamp(20px,5.4vw,32px);letter-spacing:1.5px;white-space:nowrap;margin:4px 0 10px">CLASS X PORTAL</h2><p style="text-align:center;color:#666;font-size:12px;margin:-4px 0 12px">Study Materials &bull; PDF Resources</p>
 <div class="top">
 <button class="menu" id="menuBtn" onclick="menuOrBack()"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
 <input id="search" type="search" enterkeyhint="search" placeholder="Search notes, chapters, PDFs..." oninput="render()" onfocus="searchMode(true)" onblur="setTimeout(()=>searchMode(false),200)" onkeydown="if(event.key==='Enter'){event.preventDefault();doSearch()}">
@@ -258,7 +258,7 @@ async function sharePdf(url,name){
 }
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function card(p){
- return `<div class="card"><span class="pdflogo"><b>PDF</b></span><div class="tag">${esc(p.subject.toUpperCase())}</div><h4>${esc(p.name.replace(/\.pdf$/i,"").replace(/_/g," "))}</h4><p>${p.pages||""} ${p.size||""}</p><div class="actions"><button class="btn" onclick="openViewer(this.dataset.file,this.dataset.name)" data-file="${esc(p.file)}" data-name="${esc(p.name)}">View</button><button class="btn" style="background:#fff;color:#000;border:2px solid #000" onclick="downloadPdf(this.dataset.file,this.dataset.name)" data-file="${esc(p.file)}" data-name="${esc(p.name)}">Download</button><button class="btn" style="background:#fff;color:#000;border:2px solid #000;grid-column:1/-1" onclick="sharePdf(this.dataset.file,this.dataset.name)" data-file="${esc(p.file)}" data-name="${esc(p.name)}">Share</button></div></div>`;
+ return `<div class="card"><span class="pdflogo"><b>PDF</b></span><div class="tag">${esc(p.subject.toUpperCase())}</div><h4>${esc(p.name.replace(/\.pdf$/i,"").replace(/_/g," "))}</h4><p>${p.pages||""} ${p.size||""}</p><div class="actions"><button class="btn" onclick="openViewer(this.dataset.file,this.dataset.name)" data-file="${esc(p.file)}" data-name="${esc(p.name)}">View</button><button class="btn" style="background:#fff;color:#000;border:2px solid #000" onclick="downloadPdf(this.dataset.file,this.dataset.name)" data-file="${esc(p.file)}" data-name="${esc(p.name)}">Download</button><button class="btn" style="background:#fff;color:#000;border:2px solid #000;" onclick="sharePdf(this.dataset.file,this.dataset.name)" data-file="${esc(p.file)}" data-name="${esc(p.name)}">Share</button></div></div>`;
 }
 let searching=false;
 function searchMode(on){searching=on;document.getElementById("topBtn").textContent=on?"Search":"Upload PDF"}
@@ -293,7 +293,7 @@ function render(){
  document.getElementById("mcqGrid").innerHTML=mcq.length?mcq.map(card).join(""):"<p>No MCQ uploaded yet.</p>";
  document.getElementById("subjectCards").innerHTML=curSubjects().map(s=>{
   const n=mp.filter(p=>s==="Eng Advanced Math"?/advanced/i.test(p.name):p.subject===s&&!/advanced/i.test(p.name)).length;
-  return `<div class="subject ${filter===s?"active":""}" onclick="setFilter('${s}')"><b>${s}</b></div>`}).join("");
+  const icons={"Maths":"\u221a x","Science":"\u2697","Social Science":"\u25ce","English":"\u2766","Elective":"\u2630","Assamese":"\u0985","Eng Advanced Math":"\u2211"};return `<div class="subject ${filter===s?"active":""}" onclick="setFilter('${s}')"><span style="font-size:20px;line-height:1.2">${icons[s]||""}</span><b>${s}</b></div>`}).join("");
  document.getElementById("sideSubjects").innerHTML=curSubjects().map(s=>`<a onclick="setFilter('${s}')">${s}</a>`).join("");
  
 }
