@@ -33,8 +33,8 @@ h2{font-size:22px;margin-bottom:5px}.sub{color:#555;margin-bottom:14px;font-size
 .card h4{margin:10px 0 6px;font-size:16px;word-break:break-word}
 .card p{color:#666;font-size:13px;margin-bottom:14px}
 .card a{display:inline-block;background:#000;color:#fff;text-decoration:none;padding:9px 16px;border-radius:8px}
-.card .actions{display:grid;grid-template-columns:1fr 1.35fr 1fr;gap:8px;margin-top:auto;padding-top:12px}.grid{align-items:stretch}
-.card .actions .btn{min-width:0;height:36px;padding:0 1px;font-size:10.5px;text-align:center;white-space:nowrap;overflow:hidden;display:flex;align-items:center;justify-content:center;box-sizing:border-box}
+.card .actions{display:grid;grid-template-columns:.8fr 1.5fr .9fr;gap:8px;margin-top:auto;padding-top:12px}.grid{align-items:stretch}
+.card .actions .btn{min-width:0;height:34px;padding:0;font-size:9.5px;letter-spacing:-.3px;text-align:center;white-space:nowrap;overflow:hidden;display:flex;align-items:center;justify-content:center;box-sizing:border-box}
 .subjects{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;margin-bottom:18px}
 .subject{border:1px solid #e5e5e5;border-radius:14px;padding:6px 1px;cursor:pointer;text-align:center;min-width:0;display:flex;flex-direction:column;justify-content:center;height:64px;overflow:hidden;box-sizing:border-box}
 .subject:hover{border-color:#000}.subject.active{background:#000;color:#fff}.subject.active span{color:#ccc}.subject b{display:block;font-size:11px;margin-bottom:3px;line-height:1.2;overflow-wrap:anywhere}.subject span{color:#666;font-size:10px;white-space:nowrap}
@@ -293,7 +293,7 @@ function render(){
  document.getElementById("mcqGrid").innerHTML=mcq.length?mcq.map(card).join(""):"<p>No MCQ uploaded yet.</p>";
  document.getElementById("subjectCards").innerHTML=curSubjects().map(s=>{
   const n=mp.filter(p=>s==="Eng Advanced Math"?/advanced/i.test(p.name):p.subject===s&&!/advanced/i.test(p.name)).length;
-  const icons={"Maths":"\u221a x","Science":"Sci","Social Science":"SSc","English":"Eng","Elective":"\u2630","Assamese":"\u0985","Eng Advanced Math":"\u2211"};return `<div class="subject ${filter===s?"active":""}" onclick="setFilter('${s}')"><span style="font-size:20px;line-height:1.2">${icons[s]||""}</span><b>${s}</b></div>`}).join("");
+  const ic=p=>`<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;const icons={"Maths":ic('<path d="M3 15l4-9 3 12 3-8h8"/>'),"Science":ic('<path d="M10 3h4M11 3v6l-5 9a2 2 0 0 0 2 3h8a2 2 0 0 0 2-3l-5-9V3"/>'),"Social Science":ic('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>'),"English":ic('<path d="M12 6c-2-2-6-2-8-1v14c2-1 6-1 8 1 2-2 6-2 8-1V5c-2-1-6-1-8 1zM12 6v14"/>'),"Elective":ic('<path d="M8 6h13M8 12h13M8 18h13M4 6h.01M4 12h.01M4 18h.01"/>'),"Assamese":"\u0985","Eng Advanced Math":ic('<path d="M18 5H8l6 7-6 7h10"/>')};return `<div class="subject ${filter===s?"active":""}" onclick="setFilter('${s}')"><span style="font-size:20px;line-height:1.2">${icons[s]||""}</span><b>${s}</b></div>`}).join("");
  document.getElementById("sideSubjects").innerHTML=curSubjects().map(s=>`<a onclick="setFilter('${s}')">${s}</a>`).join("");
  
 }
