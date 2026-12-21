@@ -275,14 +275,14 @@ function doSearch(){const q=(document.getElementById("search").value||"").trim()
 let typeSubject={pyq:"All",essay:"All",mcq:"All"};
 function setTypeSubject(t,s){typeSubject[t]=s;render()}
 function typeChips(t,list){return ["All",...curSubjects()].map(s=>`<button onclick="setTypeSubject('${t}','${s}')" style="padding:8px 14px;border-radius:99px;border:1px solid #000;background:${typeSubject[t]===s?"#000":"#fff"};color:${typeSubject[t]===s?"#fff":"#000"};font-size:13px;cursor:pointer">${s}</button>`).join("")}
-function byTypeSubject(list,t){const s=typeSubject[t];return s==="All"?list:list.filter(p=>p.subject===s||(s==="Eng Advanced Math"&&/advanced/i.test(p.name)))}
+function byTypeSubject(list,t){const s=typeSubject[t];return s==="All"?list:list.filter(p=>s==="Eng Advanced Math"?/advanced/i.test(p.name):p.subject===s&&!/advanced/i.test(p.name))}
 function render(){
  const q=(document.getElementById("search").value||"").trim().toLowerCase();
  const searchedSubject=subjectFromSearch(q);
  if(searchedSubject)filter=searchedSubject;
  const words=q.split(/\s+/).filter(Boolean);
  const mp=mediumPdfs();
- const list=mp.filter(p=>q?words.every(w=>(p.name+" "+p.subject).toLowerCase().includes(w)):(filter==="All"||p.subject===filter||(filter==="Eng Advanced Math"&&/advanced/i.test(p.name))));
+ const list=mp.filter(p=>q?words.every(w=>(p.name+" "+p.subject).toLowerCase().includes(w)):(filter==="All"||(filter==="Eng Advanced Math"?/advanced/i.test(p.name):p.subject===filter&&!/advanced/i.test(p.name))));
  document.getElementById("pdfGrid").innerHTML=list.length?list.map(card).join(""):q?"<p style=\"font-size:13.5px;color:#555\">No results found.</p>":"<p style=\"font-size:13.5px;color:#555\">No PDFs yet. Upload to get started.</p>";
  document.getElementById("allGrid").innerHTML=mp.length?mp.map(card).join(""):"<p>No PDFs yet.</p>";
  const pyqAll=mp.filter(p=>p.type==="pyq");document.getElementById("pyqSubjects").innerHTML=typeChips("pyq",pyqAll);const pyq=byTypeSubject(pyqAll,"pyq");
@@ -292,7 +292,7 @@ function render(){
  const mcqAll=mp.filter(p=>/mcq/i.test(p.name));document.getElementById("mcqSubjects").innerHTML=typeChips("mcq",mcqAll);const mcq=byTypeSubject(mcqAll,"mcq");
  document.getElementById("mcqGrid").innerHTML=mcq.length?mcq.map(card).join(""):"<p>No MCQ uploaded yet.</p>";
  document.getElementById("subjectCards").innerHTML=curSubjects().map(s=>{
-  const n=mp.filter(p=>p.subject===s||(s==="Eng Advanced Math"&&/advanced/i.test(p.name))).length;
+  const n=mp.filter(p=>s==="Eng Advanced Math"?/advanced/i.test(p.name):p.subject===s&&!/advanced/i.test(p.name)).length;
   return `<div class="subject ${filter===s?"active":""}" onclick="setFilter('${s}')"><b>${s}</b><span>${n} PDFs</span></div>`}).join("");
  document.getElementById("sideSubjects").innerHTML=curSubjects().map(s=>`<a onclick="setFilter('${s}')">${s}</a>`).join("");
  
