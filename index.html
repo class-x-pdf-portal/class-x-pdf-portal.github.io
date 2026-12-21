@@ -127,7 +127,7 @@ h2{font-size:22px;margin-bottom:5px}.sub{color:#555;margin-bottom:14px;font-size
 <div style="display:flex;gap:8px;align-items:center;padding:10px;flex-shrink:0;border-bottom:1px solid #e5e5e5">
 <button class="btn" onclick="closeViewer()">Back</button>
 <b id="viewerName" style="flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"></b>
-<a class="btn" id="viewerDownload" href="#" download style="text-decoration:none">Download</a>
+<button class="btn" id="viewerDownload">Download</button>
 </div>
 <div id="viewerPages" style="flex:1;overflow:auto;background:#f2f2f2;padding:12px;text-align:center"></div>
 </div>
@@ -146,7 +146,7 @@ async function openViewer(file,name){
  const token=++viewerToken;
  document.getElementById("viewer").style.display="flex";
  document.getElementById("viewerName").textContent=name;
- const d=document.getElementById("viewerDownload");d.href=file;d.setAttribute("download",name);
+ const d=document.getElementById("viewerDownload");d.onclick=()=>downloadPdf(file,name);
  const box=document.getElementById("viewerPages");
  box.innerHTML="<p style='padding:30px'>Loading PDF...</p>";
  document.body.style.overflow="hidden";
@@ -209,9 +209,17 @@ function show(v,el){currentView=v;document.getElementById("menuBtn").innerHTML=v
  document.getElementById("side").classList.remove("open");document.getElementById("backdrop").classList.remove("show");
  window.scrollTo(0,0);
 }
+async function downloadPdf(url,name){
+ try{
+  const r=await fetch(url);const b=await r.blob();
+  const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=name;
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+ }catch(e){window.open(url,"_blank")}
+}
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function card(p){
- return `<div class="card"><span class="pdflogo">PDF</span><div class="tag">${esc(p.subject.toUpperCase())}</div><h4>${esc(p.name)}</h4><p>${p.pages||""} ${p.size||""}</p><div class="actions"><button class="btn" onclick="openViewer(this.dataset.file,this.dataset.name)" data-file="${esc(p.file)}" data-name="${esc(p.name)}">View</button><a class="btn" style="background:#fff;color:#000;border:2px solid #000" href="${esc(p.file)}" download="${esc(p.name)}">Download</a></div></div>`;
+ return `<div class="card"><span class="pdflogo">PDF</span><div class="tag">${esc(p.subject.toUpperCase())}</div><h4>${esc(p.name)}</h4><p>${p.pages||""} ${p.size||""}</p><div class="actions"><button class="btn" onclick="openViewer(this.dataset.file,this.dataset.name)" data-file="${esc(p.file)}" data-name="${esc(p.name)}">View</button><button class="btn" style="background:#fff;color:#000;border:2px solid #000" onclick="downloadPdf(this.dataset.file,this.dataset.name)" data-file="${esc(p.file)}" data-name="${esc(p.name)}">Download</button></div></div>`;
 }
 let searching=false;
 function searchMode(on){searching=on;document.getElementById("topBtn").textContent=on?"Search":"Upload PDF"}
