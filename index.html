@@ -212,7 +212,7 @@ function closePicker(){const p=document.getElementById("picker");p.classList.add
 </main>
 <script>
 const SUBJECTS=["Maths","Science","Social Science","English","Elective","Assamese"];
-const ENG_SUBJECTS=["Maths","Science","Social Science","English","Elective","Advanced Maths"];
+const ENG_SUBJECTS=["Maths","Science","Social Science","English","Elective","Eng Advanced Math"];
 function curSubjects(){return engMode?ENG_SUBJECTS:SUBJECTS}
 const HIDE_ONE=["bongaigaon_top15_arabic_translations.pdf", "hslc_examination_2027_programme_clean_text-v2.pdf", "2nd_unit_test_syllabus_science.pdf", "bongaigaon_2nd_unit_test_2026_27_programme.pdf", "maths_ch1_real_numbers_assamese.pdf", "maths_ch2_polynomials_assamese.pdf", "maths_ch3_pair_of_linear_equations_assamese.pdf", "science_ch1_chemical_reactions_english_medium.pdf", "maths_ch1_real_numbers_english_medium.pdf", "social_science_history_ch1_english_medium.pdf", "advanced_maths_ch1_english_medium.pdf"];
 let pdfs=[],filter="Maths",engMode=false;
@@ -273,7 +273,7 @@ function render(){
  if(searchedSubject)filter=searchedSubject;
  const words=q.split(/\s+/).filter(Boolean);
  const mp=mediumPdfs();
- const list=mp.filter(p=>q?words.every(w=>(p.name+" "+p.subject).toLowerCase().includes(w)):(filter==="All"||p.subject===filter||(filter==="Advanced Maths"&&/advanced/i.test(p.name))));
+ const list=mp.filter(p=>q?words.every(w=>(p.name+" "+p.subject).toLowerCase().includes(w)):(filter==="All"||p.subject===filter||(filter==="Eng Advanced Math"&&/advanced/i.test(p.name))));
  document.getElementById("pdfGrid").innerHTML=list.length?list.map(card).join(""):q?"<p style=\"font-size:13.5px;color:#555\">No results found.</p>":"<p style=\"font-size:13.5px;color:#555\">No PDFs yet. Upload to get started.</p>";
  document.getElementById("allGrid").innerHTML=mp.length?mp.map(card).join(""):"<p>No PDFs yet.</p>";
  const pyq=mp.filter(p=>p.type==="pyq");
@@ -283,7 +283,7 @@ function render(){
  const mcq=mp.filter(p=>/mcq/i.test(p.name));
  document.getElementById("mcqGrid").innerHTML=mcq.length?mcq.map(card).join(""):"<p>No MCQ uploaded yet.</p>";
  document.getElementById("subjectCards").innerHTML=curSubjects().map(s=>{
-  const n=mp.filter(p=>p.subject===s||(s==="Advanced Maths"&&/advanced/i.test(p.name))).length;
+  const n=mp.filter(p=>p.subject===s||(s==="Eng Advanced Math"&&/advanced/i.test(p.name))).length;
   return `<div class="subject ${filter===s?"active":""}" onclick="setFilter('${s}')"><b>${s}</b><span>${n} PDFs</span></div>`}).join("");
  document.getElementById("sideSubjects").innerHTML=curSubjects().map(s=>`<a onclick="setFilter('${s}')">${s}</a>`).join("");
  
@@ -311,7 +311,7 @@ function detect(input){
    <p id="pct-${id}">Ready to upload</p>
    <label style="display:block;margin:14px 0 6px"><b>Subject</b></label>
    <input type="hidden" id="subj-${id}" value="${subject}">
-   <button type="button" id="subj-${id}Btn" onclick="openPicker('subj-${id}','Choose Subject',[...SUBJECTS,'Advanced Maths'])" style="width:100%;padding:14px;border:1px solid #ccc;border-radius:10px;background:#fff;text-align:left;font-size:16px;cursor:pointer">${subject}</button>
+   <button type="button" id="subj-${id}Btn" onclick="openPicker('subj-${id}','Choose Subject',[...SUBJECTS,'Eng Advanced Math'])" style="width:100%;padding:14px;border:1px solid #ccc;border-radius:10px;background:#fff;text-align:left;font-size:16px;cursor:pointer">${subject}</button>
    <label style="display:block;margin:14px 0 6px"><b>Type</b></label>
    <input type="hidden" id="type-${id}" value="${type}">
    <button type="button" id="type-${id}Btn" onclick="openPicker('type-${id}','Choose Type',['Notes','PYQ','MCQ','Essay'])" style="width:100%;padding:14px;border:1px solid #ccc;border-radius:10px;background:#fff;text-align:left;font-size:16px;cursor:pointer">${type}</button>
