@@ -274,7 +274,7 @@ function doSearch(){const q=(document.getElementById("search").value||"").trim()
  document.getElementById("search").blur();}
 let typeSubject={pyq:"All",essay:"All",mcq:"All"};
 function setTypeSubject(t,s){typeSubject[t]=s;render()}
-function typeChips(t){return ["All",...curSubjects()].map(s=>`<button onclick="setTypeSubject('${t}','${s}')" style="padding:8px 14px;border-radius:99px;border:1px solid #000;background:${typeSubject[t]===s?"#000":"#fff"};color:${typeSubject[t]===s?"#fff":"#000"};font-size:13px;cursor:pointer">${s}</button>`).join("")}
+function typeChips(t,list){const subs=curSubjects().filter(s=>list.some(p=>p.subject===s||(s==="Eng Advanced Math"&&/advanced/i.test(p.name))));return ["All",...subs].map(s=>`<button onclick="setTypeSubject('${t}','${s}')" style="padding:8px 14px;border-radius:99px;border:1px solid #000;background:${typeSubject[t]===s?"#000":"#fff"};color:${typeSubject[t]===s?"#fff":"#000"};font-size:13px;cursor:pointer">${s}</button>`).join("")}
 function byTypeSubject(list,t){const s=typeSubject[t];return s==="All"?list:list.filter(p=>p.subject===s||(s==="Eng Advanced Math"&&/advanced/i.test(p.name)))}
 function render(){
  const q=(document.getElementById("search").value||"").trim().toLowerCase();
@@ -285,11 +285,11 @@ function render(){
  const list=mp.filter(p=>q?words.every(w=>(p.name+" "+p.subject).toLowerCase().includes(w)):(filter==="All"||p.subject===filter||(filter==="Eng Advanced Math"&&/advanced/i.test(p.name))));
  document.getElementById("pdfGrid").innerHTML=list.length?list.map(card).join(""):q?"<p style=\"font-size:13.5px;color:#555\">No results found.</p>":"<p style=\"font-size:13.5px;color:#555\">No PDFs yet. Upload to get started.</p>";
  document.getElementById("allGrid").innerHTML=mp.length?mp.map(card).join(""):"<p>No PDFs yet.</p>";
- document.getElementById("pyqSubjects").innerHTML=typeChips("pyq");const pyq=byTypeSubject(mp.filter(p=>p.type==="pyq"),"pyq");
+ const pyqAll=mp.filter(p=>p.type==="pyq");document.getElementById("pyqSubjects").innerHTML=typeChips("pyq",pyqAll);const pyq=byTypeSubject(pyqAll,"pyq");
  document.getElementById("pyqGrid").innerHTML=pyq.length?pyq.map(card).join(""):"<p>No PYQ uploaded yet.</p>";
- document.getElementById("essaySubjects").innerHTML=typeChips("essay");const essay=byTypeSubject(mp.filter(p=>/essay/i.test(p.name)),"essay");
+ const essayAll=mp.filter(p=>/essay/i.test(p.name));document.getElementById("essaySubjects").innerHTML=typeChips("essay",essayAll);const essay=byTypeSubject(essayAll,"essay");
  document.getElementById("essayGrid").innerHTML=essay.length?essay.map(card).join(""):"<p>No Essay uploaded yet.</p>";
- document.getElementById("mcqSubjects").innerHTML=typeChips("mcq");const mcq=byTypeSubject(mp.filter(p=>/mcq/i.test(p.name)),"mcq");
+ const mcqAll=mp.filter(p=>/mcq/i.test(p.name));document.getElementById("mcqSubjects").innerHTML=typeChips("mcq",mcqAll);const mcq=byTypeSubject(mcqAll,"mcq");
  document.getElementById("mcqGrid").innerHTML=mcq.length?mcq.map(card).join(""):"<p>No MCQ uploaded yet.</p>";
  document.getElementById("subjectCards").innerHTML=curSubjects().map(s=>{
   const n=mp.filter(p=>p.subject===s||(s==="Eng Advanced Math"&&/advanced/i.test(p.name))).length;
