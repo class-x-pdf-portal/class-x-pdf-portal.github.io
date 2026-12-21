@@ -293,6 +293,7 @@ function startUpload(id){
  xhr.onerror=()=>{ub.disabled=false;ub.textContent="Upload failed, try again"};
  xhr.send(f);
 }
+fetch(SB_URL+"/rest/v1/visits",{method:"POST",headers:{apikey:SB_KEY,Authorization:"Bearer "+SB_KEY,"Content-Type":"application/json"},body:"{}"}).catch(()=>{});
 render();
 </script>
 </body>
