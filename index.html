@@ -189,6 +189,8 @@ function closePicker(){document.getElementById("picker").style.display="none"}
 </main>
 <script>
 const SUBJECTS=["Maths","Science","Social Science","English","Elective","Assamese"];
+const ENG_SUBJECTS=["Maths","Science","Social Science","English","Elective","Advanced Maths"];
+function curSubjects(){return engMode?ENG_SUBJECTS:SUBJECTS}
 let pdfs=[],filter="Maths",engMode=false;
 function isEng(p){return /english|eng[_ ]?medium/i.test(p.name)}
 function mediumPdfs(){return pdfs.filter(p=>engMode?isEng(p):!isEng(p)||p.subject==="English")}
@@ -215,7 +217,7 @@ function searchMode(on){searching=on;document.getElementById("topBtn").textConte
 function topBtnClick(){if(searching){doSearch()}else{show("upload")}}
 function subjectFromSearch(q){
  if(!q||q.length<3)return null;
- return SUBJECTS.find(x=>{const s=x.toLowerCase();return s===q||s.startsWith(q)||q.startsWith(s)})||null;
+ return curSubjects().find(x=>{const s=x.toLowerCase();return s===q||s.startsWith(q)||q.startsWith(s)})||null;
 }
 function doSearch(){const q=(document.getElementById("search").value||"").trim().toLowerCase();
  const subj=subjectFromSearch(q);
@@ -228,7 +230,7 @@ function render(){
  if(searchedSubject)filter=searchedSubject;
  const words=q.split(/\s+/).filter(Boolean);
  const mp=mediumPdfs();
- const list=mp.filter(p=>q?words.every(w=>(p.name+" "+p.subject).toLowerCase().includes(w)):(filter==="All"||p.subject===filter));
+ const list=mp.filter(p=>q?words.every(w=>(p.name+" "+p.subject).toLowerCase().includes(w)):(filter==="All"||p.subject===filter||(filter==="Advanced Maths"&&/advanced/i.test(p.name))));
  document.getElementById("pdfGrid").innerHTML=list.length?list.map(card).join(""):q?"<p style=\"font-size:13.5px;color:#555\">No results found.</p>":"<p style=\"font-size:13.5px;color:#555\">No PDFs yet. Upload to get started.</p>";
  document.getElementById("allGrid").innerHTML=mp.length?mp.map(card).join(""):"<p>No PDFs yet.</p>";
  const pyq=mp.filter(p=>p.type==="pyq");
@@ -237,10 +239,10 @@ function render(){
  document.getElementById("essayGrid").innerHTML=essay.length?essay.map(card).join(""):"<p>No Essay uploaded yet.</p>";
  const mcq=mp.filter(p=>/mcq/i.test(p.name));
  document.getElementById("mcqGrid").innerHTML=mcq.length?mcq.map(card).join(""):"<p>No MCQ uploaded yet.</p>";
- document.getElementById("subjectCards").innerHTML=SUBJECTS.map(s=>{
-  const n=mp.filter(p=>p.subject===s).length;
+ document.getElementById("subjectCards").innerHTML=curSubjects().map(s=>{
+  const n=mp.filter(p=>p.subject===s||(s==="Advanced Maths"&&/advanced/i.test(p.name))).length;
   return `<div class="subject ${filter===s?"active":""}" onclick="setFilter('${s}')"><b>${s}</b><span>${n} PDFs</span></div>`}).join("");
- document.getElementById("sideSubjects").innerHTML=SUBJECTS.map(s=>`<a onclick="setFilter('${s}')">${s}</a>`).join("");
+ document.getElementById("sideSubjects").innerHTML=curSubjects().map(s=>`<a onclick="setFilter('${s}')">${s}</a>`).join("");
  
 }
 function setFilter(s){filter=s;show("home");render()}
