@@ -132,6 +132,8 @@ section{animation:fadeUp .35s ease both}
 <section id="view-disclaimer" style="display:none"><h2>Disclaimer</h2><p class="sub">Please read carefully.</p><p style="line-height:1.7">All study material on this website is provided for educational help only. We try to keep information correct, but we do not guarantee that every note is complete or error-free. Always verify important answers with your school textbook and teacher. This website is not affiliated with any school, board or government body.</p></section>
 <section id="view-copyright" style="display:none"><h2>Copyright / DMCA</h2><p class="sub">Copyright owners can contact us.</p><p style="line-height:1.7">If you believe any PDF on this website violates your copyright, contact us with the file name and proof of ownership. We will review and remove the content as soon as possible.</p></section>
 <section id="view-contact" style="display:none"><h2>Contact</h2><p class="sub">Questions, corrections or copyright requests.</p><p style="line-height:1.7">Email: ai8472826472@gmail.com<br>Please write the PDF name clearly in your message.</p></section>
+<section id="view-about" style="display:none"><h2>About Us</h2><p class="sub">About CLASS X PORTAL</p><p style="line-height:1.7">CLASS X PORTAL is a free study website for Class 10 students of Assam. We provide notes, important questions and answers, previous year questions, MCQ and essay PDFs for Assamese Medium and English Medium students, all in one place.</p></section>
+<section id="view-cookie" style="display:none"><h2>Cookie Policy</h2><p class="sub">How cookies are used</p><p style="line-height:1.7">This website may use small cookies to remember your preferences and to understand how many students visit the website. Cookies do not collect your name, password or personal files. You can block cookies in your browser settings at any time.</p></section>
 <footer style="border-top:1px solid #e5e5e5;margin-top:26px;padding:16px 0;color:#555;font-size:12.5px;line-height:1.5">
 <div style="display:flex;gap:8px 14px;flex-wrap:wrap;margin-bottom:9px">
 <a href="#" onclick="show('terms');return false" style="color:#111">Terms &amp; Conditions</a>
@@ -139,6 +141,8 @@ section{animation:fadeUp .35s ease both}
 <a href="#" onclick="show('disclaimer');return false" style="color:#111">Disclaimer</a>
 <a href="#" onclick="show('copyright');return false" style="color:#111">Copyright / DMCA</a>
 <a href="#" onclick="show('contact');return false" style="color:#111">Contact</a>
+<a href="#" onclick="show('about');return false" style="color:#111">About Us</a>
+<a href="#" onclick="show('cookie');return false" style="color:#111">Cookie Policy</a>
 <a href="https://t.me/arifulislamays" target="_blank" style="color:#111;font-weight:700">Message Admin</a>
 </div>
 <p>&copy; 2026 CLASS X PORTAL. All rights reserved.</p>
@@ -231,7 +235,7 @@ let currentView="home";
 function menuOrBack(){if(currentView!=="home"){show("home")}else{toggleMenu()}}
 function toggleMenu(){document.getElementById("side").classList.toggle("open");document.getElementById("backdrop").classList.toggle("show")}
 function show(v,el){currentView=v;document.getElementById("menuBtn").innerHTML=v==="home"?'<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>':'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H5"/><path d="M11 5l-7 7 7 7"/></svg>';
- ["home","all","pyq","essay","mcq","upload","ai","terms","privacy","disclaimer","copyright","contact"].forEach(x=>document.getElementById("view-"+x).style.display=x===v?"block":"none");
+ ["home","all","pyq","essay","mcq","upload","ai","terms","privacy","disclaimer","copyright","contact","about","cookie"].forEach(x=>document.getElementById("view-"+x).style.display=x===v?"block":"none");
  document.querySelectorAll("aside a").forEach(a=>a.classList.remove("active"));
  if(el)el.classList.add("active");
  document.getElementById("side").classList.remove("open");document.getElementById("backdrop").classList.remove("show");
