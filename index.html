@@ -213,18 +213,23 @@ function show(v,el){currentView=v;document.getElementById("menuBtn").innerHTML=v
 async function downloadPdf(url,name){
  try{
   const r=await fetch(url);const b=await r.blob();
-  const file=new File([b],name,{type:"application/pdf"});
-  if(navigator.canShare&&navigator.canShare({files:[file]})){
-   await navigator.share({files:[file],title:name});return;
-  }
   const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=name;
   document.body.appendChild(a);a.click();a.remove();
   setTimeout(()=>URL.revokeObjectURL(a.href),4000);
  }catch(e){if(e&&e.name!=="AbortError")alert("Download nahi ho paya, phir se try karo")}
 }
+async function sharePdf(url,name){
+ try{
+  const r=await fetch(url);const b=await r.blob();
+  const file=new File([b],name,{type:"application/pdf"});
+  if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:name});return;}
+  if(navigator.share){await navigator.share({title:name,url:location.href});return;}
+  await navigator.clipboard.writeText(location.href);alert("Website link copy ho gaya");
+ }catch(e){}
+}
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function card(p){
- return `<div class="card"><span class="pdflogo">PDF</span><div class="tag">${esc(p.subject.toUpperCase())}</div><h4>${esc(p.name)}</h4><p>${p.pages||""} ${p.size||""}</p><div class="actions"><button class="btn" onclick="openViewer(this.dataset.file,this.dataset.name)" data-file="${esc(p.file)}" data-name="${esc(p.name)}">View</button><button class="btn" style="background:#fff;color:#000;border:2px solid #000" onclick="downloadPdf(this.dataset.file,this.dataset.name)" data-file="${esc(p.file)}" data-name="${esc(p.name)}">Download</button></div></div>`;
+ return `<div class="card"><span class="pdflogo">PDF</span><div class="tag">${esc(p.subject.toUpperCase())}</div><h4>${esc(p.name)}</h4><p>${p.pages||""} ${p.size||""}</p><div class="actions"><button class="btn" onclick="openViewer(this.dataset.file,this.dataset.name)" data-file="${esc(p.file)}" data-name="${esc(p.name)}">View</button><button class="btn" style="background:#fff;color:#000;border:2px solid #000" onclick="downloadPdf(this.dataset.file,this.dataset.name)" data-file="${esc(p.file)}" data-name="${esc(p.name)}">Download</button><button class="btn" style="background:#fff;color:#000;border:2px solid #000;grid-column:1/-1" onclick="sharePdf(this.dataset.file,this.dataset.name)" data-file="${esc(p.file)}" data-name="${esc(p.name)}">Share</button></div></div>`;
 }
 let searching=false;
 function searchMode(on){searching=on;document.getElementById("topBtn").textContent=on?"Search":"Upload PDF"}
