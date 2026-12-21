@@ -74,6 +74,7 @@ h2{font-size:22px;margin-bottom:5px}.sub{color:#555;margin-bottom:14px;font-size
 <button class="btn" id="topBtn" onclick="topBtnClick()">Upload PDF</button>
 </div>
 <section id="view-home">
+<button class="btn" id="mediumBtn" style="width:100%;padding:13px 2px;font-size:15px;margin-bottom:12px" onclick="toggleMedium()">For English Medium</button>
 <div class="subjects" id="subjectCards"></div>
 <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:22px">
 <button class="btn" style="padding:11px 2px;font-size:13.5px" onclick="show('pyq')">PYQ</button>
@@ -81,7 +82,7 @@ h2{font-size:22px;margin-bottom:5px}.sub{color:#555;margin-bottom:14px;font-size
 <button class="btn" style="padding:11px 2px;font-size:13.5px" onclick="show('mcq')">MCQ</button>
 </div>
 
-<h3 style="margin-bottom:10px;font-size:15.5px">Latest PDFs</h3>
+<h3 id="latestTitle" style="margin-bottom:10px;font-size:15.5px">Latest PDFs</h3>
 <div class="grid" id="pdfGrid"></div>
 
 </section>
@@ -188,7 +189,10 @@ function closePicker(){document.getElementById("picker").style.display="none"}
 </main>
 <script>
 const SUBJECTS=["Maths","Science","Social Science","English","Elective","Assamese"];
-let pdfs=[],filter="Maths";
+let pdfs=[],filter="Maths",engMode=false;
+function isEng(p){return /english|eng[_ ]?medium/i.test(p.name)}
+function mediumPdfs(){return pdfs.filter(p=>engMode?isEng(p):!isEng(p)||p.subject==="English")}
+function toggleMedium(){engMode=!engMode;document.getElementById("mediumBtn").textContent=engMode?"For Assamese Medium":"For English Medium";document.getElementById("latestTitle").textContent=engMode?"English Medium PDFs":"Latest PDFs";filter="Maths";show("home");render()}
 const SB_URL="https://nltftrmuowpassjohnke.supabase.co",SB_KEY="sb_publishable_SO2DDFqXZRWQVi-kfkQmTQ_urGCaeIA";
 fetch(SB_URL+"/rest/v1/pdfs?select=*&order=id.desc",{headers:{apikey:SB_KEY,Authorization:"Bearer "+SB_KEY}})
 .then(r=>r.json()).then(d=>{pdfs=d.filter(x=>x.type!=="visit").map(x=>({name:x.name,subject:x.subject,type:x.type,size:x.size,file:x.file_url}));render()}).catch(()=>render());
@@ -223,17 +227,18 @@ function render(){
  const searchedSubject=subjectFromSearch(q);
  if(searchedSubject)filter=searchedSubject;
  const words=q.split(/\s+/).filter(Boolean);
- const list=pdfs.filter(p=>q?words.every(w=>(p.name+" "+p.subject).toLowerCase().includes(w)):(filter==="All"||p.subject===filter));
+ const mp=mediumPdfs();
+ const list=mp.filter(p=>q?words.every(w=>(p.name+" "+p.subject).toLowerCase().includes(w)):(filter==="All"||p.subject===filter));
  document.getElementById("pdfGrid").innerHTML=list.length?list.map(card).join(""):q?"<p style=\"font-size:13.5px;color:#555\">No results found.</p>":"<p style=\"font-size:13.5px;color:#555\">No PDFs yet. Upload to get started.</p>";
- document.getElementById("allGrid").innerHTML=pdfs.length?pdfs.map(card).join(""):"<p>No PDFs yet.</p>";
- const pyq=pdfs.filter(p=>p.type==="pyq");
+ document.getElementById("allGrid").innerHTML=mp.length?mp.map(card).join(""):"<p>No PDFs yet.</p>";
+ const pyq=mp.filter(p=>p.type==="pyq");
  document.getElementById("pyqGrid").innerHTML=pyq.length?pyq.map(card).join(""):"<p>No PYQ uploaded yet.</p>";
- const essay=pdfs.filter(p=>/essay/i.test(p.name));
+ const essay=mp.filter(p=>/essay/i.test(p.name));
  document.getElementById("essayGrid").innerHTML=essay.length?essay.map(card).join(""):"<p>No Essay uploaded yet.</p>";
- const mcq=pdfs.filter(p=>/mcq/i.test(p.name));
+ const mcq=mp.filter(p=>/mcq/i.test(p.name));
  document.getElementById("mcqGrid").innerHTML=mcq.length?mcq.map(card).join(""):"<p>No MCQ uploaded yet.</p>";
  document.getElementById("subjectCards").innerHTML=SUBJECTS.map(s=>{
-  const n=pdfs.filter(p=>p.subject===s).length;
+  const n=mp.filter(p=>p.subject===s).length;
   return `<div class="subject ${filter===s?"active":""}" onclick="setFilter('${s}')"><b>${s}</b><span>${n} PDFs</span></div>`}).join("");
  document.getElementById("sideSubjects").innerHTML=SUBJECTS.map(s=>`<a onclick="setFilter('${s}')">${s}</a>`).join("");
  
