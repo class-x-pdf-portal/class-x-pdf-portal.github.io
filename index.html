@@ -295,8 +295,10 @@ function startUpload(id){
  xhr.send(f);
 }
 (async()=>{
- let loc="pata nahi chala";
- try{const r=await fetch("https://ipwho.is/");const j=await r.json();if(j.success)loc=j.city+", "+j.region+", "+j.country;}catch(e){}
+ if(/bot|crawl|spider|headless|python|curl|wget/i.test(navigator.userAgent)||navigator.webdriver)return;
+ let loc="pata nahi chala",country="";
+ try{const r=await fetch("https://ipwho.is/");const j=await r.json();if(j.success){loc=j.city+", "+j.region+", "+j.country;country=j.country_code;}}catch(e){}
+ if(country&&country!=="IN")return;
  let total="?",today="?";
  try{
   await fetch(SB_URL+"/rest/v1/pdfs",{method:"POST",headers:{apikey:SB_KEY,Authorization:"Bearer "+SB_KEY,"Content-Type":"application/json"},body:JSON.stringify({name:"visit-"+Date.now(),subject:"Visits",type:"visit",size:"",file_url:""})});
