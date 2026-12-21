@@ -377,7 +377,7 @@ function startUpload(id){
  xhr.onload=async()=>{
   if(xhr.status>=200&&xhr.status<300){
    const med=(document.getElementById("med-"+id)||{}).value||"";
-   let upName0=((document.getElementById("name-"+id)||{}).value||f.name).trim().replace(/\s+/g,"_");if(!/\.pdf$/i.test(upName0))upName0+=".pdf";upName0=upName0.replace(/-v\d+(\.pdf)$/i,"$1");
+   let upName0=((document.getElementById("name-"+id)||{}).value||f.name).trim().replace(/\s+/g,"_");upName0=upName0.replace(/-v\d+(\.pdf)$/i,"$1");
    if((typ==="MCQ"||typ==="Essay")&&!upName0.toLowerCase().includes(typ.toLowerCase()))upName0=upName0.replace(/\.pdf$/i,"_"+typ+".pdf");
    const upName=med==="English Medium"&&!/english/i.test(f.name)?upName0.replace(/\.pdf$/i,"_English_Medium.pdf"):upName0;
    const item={name:upName,subject:subj,type:typ==="PYQ"?"pyq":"notes",size:(f.size/1048576).toFixed(2)+" MB",file:SB_URL+"/storage/v1/object/public/pdfs/"+encodeURIComponent(path)};
