@@ -212,7 +212,7 @@ function openPicker(target,title,options){pickerTarget=target;document.getElemen
  const cur=document.getElementById(target).value;
  document.getElementById("pickerOptions").innerHTML=options.map(o=>`<button onclick="pickOption('${o}')" style="display:block;width:100%;text-align:left;padding:14px;margin-bottom:8px;border:1px solid ${o===cur?"#000":"#ddd"};border-radius:18px;background:${o===cur?"#000":"#fff"};color:${o===cur?"#fff":"#111"};font-size:16px;cursor:pointer">${o}</button>`).join("");
  const pp=document.getElementById("picker");pp.classList.remove("closing");pp.style.display="flex"}
-function pickOption(v){document.getElementById(pickerTarget).value=v;document.getElementById(pickerTarget+"Btn").textContent=v;closePicker()}
+function pickOption(v){const t=document.getElementById(pickerTarget);t.dataset.manual="1";t.value=v;document.getElementById(pickerTarget+"Btn").textContent=v;closePicker()}
 function closePicker(){const p=document.getElementById("picker");p.classList.add("closing");setTimeout(()=>{p.style.display="none";p.classList.remove("closing")},220)}
 </script>
 </main>
@@ -315,7 +315,7 @@ function detect(input){
    <div class="tag">AI DETECTED</div><h4 style="padding-right:36px">${esc(f.name)}</h4>
    <p>Size: ${(f.size/1048576).toFixed(2)} MB</p>
    <div style="background:#eee;border-radius:99px;height:14px;overflow:hidden;margin:14px 0 6px"><div id="bar-${id}" style="background:#000;height:100%;width:0%"></div></div>
-   <p id="pct-${id}">Ready to upload</p>
+   <p id="pct-${id}">AI is reading your PDF... You can tap Subject, Type or Medium to change anytime.</p>
    <label style="display:block;margin:14px 0 6px"><b>Subject</b></label>
    <input type="hidden" id="subj-${id}" value="${subject}">
    <button type="button" id="subj-${id}Btn" onclick="openPicker('subj-${id}','Choose Subject',[...SUBJECTS,'Eng Advanced Math'])" style="width:100%;padding:14px;border:1px solid #ccc;border-radius:18px;background:#fff;text-align:left;font-size:16px;cursor:pointer">${subject}</button>
@@ -326,9 +326,34 @@ function detect(input){
    <input type="hidden" id="med-${id}" value="${engMode?"English Medium":"Assamese Medium"}">
    <button type="button" id="med-${id}Btn" onclick="openPicker('med-${id}','Choose Medium',['Assamese Medium','English Medium'])" style="width:100%;padding:14px;border:1px solid #ccc;border-radius:18px;background:#fff;text-align:left;font-size:16px;cursor:pointer">${engMode?"English Medium":"Assamese Medium"}</button>
    <button class="btn" id="upBtn-${id}" style="width:100%;margin-top:18px" onclick="startUpload('${id}')">Upload</button>`;
-  document.getElementById("detectResult").appendChild(div);
+  document.getElementById("detectResult").appendChild(div);aiDetect(f,id);
  });
  input.value="";
+}
+async function aiDetect(f,id){
+ const set=(k,v)=>{const el=document.getElementById(k+"-"+id);if(el&&!el.dataset.manual){el.value=v;document.getElementById(k+"-"+id+"Btn").textContent=v}};
+ try{
+  if(!window.pdfjsLib)throw 0;
+  pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+  const pdf=await pdfjsLib.getDocument({data:await f.arrayBuffer()}).promise;
+  let text="";
+  for(let n=1;n<=Math.min(3,pdf.numPages);n++){const pg=await pdf.getPage(n);const tc=await pg.getTextContent();text+=" "+tc.items.map(i=>i.str).join(" ")}
+  const t=text.toLowerCase();
+  if(t.trim().length>20){
+   const rules=[["Eng Advanced Math",["advanced mathematics","advanced maths"]],["Elective",["arabic","nashid","talim al"]],["Science",["general science","physics","chemistry","biology","electricity","chemical reaction","carbon compound","reproduction","heredity","magnetic effect","light reflection","acid","cell biology"]],["Maths",["mathematics","quadratic equation","trigonometry","polynomial","arithmetic progression","real numbers","pair of linear","probability","coordinate geometry"]],["Social Science",["social science","history","geography","political science","economics","civics"]],["English",["first flight","footprints without feet","english grammar","letter to god","nelson mandela","prose section","writing skills"]],["Assamese",["sahitya chayanika","baichitryamoy","kanair chaturi","assamese literature"]]];
+   let best=null,bestScore=0;
+   for(const [subj,words] of rules){let sc=0;for(const w of words)if(t.includes(w))sc+=w.length;if(sc>bestScore){bestScore=sc;best=subj}}
+   if(best)set("subj",best);
+   if(/\bmcq\b|multiple choice/.test(t))set("type","MCQ");
+   else if(/previous year|\bpyq\b|question paper/.test(t))set("type","PYQ");
+   else if(/\bessay\b/.test(t))set("type","Essay");
+   else set("type","Notes");
+   const assameseChars=(text.match(/[\u0980-\u09FF]/g)||[]).length;
+   if(t.includes("english medium"))set("med","English Medium");
+   else if(t.includes("assamese medium")||assameseChars>50)set("med","Assamese Medium");
+  }
+ }catch(e){}
+ const pct=document.getElementById("pct-"+id);if(pct&&pct.textContent.startsWith("AI is reading"))pct.textContent="Ready to upload. You can tap Subject, Type or Medium to change.";
 }
 function cancelPending(id){delete pendingFiles[id];const c=document.getElementById("card-"+id);if(c){c.style.transition="opacity .25s,transform .25s";c.style.opacity="0";c.style.transform="scale(.95)";setTimeout(()=>c.remove(),250)}}
 function startUpload(id){
