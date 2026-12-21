@@ -249,7 +249,7 @@ async function sharePdf(url,name){
  const link=location.origin+location.pathname+"?pdf="+encodeURIComponent(name);
  try{
   if(navigator.share){await navigator.share({title:name,text:name,url:link});return;}
-  await navigator.clipboard.writeText(link);alert("PDF link copy ho gaya");
+  await navigator.clipboard.writeText(link);alert("PDF link copied");
  }catch(e){}
 }
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
