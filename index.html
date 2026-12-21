@@ -96,7 +96,7 @@ section{animation:fadeUp .35s ease both}
 <button class="btn" id="topBtn" onclick="topBtnClick()">Upload PDF</button>
 </div>
 <section id="view-home">
-<button class="btn" id="mediumBtn" style="width:100%;padding:13px 2px;font-size:15px;margin-bottom:12px" onclick="toggleMedium()">Open English Medium</button>
+<button class="btn" id="mediumBtn" style="width:100%;padding:13px 2px;font-size:15px;margin-bottom:12px" onclick="toggleMedium()">Open English Medium &nbsp;&gt;</button>
 <div class="subjects" id="subjectCards"></div>
 <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:22px">
 <button class="btn" style="padding:11px 2px;font-size:13.5px" onclick="show('pyq')">PYQ</button>
@@ -104,7 +104,7 @@ section{animation:fadeUp .35s ease both}
 <button class="btn" style="padding:11px 2px;font-size:13.5px" onclick="show('mcq')">MCQ</button>
 </div>
 
-<h3 id="latestTitle" style="margin-bottom:10px;font-size:15.5px">Latest PDFs</h3>
+<div style="display:flex;justify-content:space-between;align-items:center"><h3 id="latestTitle" style="margin-bottom:10px;font-size:15.5px">Latest PDFs</h3><span style="font-size:12px;color:#666">View All &rarr;</span></div>
 <div class="grid" id="pdfGrid"></div>
 
 </section>
@@ -293,7 +293,7 @@ function render(){
  document.getElementById("mcqGrid").innerHTML=mcq.length?mcq.map(card).join(""):"<p>No MCQ uploaded yet.</p>";
  document.getElementById("subjectCards").innerHTML=curSubjects().map(s=>{
   const n=mp.filter(p=>s==="Eng Advanced Math"?/advanced/i.test(p.name):p.subject===s&&!/advanced/i.test(p.name)).length;
-  const ic=p=>`<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;const icons={"Maths":ic('<path d="M3 15l4-9 3 12 3-8h8"/>'),"Science":ic('<path d="M10 3h4M11 3v6l-5 9a2 2 0 0 0 2 3h8a2 2 0 0 0 2-3l-5-9V3"/>'),"Social Science":ic('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>'),"English":ic('<path d="M12 6c-2-2-6-2-8-1v14c2-1 6-1 8 1 2-2 6-2 8-1V5c-2-1-6-1-8 1zM12 6v14"/>'),"Elective":ic('<path d="M8 6h13M8 12h13M8 18h13M4 6h.01M4 12h.01M4 18h.01"/>'),"Assamese":"\u0985","Eng Advanced Math":ic('<path d="M18 5H8l6 7-6 7h10"/>')};return `<div class="subject ${filter===s?"active":""}" onclick="setFilter('${s}')"><span style="font-size:20px;line-height:1.2">${icons[s]||""}</span><b>${s}</b></div>`}).join("");
+  const ic=p=>`<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;const icons={"Maths":'\u221ax',"Science":ic('<path d="M10 3h4M11 3v6l-5 9a2 2 0 0 0 2 3h8a2 2 0 0 0 2-3l-5-9V3"/>'),"Social Science":ic('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>'),"English":ic('<path d="M12 6c-2-2-6-2-8-1v14c2-1 6-1 8 1 2-2 6-2 8-1V5c-2-1-6-1-8 1zM12 6v14"/>'),"Elective":ic('<path d="M8 6h13M8 12h13M8 18h13M4 6h.01M4 12h.01M4 18h.01"/>'),"Assamese":"\u0985","Eng Advanced Math":ic('<path d="M18 5H8l6 7-6 7h10"/>')};return `<div class="subject ${filter===s?"active":""}" onclick="setFilter('${s}')"><span style="font-size:20px;line-height:1.2">${icons[s]||""}</span><b>${s}</b></div>`}).join("");
  document.getElementById("sideSubjects").innerHTML=curSubjects().map(s=>`<a onclick="setFilter('${s}')">${s}</a>`).join("");
  
 }
