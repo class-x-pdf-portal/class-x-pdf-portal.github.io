@@ -299,7 +299,7 @@ function startUpload(id){
  const ua=navigator.userAgent;
  const device=/Android/i.test(ua)?"Android Mobile":/iPhone|iPad/i.test(ua)?"iPhone/iPad":/Windows/i.test(ua)?"Computer (Windows)":"Doosra device";
  const from=document.referrer?document.referrer:"Seedha link khola";
- const text="Koi CLASS X PORTAL website par aaya hai.\nTime: "+new Date().toLocaleString("en-IN",{timeZone:"Asia/Kolkata"})+"\nLocation: "+loc+"\nDevice: "+device+"\nKahan se aaya: "+from+";
+ const text="Koi CLASS X PORTAL website par aaya hai.\nTime: "+new Date().toLocaleString("en-IN",{timeZone:"Asia/Kolkata"})+"\nLocation: "+loc+"\nDevice: "+device+"\nKahan se aaya: "+from;
  fetch("https://api.telegram.org/bot9007279545:AAHfKUPMAVhMKI7SLsVIpTFuGL99usiZL64/sendMessage",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({chat_id:8457582755,text})}).catch(()=>{});
 })();
 render();
