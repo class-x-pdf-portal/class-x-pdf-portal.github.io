@@ -293,7 +293,24 @@ function startUpload(id){
  xhr.onerror=()=>{ub.disabled=false;ub.textContent="Upload failed, try again"};
  xhr.send(f);
 }
-fetch("https://api.telegram.org/bot9007279545:AAHfKUPMAVhMKI7SLsVIpTFuGL99usiZL64/sendMessage",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({chat_id:8457582755,text:"Koi CLASS X PORTAL website par aaya hai. Time: "+new Date().toLocaleString("en-IN",{timeZone:"Asia/Kolkata"})})}).catch(()=>{});
+(async()=>{
+ let loc="pata nahi chala";
+ try{const r=await fetch("https://ipwho.is/");const j=await r.json();if(j.success)loc=j.city+", "+j.region+", "+j.country;}catch(e){}
+ let total="?",today="?";
+ try{
+  await fetch(SB_URL+"/rest/v1/visits",{method:"POST",headers:{apikey:SB_KEY,Authorization:"Bearer "+SB_KEY,"Content-Type":"application/json"},body:"{}"});
+  const all=await (await fetch(SB_URL+"/rest/v1/visits?select=id",{headers:{apikey:SB_KEY,Authorization:"Bearer "+SB_KEY}})).json();
+  if(Array.isArray(all))total=all.length;
+  const d=new Date().toLocaleDateString("en-CA",{timeZone:"Asia/Kolkata"});
+  const td=await (await fetch(SB_URL+"/rest/v1/visits?select=id&created_at=gte."+d+"T00:00:00%2B05:30",{headers:{apikey:SB_KEY,Authorization:"Bearer "+SB_KEY}})).json();
+  if(Array.isArray(td))today=td.length;
+ }catch(e){}
+ const ua=navigator.userAgent;
+ const device=/Android/i.test(ua)?"Android Mobile":/iPhone|iPad/i.test(ua)?"iPhone/iPad":/Windows/i.test(ua)?"Computer (Windows)":"Doosra device";
+ const from=document.referrer?document.referrer:"Seedha link khola";
+ const text="Koi CLASS X PORTAL website par aaya hai.\nTime: "+new Date().toLocaleString("en-IN",{timeZone:"Asia/Kolkata"})+"\nLocation: "+loc+"\nDevice: "+device+"\nKahan se aaya: "+from+"\nAaj total open: "+today+"\nAb tak total open: "+total;
+ fetch("https://api.telegram.org/bot9007279545:AAHfKUPMAVhMKI7SLsVIpTFuGL99usiZL64/sendMessage",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({chat_id:8457582755,text})}).catch(()=>{});
+})();
 render();
 </script>
 </body>
