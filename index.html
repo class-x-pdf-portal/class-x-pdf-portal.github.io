@@ -62,6 +62,9 @@ h2{font-size:22px;margin-bottom:5px}.sub{color:#555;margin-bottom:14px;font-size
 @keyframes viewerClose{from{opacity:1;transform:scale(1)}to{opacity:0;transform:scale(.85) translateY(30px)}}
 #viewer.closing>div{animation:viewerClose .25s ease both}
 #viewer.closing{animation:fadeBg .25s ease reverse both}
+#picker{animation:fadeBg .25s ease both}
+#picker>div{animation:viewerPop .3s cubic-bezier(.2,.9,.3,1.2) both}
+#picker.closing>div{animation:viewerClose .22s ease both}
 #viewer{animation:fadeBg .25s ease both}
 #viewer>div{animation:viewerPop .35s cubic-bezier(.2,.9,.3,1.2) both}
 section{animation:fadeUp .35s ease both}
@@ -202,9 +205,9 @@ let pickerTarget=null;
 function openPicker(target,title,options){pickerTarget=target;document.getElementById("pickerTitle").textContent=title;
  const cur=document.getElementById(target).value;
  document.getElementById("pickerOptions").innerHTML=options.map(o=>`<button onclick="pickOption('${o}')" style="display:block;width:100%;text-align:left;padding:14px;margin-bottom:8px;border:1px solid ${o===cur?"#000":"#ddd"};border-radius:10px;background:${o===cur?"#000":"#fff"};color:${o===cur?"#fff":"#111"};font-size:16px;cursor:pointer">${o}</button>`).join("");
- document.getElementById("picker").style.display="flex"}
+ const pp=document.getElementById("picker");pp.classList.remove("closing");pp.style.display="flex"}
 function pickOption(v){document.getElementById(pickerTarget).value=v;document.getElementById(pickerTarget+"Btn").textContent=v;closePicker()}
-function closePicker(){document.getElementById("picker").style.display="none"}
+function closePicker(){const p=document.getElementById("picker");p.classList.add("closing");setTimeout(()=>{p.style.display="none";p.classList.remove("closing")},220)}
 </script>
 </main>
 <script>
@@ -311,7 +314,7 @@ function detect(input){
    <button type="button" id="subj-${id}Btn" onclick="openPicker('subj-${id}','Choose Subject',SUBJECTS)" style="width:100%;padding:14px;border:1px solid #ccc;border-radius:10px;background:#fff;text-align:left;font-size:16px;cursor:pointer">${subject}</button>
    <label style="display:block;margin:14px 0 6px"><b>Type</b></label>
    <input type="hidden" id="type-${id}" value="${type}">
-   <button type="button" id="type-${id}Btn" onclick="openPicker('type-${id}','Choose Type',['Notes','PYQ'])" style="width:100%;padding:14px;border:1px solid #ccc;border-radius:10px;background:#fff;text-align:left;font-size:16px;cursor:pointer">${type}</button>
+   <button type="button" id="type-${id}Btn" onclick="openPicker('type-${id}','Choose Type',['Notes','PYQ','MCQ','Essay'])" style="width:100%;padding:14px;border:1px solid #ccc;border-radius:10px;background:#fff;text-align:left;font-size:16px;cursor:pointer">${type}</button>
    <label style="display:block;margin:14px 0 6px"><b>Medium</b></label>
    <input type="hidden" id="med-${id}" value="${engMode?"English Medium":"Assamese Medium"}">
    <button type="button" id="med-${id}Btn" onclick="openPicker('med-${id}','Choose Medium',['Assamese Medium','English Medium'])" style="width:100%;padding:14px;border:1px solid #ccc;border-radius:10px;background:#fff;text-align:left;font-size:16px;cursor:pointer">${engMode?"English Medium":"Assamese Medium"}</button>
@@ -340,7 +343,9 @@ function startUpload(id){
  xhr.onload=async()=>{
   if(xhr.status>=200&&xhr.status<300){
    const med=(document.getElementById("med-"+id)||{}).value||"";
-   const upName=med==="English Medium"&&!/english/i.test(f.name)?f.name.replace(/\.pdf$/i,"_English_Medium.pdf"):f.name;
+   let upName0=f.name;
+   if((typ==="MCQ"||typ==="Essay")&&!upName0.toLowerCase().includes(typ.toLowerCase()))upName0=upName0.replace(/\.pdf$/i,"_"+typ+".pdf");
+   const upName=med==="English Medium"&&!/english/i.test(f.name)?upName0.replace(/\.pdf$/i,"_English_Medium.pdf"):upName0;
    const item={name:upName,subject:subj,type:typ==="PYQ"?"pyq":"notes",size:(f.size/1048576).toFixed(2)+" MB",file:SB_URL+"/storage/v1/object/public/pdfs/"+encodeURIComponent(path)};
    await fetch(SB_URL+"/rest/v1/pdfs",{method:"POST",headers:{apikey:SB_KEY,Authorization:"Bearer "+SB_KEY,"Content-Type":"application/json"},
     body:JSON.stringify({name:item.name,subject:item.subject,type:item.type,size:item.size,file_url:item.file})});
