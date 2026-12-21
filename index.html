@@ -336,7 +336,8 @@ function startUpload(id){
   if(bar)bar.style.width=p+"%";if(pct)pct.textContent="Uploading "+p+"%"}};
  xhr.onload=async()=>{
   if(xhr.status>=200&&xhr.status<300){
-   const item={name:f.name,subject:subj,type:typ==="PYQ"?"pyq":"notes",size:(f.size/1048576).toFixed(2)+" MB",file:SB_URL+"/storage/v1/object/public/pdfs/"+encodeURIComponent(path)};
+   const upName=engMode&&!/english/i.test(f.name)?f.name.replace(/\.pdf$/i,"_English_Medium.pdf"):f.name;
+   const item={name:upName,subject:subj,type:typ==="PYQ"?"pyq":"notes",size:(f.size/1048576).toFixed(2)+" MB",file:SB_URL+"/storage/v1/object/public/pdfs/"+encodeURIComponent(path)};
    await fetch(SB_URL+"/rest/v1/pdfs",{method:"POST",headers:{apikey:SB_KEY,Authorization:"Bearer "+SB_KEY,"Content-Type":"application/json"},
     body:JSON.stringify({name:item.name,subject:item.subject,type:item.type,size:item.size,file_url:item.file})});
    pdfs.unshift(item);filter=subj;delete pendingFiles[id];
