@@ -81,6 +81,7 @@ section{animation:fadeUp .35s ease both}
 <style>
 .top .btn{height:42px;min-width:108px;display:flex;align-items:center;justify-content:center;box-sizing:border-box}
 @media(max-width:700px){.top .btn{min-width:96px;padding:9px 6px}}
+.grid{grid-template-columns:repeat(4,minmax(0,1fr))}@media(max-width:700px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(orientation:landscape) and (min-width:560px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .grid .card{height:auto;box-sizing:border-box}
 .grid .card.compact{height:auto}
 .grid .card h4{height:auto;min-height:calc(1.3em*3);line-height:1.3;padding-bottom:3px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical}
@@ -990,7 +991,7 @@ loadAdminRows();
 // In the app a small update shows a centre popup with the list and only a
 // Refresh button (no Cancel/Later); tapping it refreshes the whole app.
 // The big native APK update popup (Update/Later) stays separate in the app.
-const SITE_VERSION="2026-12-22-home-gap-same-1";
+const SITE_VERSION="2026-12-22-big-screen-4pdf-1";
 let siteUpdatePending=null,siteUpdateChecking=false,siteUpdateShownFor="";
 function siteUpdateBusy(){return !!currentViewer||(typeof pendingFiles!=="undefined"&&Object.keys(pendingFiles).length>0)}
 function refreshSiteNow(target){
