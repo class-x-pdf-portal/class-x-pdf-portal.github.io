@@ -38,7 +38,7 @@ h2{font-size:22px;margin-bottom:5px}.sub{color:#555;margin-bottom:14px;font-size
 .card a{display:inline-block;background:#000;color:#fff;text-decoration:none;padding:9px 16px;border-radius:8px}
 .card .actions{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:auto;padding-top:12px}.grid{align-items:stretch}
 .card .actions .btn{min-width:0;width:100%;height:38px;padding:0;font-size:10.5px;border:2px solid #000;border-radius:11px;text-align:center;white-space:nowrap;overflow:hidden;display:flex;align-items:center;justify-content:center;box-sizing:border-box}
-.subjects{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;margin-bottom:18px}
+.subjects{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;margin-bottom:12px}
 .subject{border:1px solid #e5e5e5;border-radius:14px;padding:6px 1px;cursor:pointer;text-align:center;min-width:0;display:flex;flex-direction:column;justify-content:center;height:64px;overflow:hidden;box-sizing:border-box}
 .subject:hover{border-color:#000}.subject.active{background:#000;color:#fff}.subject.active svg{stroke:#fff}.subject.active span{color:#ccc}.subject b{display:block;font-size:11px;margin-bottom:3px;line-height:1.2;overflow-wrap:anywhere}.subject span{color:#666;font-size:10px;white-space:nowrap}
 .ad{border:2px dashed #bbb;border-radius:22px;padding:28px;text-align:center;color:#777;margin:26px 0}
@@ -152,13 +152,13 @@ html,body{max-width:100%;overflow-x:hidden}
 <section id="view-home">
 <button class="btn" id="mediumBtn" style="width:100%;padding:13px 2px;font-size:15px;margin-bottom:12px" onclick="toggleMedium()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" style="vertical-align:-4px;margin-right:8px"><path d="M12 6c-2-2-6-2-8-1v14c2-1 6-1 8 1 2-2 6-2 8-1V5c-2-1-6-1-8 1zM12 6v14"/></svg>Open English Medium &nbsp;&gt;</button>
 <div class="subjects" id="subjectCards"></div>
-<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:22px">
+<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:12px">
 <button class="btn" style="padding:11px 2px;font-size:13.5px" onclick="show('pyq')">PYQ</button>
 <button class="btn" style="padding:11px 2px;font-size:13.5px" onclick="show('essay')">Essay</button>
 <button class="btn" style="padding:11px 2px;font-size:13.5px" onclick="show('mcq')">MCQ</button>
 </div>
 
-<div style="display:flex;justify-content:space-between;align-items:center"><h3 id="latestTitle" style="margin-bottom:10px;font-size:15.5px">Latest PDFs</h3></div>
+<div style="display:flex;justify-content:space-between;align-items:center"><h3 id="latestTitle" style="margin-bottom:12px;font-size:15.5px">Latest PDFs</h3></div>
 <div class="grid" id="pdfGrid"><div class="pdf-loading" role="status" aria-live="polite"><span class="spinner"></span><span>Loading PDFs...</span></div></div><button id="dlAll-pdfGrid" onclick="downloadAll('pdfGrid',this)" style="display:none;width:100%;margin:16px 0;padding:16px;border:none;border-radius:18px;background:#000;color:#fff;font-size:16px;font-weight:700;cursor:pointer">Download all PDFs shown on this screen</button>
 
 </section>
@@ -990,7 +990,7 @@ loadAdminRows();
 // In the app a small update shows a centre popup with the list and only a
 // Refresh button (no Cancel/Later); tapping it refreshes the whole app.
 // The big native APK update popup (Update/Later) stays separate in the app.
-const SITE_VERSION="2026-12-22-pdf-logo-small-1";
+const SITE_VERSION="2026-12-22-home-gap-same-1";
 let siteUpdatePending=null,siteUpdateChecking=false,siteUpdateShownFor="";
 function siteUpdateBusy(){return !!currentViewer||(typeof pendingFiles!=="undefined"&&Object.keys(pendingFiles).length>0)}
 function refreshSiteNow(target){
