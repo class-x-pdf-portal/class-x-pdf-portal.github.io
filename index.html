@@ -641,7 +641,7 @@ function detect(input){
   div.innerHTML=`
    <button onclick="cancelPending('${id}')" style="position:absolute;top:8px;right:10px;width:32px;height:32px;border:none;background:transparent;color:#d00;font-size:22px;font-weight:700;cursor:pointer;line-height:1">X</button>
    <div class="tag">AI DETECTED</div><label style="display:block;margin:10px 0 6px"><b>PDF Name</b></label><input id="name-${id}" value="${esc(shortName)}" oninput="this.dataset.manual=1;checkDuplicate('${id}')" style="width:100%;padding:14px;border:1px solid #ccc;border-radius:18px;background:#fff;font-size:16px;box-sizing:border-box">
-   <p>Size: ${(f.size/1048576).toFixed(2)} MB</p>
+   ${window.AndroidBridge?`<p>Size: ${(f.size/1048576).toFixed(2)} MB</p>`:""}
    <div style="background:#eee;border-radius:99px;height:14px;overflow:hidden;margin:14px 0 6px"><div id="bar-${id}" style="background:#000;height:100%;width:0%"></div></div>
    <p id="pct-${id}">AI is reading your PDF... You can tap Subject, Type or Medium to change anytime.</p>
    <label style="display:block;margin:14px 0 6px"><b>Subject</b></label>
@@ -808,7 +808,7 @@ async function recordAppEvent(subject,namePrefix,heading,extra){
 // In the app a small update shows a centre popup with the list and only a
 // Refresh button (no Cancel/Later); tapping it refreshes the whole app.
 // The big native APK update popup (Update/Later) stays separate in the app.
-const SITE_VERSION="2026-12-22-website-no-mb-1";
+const SITE_VERSION="2026-12-22-website-no-mb-2";
 let siteUpdatePending=null,siteUpdateChecking=false,siteUpdateShownFor="";
 function siteUpdateBusy(){return !!currentViewer||(typeof pendingFiles!=="undefined"&&Object.keys(pendingFiles).length>0)}
 function refreshSiteNow(target){
