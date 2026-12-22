@@ -92,6 +92,18 @@ section{animation:fadeUp .35s ease both}
 #view-admin h2,#view-admin .sub,#view-admin h3{text-align:center}
 #view-admin input{text-align:center}
 @media(max-width:700px){.top{gap:5px}.top .top-icon{width:40px;height:40px;min-width:40px;max-width:40px}.top #downloadAppBtn{height:40px;padding:8px 7px!important;font-size:11.5px}}
+html,body{max-width:100%;overflow-x:hidden}
+.top{max-width:100%;overflow:hidden}
+.top .top-side{flex:1 1 0;min-width:0;width:auto;height:42px;padding:8px 6px;border-radius:12px;display:flex;align-items:center;justify-content:center;gap:5px;font-size:12px;font-weight:700;white-space:nowrap;overflow:hidden;box-sizing:border-box;text-decoration:none}
+.top #shareWebsiteBtn,.top #downloadAppBtn{background:#fff;color:#000;border:2px solid #000}
+.top #backBtn{background:#000;color:#fff;border:2px solid #000}
+.top .top-side svg{flex:none}
+#searchRow{display:none;gap:6px;margin:0 0 12px;width:100%;max-width:100%}
+#searchRow.open{display:flex}
+#searchRow #search{flex:1;min-width:0;width:100%;height:42px;padding:9px 12px;border:2px solid #000;border-radius:12px;font-size:14px;background:#fff;color:#111;box-sizing:border-box}
+#searchClose{width:42px;height:42px;min-width:42px;padding:0;border-radius:12px;display:flex;align-items:center;justify-content:center}
+@media(max-width:700px){.top .top-side{height:40px;font-size:10.5px;letter-spacing:-.2px;padding:7px 4px;gap:4px}#searchRow #search{height:40px}#searchClose{width:40px;height:40px;min-width:40px}}
+@media(max-width:380px){#appMenuBtn{width:38px!important;min-width:38px!important}#appShareBtn{font-size:11px!important;padding:8px 6px!important}.top{gap:4px}.top .top-icon{width:38px;height:38px;min-width:38px;max-width:38px}.top .top-side{height:38px;font-size:10px;padding:6px 3px;gap:3px}.top .top-side svg{width:13px;height:13px}#searchRow #search{height:38px}#searchClose{width:38px;height:38px;min-width:38px}}
 .admin-row input,.admin-row select,#view-admin input[type=text],#view-admin input[type=password]{width:100%;padding:10px;border:1px solid #ddd;border-radius:8px;margin:5px 0;font-size:14px;box-sizing:border-box;background:#fff;color:#111}
 .admin-row .rowbtns{display:flex;gap:8px;margin-top:8px}
 .admin-row .rowbtns .btn{flex:1}
@@ -122,15 +134,15 @@ section{animation:fadeUp .35s ease both}
 <main>
 <h2 id="siteTitle" style="text-align:center;font-family:Georgia,serif;font-size:clamp(24px,6.5vw,38px);letter-spacing:1px;white-space:nowrap;margin:4px 0 10px">CLASS X PORTAL</h2><div style="width:180px;height:2px;background:#000;margin:0 auto 10px;position:relative"><span style="position:absolute;left:50%;top:-4px;width:8px;height:8px;background:#000;transform:translateX(-50%) rotate(45deg)"></span></div><p id="siteSubtitle" style="text-align:center;color:#666;font-size:12px;margin:-4px 0 12px">Study Materials &bull; PDF Resources</p><div id="siteAnnouncement" style="display:none;text-align:center;background:#000;color:#fff;border-radius:12px;padding:10px 12px;margin:0 0 12px;font-size:13.5px"></div>
 <div class="top">
-<button class="btn" id="backBtn" style="display:none;padding:10px 14px" onclick="siteBack()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H5"/><path d="M11 5l-7 7 7 7"/></svg></button>
-
-<input id="search" type="search" enterkeyhint="search" placeholder="Search notes, chapters, PDFs..." oninput="render()" onfocus="searchMode(true)" onblur="setTimeout(()=>searchMode(false),200)" onkeydown="if(event.key==='Enter'){event.preventDefault();doSearch()}">
+<button class="btn top-side" id="backBtn" style="display:none" onclick="siteBack()" aria-label="Back" title="Back"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H5"/><path d="M11 5l-7 7 7 7"/></svg></button>
+<button class="btn top-side" id="shareWebsiteBtn" onclick="shareWebsite()" aria-label="Share Website" title="Share Website"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg><span>Share Website</span></button>
 <button class="btn top-icon" id="searchBtn" aria-label="Search" title="Search" onclick="searchBtnClick()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg></button>
 <button class="btn top-icon" id="topBtn" aria-label="Upload PDF" title="Upload PDF" onclick="show('upload')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4"/><path d="M6 10l6-6 6 6"/><path d="M4 20h16"/></svg></button>
 <button class="btn top-icon" id="adminBtn" aria-label="Admin" title="Admin" onclick="show('admin')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button>
-<a class="btn" id="downloadAppBtn" download="CLASS X PORTAL.apk" href="https://nltftrmuowpassjohnke.supabase.co/storage/v1/object/public/pdfs/CLASS_X_PORTAL_v3_6_code27.apk?download=CLASS%20X%20PORTAL.apk" style="display:flex;align-items:center;justify-content:center;gap:5px;padding:9px 10px;background:#fff;color:#000;border:2px solid #000;border-radius:14px;font-weight:700;text-decoration:none;box-sizing:border-box"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M6 11l6 6 6-6"/><path d="M4 21h16"/></svg>Download App</a>
+<a class="btn top-side" id="downloadAppBtn" download="CLASS X PORTAL.apk" href="https://nltftrmuowpassjohnke.supabase.co/storage/v1/object/public/pdfs/CLASS_X_PORTAL_v3_6_code27.apk?download=CLASS%20X%20PORTAL.apk"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M6 11l6 6 6-6"/><path d="M4 21h16"/></svg><span>Download App</span></a>
 </div>
-<script>if(window.AndroidBridge){var _dab=document.getElementById("downloadAppBtn");if(_dab)_dab.style.display="none"}</script>
+<div id="searchRow"><input id="search" type="search" enterkeyhint="search" placeholder="Search PDFs..." oninput="render()" onfocus="searchMode(true)" onblur="setTimeout(()=>searchMode(false),200)" onkeydown="if(event.key==='Enter'){event.preventDefault();doSearch()}"><button class="btn" id="searchClose" aria-label="Close search" title="Close search" onclick="closeSearch()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
+<script>if(window.AndroidBridge){var _dab=document.getElementById("downloadAppBtn");if(_dab)_dab.style.display="none";var _swb=document.getElementById("shareWebsiteBtn");if(_swb)_swb.style.display="none"}</script>
 <section id="view-home">
 <button class="btn" id="mediumBtn" style="width:100%;padding:13px 2px;font-size:15px;margin-bottom:12px" onclick="toggleMedium()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" style="vertical-align:-4px;margin-right:8px"><path d="M12 6c-2-2-6-2-8-1v14c2-1 6-1 8 1 2-2 6-2 8-1V5c-2-1-6-1-8 1zM12 6v14"/></svg>Open English Medium &nbsp;&gt;</button>
 <div class="subjects" id="subjectCards"></div>
@@ -349,7 +361,7 @@ if(shared){const _sb=shared.replace(/-v\d+(\.pdf)$/i,"$1");const p=pdfs.find(x=>
 let currentView="home";
 function menuOrBack(){if(currentView!=="home"){show("home")}else{toggleMenu()}}
 function toggleMenu(){document.getElementById("side").classList.toggle("open");document.getElementById("backdrop").classList.toggle("show")}
-function show(v,el,dir){const sameView=currentView===v;navSaveScroll();currentView=v;document.getElementById("backBtn").style.display=v==="home"?"none":"block";
+function show(v,el,dir){const sameView=currentView===v;navSaveScroll();currentView=v;document.getElementById("backBtn").style.display=v==="home"?"none":"flex";var _sw=document.getElementById("shareWebsiteBtn");if(_sw)_sw.style.display=(v==="home"&&!window.AndroidBridge)?"flex":"none";
  ["home","all","pyq","essay","mcq","upload","ai","terms","privacy","disclaimer","copyright","contact","about","cookie","admin"].forEach(x=>document.getElementById("view-"+x).style.display=x===v?"block":"none");
  document.querySelectorAll("aside a").forEach(a=>a.classList.remove("active"));
  if(el)el.classList.add("active");
@@ -440,7 +452,9 @@ function card(p){const inApp=!!window.AndroidBridge;
 }
 let searching=false,searchFilter=null;
 function searchMode(on){searching=on}
-function searchBtnClick(){const q=(document.getElementById("search").value||"").trim();if(q)doSearch();else document.getElementById("search").focus()}
+function searchBtnClick(){const row=document.getElementById("searchRow");if(row.classList.contains("open")){const q=(document.getElementById("search").value||"").trim();if(q)doSearch();else closeSearch()}else{row.classList.add("open");setTimeout(()=>document.getElementById("search").focus(),50)}}
+function closeSearch(){const inp=document.getElementById("search");inp.value="";document.getElementById("searchRow").classList.remove("open");searchMode(false);render()}
+async function shareWebsite(){const link="https://class-x-pdf-portal.github.io/";if(navigator.share){try{await navigator.share({title:"CLASS X PORTAL",text:"CLASS X PORTAL - Class 10 PDF Notes",url:link})}catch(e){}return}try{await navigator.clipboard.writeText(link);alert("Website link copied")}catch(e){alert(link)}}
 function subjectFromSearch(q){
  if(!q||q.length<3)return null;
  return curSubjects().find(x=>{const s=x.toLowerCase();return s===q||s.startsWith(q)||q.startsWith(s)})||null;
@@ -449,7 +463,7 @@ function doSearch(){const q=(document.getElementById("search").value||"").trim()
  const subj=subjectFromSearch(q);
  if(subj)filter=subj;
  show("home");render();
- document.getElementById("search").blur();}
+ document.getElementById("searchRow").classList.remove("open");document.getElementById("search").blur();}
 let typeSubject={pyq:"All",essay:"All",mcq:"All"};
 function setTypeSubject(t,s){if(typeSubject[t]===s)return;typeSubject[t]=s;render();navReplace()}
 function typeChips(t,list){return ["All",...curSubjects()].map(s=>`<button onclick="setTypeSubject('${t}','${s}')" style="padding:8px 14px;border-radius:99px;border:1px solid #000;background:${typeSubject[t]===s?"#000":"#fff"};color:${typeSubject[t]===s?"#fff":"#000"};font-size:13px;cursor:pointer">${s}</button>`).join("")}
@@ -970,7 +984,7 @@ loadAdminRows();
 // In the app a small update shows a centre popup with the list and only a
 // Refresh button (no Cancel/Later); tapping it refreshes the whole app.
 // The big native APK update popup (Update/Later) stays separate in the app.
-const SITE_VERSION="2026-12-22-admin-top-centre-1";
+const SITE_VERSION="2026-12-22-top-row-fit-1";
 let siteUpdatePending=null,siteUpdateChecking=false,siteUpdateShownFor="";
 function siteUpdateBusy(){return !!currentViewer||(typeof pendingFiles!=="undefined"&&Object.keys(pendingFiles).length>0)}
 function refreshSiteNow(target){
@@ -1021,5 +1035,9 @@ window.addEventListener("online",checkSiteUpdate);
 navInit();
 render();
 </script>
-<button id="topArrow" onclick="window.scrollTo({top:0,behavior:'smooth'})" style="display:none;position:fixed;right:16px;bottom:24px;width:54px;height:54px;border-radius:50%;background:#000;color:#fff;border:none;font-size:28px;font-weight:900;z-index:999;box-shadow:0 4px 14px rgba(0,0,0,.3)">&#8593;</button><script>window.addEventListener("scroll",()=>{document.getElementById("topArrow").style.display=window.scrollY>600?"block":"none"})</script></body>
+<button id="topArrow" onclick="window.scrollTo({top:0,behavior:'smooth'})" style="display:none;position:fixed;right:16px;bottom:24px;width:54px;height:54px;border-radius:50%;background:#000;color:#fff;border:none;font-size:28px;font-weight:900;z-index:999;box-shadow:0 4px 14px rgba(0,0,0,.3)">&#8593;</button><script>window.addEventListener("scroll",()=>{document.getElementById("topArrow").style.display=window.scrollY>600?"block":"none"})</script><script>
+// App purana code menu button ko search box ke pehle lagata hai; search box
+// ab alag row mein hai, isliye menu ko upar wali row ke sabse left le aao.
+setInterval(function(){var mb=document.getElementById("appMenuBtn"),top=document.querySelector(".top");if(mb&&top&&mb.parentNode!==top)top.insertBefore(mb,top.firstChild)},400);
+</script></body>
 </html>

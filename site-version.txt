@@ -1,5 +1,5 @@
-2026-12-22-admin-top-centre-1
-• Admin panel page centre mein hai
-• Admin profile nishan upar search upload ke paas hai
-• Search upload profile teeno ek size ke nishan hain
-• Download App likha rahega
+2026-12-22-top-row-fit-1
+• Upar ek hi search nishan hai, dabane par search box khulta hai
+• Left mein Share Website aur right mein Download App ek shape ke hain
+• Beech ke search upload profile teeno ek size ke hain
+• Upload page par khali box nahi hai, sab button screen ke andar hain
