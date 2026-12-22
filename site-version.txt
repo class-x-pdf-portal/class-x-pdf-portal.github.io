@@ -1,4 +1,2 @@
-2026-12-22-logo-medium-fix-1
-• Website ka logo Google aur home screen shortcut par dikhega
-• Medium badalne par purana search saaf ho jayega
-• Medium badalne par PYQ/Essay/MCQ subject bhi saaf ho jayega
+2026-12-22-shortcut-fullscreen-1
+• Home screen shortcut app jaisa full screen khulega
