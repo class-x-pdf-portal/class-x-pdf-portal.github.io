@@ -335,7 +335,7 @@ async function openViewer(file,name){
  }
 }
 function closeViewer(){const st=history.state&&history.state.cxState;if(!window.AndroidBridge&&!window.__cxNavApplying&&st&&st.viewer&&(st.seq||0)>0&&currentViewer){history.back();return}currentViewer=null;exitViewerFullscreen();setNativePdfZoom(false);stopViewerInertia();const t=++viewerToken;const v=document.getElementById("viewer");v.classList.add("closing");
- setTimeout(()=>{if(t!==viewerToken)return;v.style.display="none";v.classList.remove("closing");document.getElementById("viewerPages").innerHTML="";viewerZoom=1;document.body.style.overflow=""},240)}
+ setTimeout(()=>{if(t!==viewerToken)return;v.style.display="none";v.classList.remove("closing");document.getElementById("viewerPages").innerHTML="";viewerZoom=1;document.body.style.overflow="";if(window.__cxCheckSiteUpdate)window.__cxCheckSiteUpdate()},260)}
 let pickerTarget=null;
 function openPicker(target,title,options){if(typeof navSaveScroll==="function")navSaveScroll();pickerState={target:target,title:title,options:[...options]};if(typeof navPush==="function")navPush();pickerTarget=target;document.getElementById("pickerTitle").textContent=title;
  const _t=document.getElementById(target);const cur=_t?_t.value:"";
@@ -1003,7 +1003,7 @@ loadAdminRows();
 // In the app a small update shows a centre popup with the list and only a
 // Refresh button (no Cancel/Later); tapping it refreshes the whole app.
 // The big native APK update popup (Update/Later) stays separate in the app.
-const SITE_VERSION="2026-12-22-pdf-popup-gap-1";
+const SITE_VERSION="2026-12-22-auto-refresh-1";
 let siteUpdatePending=null,siteUpdateChecking=false,siteUpdateShownFor="";
 function siteUpdateBusy(){return !!currentViewer||(typeof pendingFiles!=="undefined"&&Object.keys(pendingFiles).length>0)}
 function refreshSiteNow(target){
@@ -1025,7 +1025,8 @@ function maybeShowSiteUpdate(){
   try{AndroidBridge.siteUpdateAvailable(pending.version,pending.notes.join("\n"))}catch(e){}
   return;
  }
- // Browser, or an old app without the refresh popup: refresh in place.
+ // Website/shortcut: automatic refresh. PDF open ho to siteUpdateBusy rokta hai;
+ // back/close par closeViewer check chalata hai, tab refresh hota hai.
  refreshSiteNow(pending.version);
 }
 async function checkSiteUpdate(){
@@ -1047,8 +1048,8 @@ async function checkSiteUpdate(){
 window.__cxCheckSiteUpdate=checkSiteUpdate;
 window.__cxForceRefreshIfIdle=function(){checkSiteUpdate()};
 setTimeout(checkSiteUpdate,3000);
-setInterval(checkSiteUpdate,45000);
-setInterval(maybeShowSiteUpdate,3000);
+setInterval(checkSiteUpdate,15000);
+setInterval(maybeShowSiteUpdate,1000);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)checkSiteUpdate()});
 window.addEventListener("online",checkSiteUpdate);
 navInit();
