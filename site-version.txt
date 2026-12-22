@@ -1,2 +1,3 @@
-2026-12-22-pdf-logo-1
-• PDF card par kaala asli PDF logo hai, upar wala kona kata hua
+2026-12-22-app-menu-fix-1
+• App mein three-line menu aur Share App button wapas aa gaye
+• Join PDF Group ka naam ab katega nahi
