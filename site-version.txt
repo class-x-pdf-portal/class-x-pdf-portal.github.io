@@ -1,3 +1,4 @@
-2026-12-22-website-no-mb-2
-• Website par PDF card mein MB size nahi dikhega aur card pehle se chhota hoga
-• App ke andar PDF card mein MB size pehle jaisa dikhega
+2026-12-22-admin-search-card-1
+• Search dabane par sirf magnifying glass wala nishan dikhega
+• Saare PDF card ek hi size ke honge
+• Footer mein Admin panel joda gaya hai

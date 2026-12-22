@@ -78,6 +78,18 @@ section{animation:fadeUp .35s ease both}
 .subject.active{animation:popIn .25s ease both}
 #side{transition:transform .3s ease}
 </style>
+<style>
+.top .btn{height:42px;min-width:108px;display:flex;align-items:center;justify-content:center;box-sizing:border-box}
+@media(max-width:700px){.top .btn{min-width:96px;padding:9px 6px}}
+.grid .card{height:224px}
+.grid .card.compact{height:192px}
+.grid .card h4{height:54px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical}
+.grid .card p{margin:2px 0 0;font-size:12px}
+.admin-row{border:1px solid #e5e5e5;border-radius:14px;padding:12px;margin:10px 0}
+.admin-row input,.admin-row select,#view-admin input[type=text],#view-admin input[type=password]{width:100%;padding:10px;border:1px solid #ddd;border-radius:8px;margin:5px 0;font-size:14px;box-sizing:border-box;background:#fff;color:#111}
+.admin-row .rowbtns{display:flex;gap:8px;margin-top:8px}
+.admin-row .rowbtns .btn{flex:1}
+</style>
 </head>
 <body>
 <aside id="side">
@@ -102,7 +114,7 @@ section{animation:fadeUp .35s ease both}
 </aside>
 <div id="backdrop" onclick="toggleMenu()"></div>
 <main>
-<h2 style="text-align:center;font-family:Georgia,serif;font-size:clamp(24px,6.5vw,38px);letter-spacing:1px;white-space:nowrap;margin:4px 0 10px">CLASS X PORTAL</h2><div style="width:180px;height:2px;background:#000;margin:0 auto 10px;position:relative"><span style="position:absolute;left:50%;top:-4px;width:8px;height:8px;background:#000;transform:translateX(-50%) rotate(45deg)"></span></div><p style="text-align:center;color:#666;font-size:12px;margin:-4px 0 12px">Study Materials &bull; PDF Resources</p>
+<h2 id="siteTitle" style="text-align:center;font-family:Georgia,serif;font-size:clamp(24px,6.5vw,38px);letter-spacing:1px;white-space:nowrap;margin:4px 0 10px">CLASS X PORTAL</h2><div style="width:180px;height:2px;background:#000;margin:0 auto 10px;position:relative"><span style="position:absolute;left:50%;top:-4px;width:8px;height:8px;background:#000;transform:translateX(-50%) rotate(45deg)"></span></div><p id="siteSubtitle" style="text-align:center;color:#666;font-size:12px;margin:-4px 0 12px">Study Materials &bull; PDF Resources</p><div id="siteAnnouncement" style="display:none;text-align:center;background:#000;color:#fff;border-radius:12px;padding:10px 12px;margin:0 0 12px;font-size:13.5px"></div>
 <div class="top">
 <button class="btn" id="backBtn" style="display:none;padding:10px 14px" onclick="siteBack()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H5"/><path d="M11 5l-7 7 7 7"/></svg></button>
 
@@ -150,6 +162,26 @@ section{animation:fadeUp .35s ease both}
 <section id="view-contact" style="display:none"><h2>Contact</h2><p class="sub">Questions, corrections or copyright requests.</p><p style="line-height:1.7">Email: ai8472826472@gmail.com<br>Please write the PDF name clearly in your message.</p></section>
 <section id="view-about" style="display:none"><h2>About Us</h2><p class="sub">About CLASS X PORTAL</p><p style="line-height:1.7">CLASS X PORTAL is a free study website for Class 10 students of Assam. We provide notes, important questions and answers, previous year questions, MCQ and essay PDFs for Assamese Medium and English Medium students, all in one place.</p></section>
 <section id="view-cookie" style="display:none"><h2>Cookie Policy</h2><p class="sub">How cookies are used</p><p style="line-height:1.7">This website may use small cookies to remember your preferences and to understand how many students visit the website. Cookies do not collect your name, password or personal files. You can block cookies in your browser settings at any time.</p></section>
+<section id="view-admin" style="display:none">
+<h2>Admin Panel</h2><p class="sub">Login karke PDF edit, delete aur website customize karo.</p>
+<div id="adminLogin">
+<input type="password" id="adminPassword" placeholder="Admin password" autocomplete="current-password" onkeydown="if(event.key==='Enter')adminLogin()">
+<button class="btn" style="width:100%;padding:13px" onclick="adminLogin()">Login</button>
+<p id="adminLoginMsg" style="color:#b00000;margin-top:10px;font-size:13.5px"></p>
+</div>
+<div id="adminPanel" style="display:none">
+<button class="btn" style="width:100%;padding:12px;background:#fff;color:#000;border:2px solid #000" onclick="adminLogout()">Logout</button>
+<h3 style="margin:22px 0 8px">Website Customize</h3>
+<input type="text" id="cfgTitle" placeholder="Website title">
+<input type="text" id="cfgSubtitle" placeholder="Subtitle">
+<input type="text" id="cfgAnnouncement" placeholder="Announcement (khali rakho to nahi dikhega)">
+<button class="btn" style="width:100%;padding:12px" onclick="adminSaveConfig(this)">Save Customize</button>
+<h3 style="margin:22px 0 8px">PDF Edit / Delete</h3>
+<input type="text" id="adminSearch" placeholder="PDF search karo..." oninput="renderAdminList()">
+<p style="color:#666;font-size:12.5px;margin:6px 0">Delete matlab PDF website/app se hide ho jayega, wapas Restore bhi ho sakega. Naam mein MCQ ya Essay likhne se woh us section mein jayega.</p>
+<div id="adminList"></div>
+</div>
+</section>
 <footer style="text-align:center;margin-top:36px;padding:22px 10px;border-top:1px solid #e5e5e5;font-size:13px;line-height:2">
 <a onclick="show('terms',this)" style="cursor:pointer;margin:0 8px">Terms &amp; Conditions</a>
 <a onclick="show('privacy',this)" style="cursor:pointer;margin:0 8px">Privacy Policy</a>
@@ -159,6 +191,7 @@ section{animation:fadeUp .35s ease both}
 <a onclick="show('about',this)" style="cursor:pointer;margin:0 8px">About Us</a>
 <a onclick="show('cookie',this)" style="cursor:pointer;margin:0 8px">Cookie Policy</a>
 <a href="https://t.me/arifulislamays" target="_blank" style="font-weight:700;margin:0 8px">Message Admin</a>
+<a onclick="show('admin',this)" style="cursor:pointer;margin:0 8px">Admin</a>
 <p style="margin:8px 0 0">&copy; 2026 CLASS X PORTAL. All rights reserved.</p>
 </footer>
 <div id="viewer" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:100;align-items:center;justify-content:center;padding:54px 8px 8px" onclick="if(event.target===this)closeViewer()">
@@ -302,7 +335,7 @@ try{const c=JSON.parse(localStorage.getItem("pdfsCache")||"null");if(c&&Array.is
 // gayab mile). Isliye page-by-page saari rows lao.
 (async()=>{let d=[];for(let off=0;;off+=1000){const r=await fetch(SB_URL+"/rest/v1/pdfs?select=*&type=neq.visit&order=id.desc&limit=1000&offset="+off,{cache:"no-store",headers:{apikey:SB_KEY,Authorization:"Bearer "+SB_KEY,"Cache-Control":"no-cache"}});if(!r.ok)throw new Error(r.status);const page=await r.json();if(!Array.isArray(page))throw new Error("bad list");d=d.concat(page);if(page.length<1000)break}return d})()
 .then(d=>{pdfs=d.filter(x=>x.type!=="visit").map(x=>({id:x.id,name:x.name,subject:x.subject,type:x.type,size:x.size,file:x.file_url}));
-const seen={};const TEXTBOOK_SIZES={"Textbook_Maths_Assamese.pdf": "487.44 MB", "Textbook_Social_Science_Geography_Assamese.pdf": "321.54 MB", "Textbook_Social_Science_Political_Economics_Assamese.pdf": "119.63 MB", "Textbook_Assamese_Baichitramoy_Axom.pdf": "790.68 MB", "Textbook_Elective_Arabic_Assamese.pdf": "2.45 MB", "Textbook_Maths_English_Medium.pdf": "635.70 MB", "Textbook_Social_Science_Geography_English_Medium.pdf": "39.27 MB", "Textbook_Social_Science_Political_Economics_English_Medium.pdf": "233.02 MB"};pdfs.forEach(p=>{if(TEXTBOOK_SIZES[p.name])p.size=TEXTBOOK_SIZES[p.name]});pdfs.forEach(p=>{if(p.name.toLowerCase().includes("classification of elements"))p.subject="Science"});pdfs=pdfs.filter(p=>!HIDE_IDS.includes(p.id));pdfs=pdfs.filter(p=>!p.name.toLowerCase().startsWith("textbook_"));pdfs=pdfs.filter(p=>!HIDE_ONE.includes(p.name.toLowerCase()));pdfs=pdfs.filter(p=>!HIDE_DUP2.includes(p.name.replace(/-v\d+(\.pdf)$/i,"$1")));pdfs=pdfs.filter(p=>!isHideDup(p));pdfs.forEach(applyProgramme);pdfs=pdfs.filter(p=>{const base=p.name.replace(/-v\d+(\.pdf)$/i,"$1");if(seen[base])return false;seen[base]=1;p.name=base;applyCleanName(p);return true});try{localStorage.setItem("pdfsCache",JSON.stringify({t:Date.now(),items:pdfs}))}catch(e){}pdfsLoaded=true;pdfLoadFailed=false;render();if(typeof pendingFiles!=="undefined"&&typeof checkDuplicate==="function")Object.keys(pendingFiles).forEach(checkDuplicate);
+const seen={};const TEXTBOOK_SIZES={"Textbook_Maths_Assamese.pdf": "487.44 MB", "Textbook_Social_Science_Geography_Assamese.pdf": "321.54 MB", "Textbook_Social_Science_Political_Economics_Assamese.pdf": "119.63 MB", "Textbook_Assamese_Baichitramoy_Axom.pdf": "790.68 MB", "Textbook_Elective_Arabic_Assamese.pdf": "2.45 MB", "Textbook_Maths_English_Medium.pdf": "635.70 MB", "Textbook_Social_Science_Geography_English_Medium.pdf": "39.27 MB", "Textbook_Social_Science_Political_Economics_English_Medium.pdf": "233.02 MB"};pdfs.forEach(p=>{if(TEXTBOOK_SIZES[p.name])p.size=TEXTBOOK_SIZES[p.name]});pdfs.forEach(p=>{if(p.name.toLowerCase().includes("classification of elements"))p.subject="Science"});pdfs=pdfs.filter(p=>!HIDE_IDS.includes(p.id));pdfs=pdfs.filter(p=>!p.name.toLowerCase().startsWith("textbook_"));pdfs=pdfs.filter(p=>!HIDE_ONE.includes(p.name.toLowerCase()));pdfs=pdfs.filter(p=>!HIDE_DUP2.includes(p.name.replace(/-v\d+(\.pdf)$/i,"$1")));pdfs=pdfs.filter(p=>!isHideDup(p));pdfs.forEach(applyProgramme);pdfs=pdfs.filter(p=>{const base=p.name.replace(/-v\d+(\.pdf)$/i,"$1");if(seen[base])return false;seen[base]=1;p.name=base;applyCleanName(p);return true});adminAllPdfs=pdfs.slice();pdfs=applyAdminOverrides(pdfs);loadAdminRows();try{localStorage.setItem("pdfsCache",JSON.stringify({t:Date.now(),items:pdfs}))}catch(e){}pdfsLoaded=true;pdfLoadFailed=false;render();if(typeof pendingFiles!=="undefined"&&typeof checkDuplicate==="function")Object.keys(pendingFiles).forEach(checkDuplicate);
 const shared=new URLSearchParams(location.search).get("pdf");
 if(shared){const _sb=shared.replace(/-v\d+(\.pdf)$/i,"$1");const p=pdfs.find(x=>x.name===shared||x.name===_sb||x.name.replace(/\.pdf$/i,"")===shared.replace(/\.pdf$/i,"")||x.name.replace(/\.pdf$/i,"")===_sb.replace(/\.pdf$/i,"")||decodeURIComponent(x.file||"").includes("/"+_sb)||decodeURIComponent(x.file||"").includes("/"+shared));history.replaceState(history.state,"",location.pathname);if(p)openViewer(p.file,p.name);else{document.getElementById("viewer").style.display="flex";document.getElementById("viewerName").textContent=shared;document.getElementById("viewerPages").innerHTML="<p style='padding:30px'>Loading PDF...</p>"}}
 }).catch(()=>{pdfsLoaded=true;if(!pdfs.length)pdfLoadFailed=true;render()});
@@ -310,7 +343,7 @@ let currentView="home";
 function menuOrBack(){if(currentView!=="home"){show("home")}else{toggleMenu()}}
 function toggleMenu(){document.getElementById("side").classList.toggle("open");document.getElementById("backdrop").classList.toggle("show")}
 function show(v,el,dir){const sameView=currentView===v;navSaveScroll();currentView=v;document.getElementById("backBtn").style.display=v==="home"?"none":"block";
- ["home","all","pyq","essay","mcq","upload","ai","terms","privacy","disclaimer","copyright","contact","about","cookie"].forEach(x=>document.getElementById("view-"+x).style.display=x===v?"block":"none");
+ ["home","all","pyq","essay","mcq","upload","ai","terms","privacy","disclaimer","copyright","contact","about","cookie","admin"].forEach(x=>document.getElementById("view-"+x).style.display=x===v?"block":"none");
  document.querySelectorAll("aside a").forEach(a=>a.classList.remove("active"));
  if(el)el.classList.add("active");
  document.getElementById("side").classList.remove("open");document.getElementById("backdrop").classList.remove("show");
@@ -333,7 +366,7 @@ function navPush(){if(window.AndroidBridge||window.__cxNavApplying||!navReady)re
 function navReplace(){if(window.AndroidBridge||window.__cxNavApplying||!navReady)return false;try{const cur=history.state&&history.state.cxState;const next=navSnapshot(cur?(cur.seq||0):0);history.replaceState({cxState:next},"",location.pathname);lastNavSeq=next.seq;return true}catch(e){return false}}
 function siteBack(){if(window.AndroidBridge){show("home");return}const cur=history.state&&history.state.cxState;if(cur&&(cur.seq||0)>0)history.back();else show("home")}
 function navApply(s){
- const views=["home","all","pyq","essay","mcq","upload","ai","terms","privacy","disclaimer","copyright","contact","about","cookie"];
+ const views=["home","all","pyq","essay","mcq","upload","ai","terms","privacy","disclaimer","copyright","contact","about","cookie","admin"];
  if(!s||!views.includes(s.view))s={seq:0,view:"home",engMode:false,filter:"All",typeSubject:{pyq:"All",essay:"All",mcq:"All"},search:"",viewer:null,picker:null,scrollY:0};
  const dir=(s.seq||0)<lastNavSeq?"back":"forward";lastNavSeq=s.seq||0;
  window.__cxNavApplying=true;
@@ -399,7 +432,7 @@ function card(p){const inApp=!!window.AndroidBridge;
  return `<div class="card${inApp?"":" compact"}"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><span style="background:#eee;font-size:8px;white-space:nowrap;letter-spacing:1px;padding:4px 7px;border-radius:5px">${esc(p.subject.toUpperCase())}</span><span style="background:#000;color:#fff;font-size:10px;font-weight:700;letter-spacing:1px;padding:4px 9px;border-radius:99px">PDF</span></div>${(!isProgramme(p)&&/HSLC[ _]20\d\d[ _]PYQ|HSLC[ _]2026[ _]Set[ _]A[ _]PYQ|Assamese-MIL|Assamese MIL PYQ/i.test(p.name+" "+(p.file||"")))?'<div style="margin-bottom:8px;display:flex;gap:6px;flex-wrap:nowrap;align-items:center;width:100%"><span style="flex:1;text-align:center;background:#000;color:#fff;font-size:8px;font-weight:700;letter-spacing:.5px;padding:4px 7px;border-radius:99px;white-space:nowrap">PYQ</span><span style="background:#5a3c14;color:#fff;font-size:8px;font-weight:700;letter-spacing:.5px;padding:4px 7px;border-radius:99px;white-space:nowrap;flex:1;text-align:center">ONLY QUESTION</span></div>':(!isProgramme(p)&&(/pyq/i.test(p.name+" "+(p.file||""))||p.type==="pyq"))?'<div style="margin-bottom:8px;display:flex;gap:6px;flex-wrap:nowrap;align-items:center;width:100%"><span style="flex:1;text-align:center;background:#000;color:#fff;font-size:8px;font-weight:700;letter-spacing:.5px;padding:4px 7px;border-radius:99px;white-space:nowrap">PYQ</span><span style="background:#008c00;color:#fff;font-size:8px;font-weight:700;letter-spacing:.5px;padding:4px 7px;border-radius:99px;white-space:nowrap;flex:1;text-align:center">WITH ANSWER</span></div>':''}<h4>${esc(p.name.replace(/-v\d+(\.pdf)$/i,"$1").replace(/\.pdf$/i,"").replace(/_/g," "))}</h4>${inApp?`<p>${p.pages||""} ${p.size||""}</p>`:""}<div class="actions"><button class="btn" style="background:#fff;color:#000;border:2px solid #000" onclick="openViewer(this.dataset.file,this.dataset.name)" data-file="${esc(p.file)}" data-name="${esc(p.name)}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg></button><button class="btn" onclick="downloadPdf(this.dataset.file,this.dataset.name,this)" data-file="${esc(p.file)}" data-name="${esc(p.name)}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12M6 11l6 6 6-6M4 21h16"/></svg></button><button class="btn" style="background:#fff;color:#000;border:2px solid #000;" onclick="sharePdf(this.dataset.file,this.dataset.name)" data-file="${esc(p.file)}" data-name="${esc(p.name)}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.5 10.5l7-4M8.5 13.5l7 4"/></svg></button></div></div>`;
 }
 let searching=false,searchFilter=null;
-function searchMode(on){searching=on;document.getElementById("topBtn").textContent=on?"Search":"Upload PDF"}
+function searchMode(on){searching=on;const b=document.getElementById("topBtn");if(on){b.innerHTML='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg>';b.setAttribute("aria-label","Search");b.title="Search"}else{b.textContent="Upload PDF";b.removeAttribute("aria-label");b.removeAttribute("title")}}
 function topBtnClick(){if(searching){doSearch()}else{show("upload")}}
 function subjectFromSearch(q){
  if(!q||q.length<3)return null;
@@ -801,6 +834,128 @@ async function recordAppEvent(subject,namePrefix,heading,extra){
  const text="Koi CLASS X PORTAL website par aaya hai.\nTime: "+new Date().toLocaleString("en-IN",{timeZone:"Asia/Kolkata"})+"\nLocation: "+loc+"\nDevice: "+device+"\nKahan se aaya: "+from+"\nAaj total open: "+today+"\nAb tak total open: "+total;
  tgSend(text);
 })();
+
+// ---- Admin panel ----
+// Password code mein plain nahi hai: sirf PBKDF2 hash hai, login par
+// browser hash mila kar check karta hai. Admin badlav Supabase mein
+// type=visit, subject=AdminOverride/AdminConfig rows ke roop mein save
+// hote hain taaki new-PDF notification na jaye. Delete = hide (restore
+// ho sakta hai), asli file delete nahi hoti.
+var adminOverrides={},adminConfig=null,adminAllPdfs=null,adminLoggedIn=false;
+const ADMIN_SALT="riNsSTu71sW/v8zQnKmiQQ==",ADMIN_HASH="u+ij8CGCFP4TCs4fH4+0ckta1I5tsk1aMGWET0iwnr4=",ADMIN_ITER=210000;
+function adminKey(p){return (p.file||"")+"|"+String(p.name||"").replace(/-v\d+(\.pdf)$/i,"$1").toLowerCase()}
+function applyAdminOverrides(list){
+ return list.filter(p=>{const o=adminOverrides[adminKey(p)];return !(o&&o.deleted)}).map(p=>{
+  const o=adminOverrides[adminKey(p)];if(!o)return p;const q={...p};
+  if(o.name)q.name=/\.pdf$/i.test(o.name)?o.name:o.name+".pdf";
+  if(o.subject)q.subject=o.subject;
+  if(o.type)q.type=o.type;
+  return q;
+ });
+}
+function refreshAdminPdfs(){if(adminAllPdfs){pdfs=applyAdminOverrides(adminAllPdfs);try{localStorage.setItem("pdfsCache",JSON.stringify({t:Date.now(),items:pdfs}))}catch(e){}}render();if(adminLoggedIn)renderAdminList()}
+function applySiteConfig(){
+ if(!adminConfig)return;
+ const t=document.getElementById("siteTitle"),st=document.getElementById("siteSubtitle"),an=document.getElementById("siteAnnouncement");
+ if(t&&adminConfig.title)t.textContent=adminConfig.title;
+ if(st&&adminConfig.subtitle)st.textContent=adminConfig.subtitle;
+ if(an){if(adminConfig.announcement){an.textContent=adminConfig.announcement;an.style.display="block"}else an.style.display="none"}
+ const ct=document.getElementById("cfgTitle"),cs=document.getElementById("cfgSubtitle"),ca=document.getElementById("cfgAnnouncement");
+ if(ct)ct.value=adminConfig.title||"";if(cs)cs.value=adminConfig.subtitle||"";if(ca)ca.value=adminConfig.announcement||"";
+}
+async function loadAdminRows(){
+ try{
+  const r=await fetch(SB_URL+"/rest/v1/pdfs?select=*&type=eq.visit&subject=like.Admin%25&order=id.desc&limit=1000",{cache:"no-store",headers:{apikey:SB_KEY,Authorization:"Bearer "+SB_KEY}});
+  if(!r.ok)return;const rows=await r.json();if(!Array.isArray(rows))return;
+  const ov={};let cfg=null;
+  rows.forEach(x=>{let d=null;try{d=JSON.parse(x.size||"")}catch(e){}if(!d)return;
+   if(x.subject==="AdminConfig"){if(!cfg)cfg=d}
+   else if(x.subject==="AdminOverride"&&d.key&&!(d.key in ov))ov[d.key]=d;
+  });
+  adminOverrides=ov;adminConfig=cfg;applySiteConfig();refreshAdminPdfs();
+ }catch(e){}
+}
+async function adminSaveRow(subject,payload){
+ const r=await fetch(SB_URL+"/rest/v1/pdfs",{method:"POST",headers:{apikey:SB_KEY,Authorization:"Bearer "+SB_KEY,"Content-Type":"application/json"},body:JSON.stringify({name:"admin-"+Date.now(),subject:subject,type:"visit",size:JSON.stringify(payload),file_url:""})});
+ if(!r.ok)throw new Error(r.status);
+}
+function b64Bytes(b64){const bin=atob(b64);const a=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)a[i]=bin.charCodeAt(i);return a}
+async function adminLogin(){
+ const msg=document.getElementById("adminLoginMsg");msg.textContent="";
+ try{
+  const lock=+localStorage.getItem("cxAdminLock")||0;
+  if(Date.now()<lock){msg.textContent="Bahut galat try ho gaya. Thodi der baad try karo.";return}
+  const pw=document.getElementById("adminPassword").value;
+  const key=await crypto.subtle.importKey("raw",new TextEncoder().encode(pw),"PBKDF2",false,["deriveBits"]);
+  const bits=await crypto.subtle.deriveBits({name:"PBKDF2",salt:b64Bytes(ADMIN_SALT),iterations:ADMIN_ITER,hash:"SHA-256"},key,256);
+  const got=new Uint8Array(bits),want=b64Bytes(ADMIN_HASH);
+  let diff=got.length^want.length;for(let i=0;i<Math.min(got.length,want.length);i++)diff|=got[i]^want[i];
+  if(diff!==0){
+   const tries=(+localStorage.getItem("cxAdminTries")||0)+1;localStorage.setItem("cxAdminTries",String(tries));
+   if(tries>=5){localStorage.setItem("cxAdminLock",String(Date.now()+300000));localStorage.setItem("cxAdminTries","0")}
+   msg.textContent="Password galat hai.";return;
+  }
+  localStorage.removeItem("cxAdminTries");localStorage.removeItem("cxAdminLock");
+  adminLoggedIn=true;
+  document.getElementById("adminPassword").value="";
+  document.getElementById("adminLogin").style.display="none";
+  document.getElementById("adminPanel").style.display="block";
+  applySiteConfig();renderAdminList();
+ }catch(e){msg.textContent="Login nahi ho paya, phir try karo."}
+}
+function adminLogout(){adminLoggedIn=false;document.getElementById("adminPanel").style.display="none";document.getElementById("adminLogin").style.display="block"}
+function adminSubjects(){return ["Maths","Science","Social Science","English","Elective","Assamese","Programme"]}
+function renderAdminList(){
+ const box=document.getElementById("adminList");if(!box||!adminLoggedIn)return;
+ const q=(document.getElementById("adminSearch").value||"").trim().toLowerCase();
+ const all=(adminAllPdfs||pdfs).map(p=>{const o=adminOverrides[adminKey(p)];return{raw:p,deleted:!!(o&&o.deleted),name:(o&&o.name)||p.name.replace(/\.pdf$/i,""),subject:(o&&o.subject)||p.subject,type:(o&&o.type)||p.type}});
+ const list=all.filter(x=>!q||(x.name+" "+x.subject).toLowerCase().includes(q)).slice(0,100);
+ box.innerHTML=list.length?list.map(x=>{
+  const k=esc(adminKey(x.raw));
+  return `<div class="admin-row" data-key="${k}">
+   <b style="font-size:13px">${x.deleted?"(Deleted / Hidden) ":""}${esc(x.raw.name.replace(/\.pdf$/i,""))}</b>
+   <input type="text" class="adm-name" value="${esc(x.name)}">
+   <select class="adm-subject">${adminSubjects().map(s=>`<option ${s===x.subject?"selected":""}>${s}</option>`).join("")}</select>
+   <select class="adm-type"><option value="notes" ${x.type!=="pyq"?"selected":""}>Notes / QA / MCQ / Essay</option><option value="pyq" ${x.type==="pyq"?"selected":""}>PYQ</option></select>
+   <div class="rowbtns"><button class="btn" onclick="adminSavePdf(this)">Save</button>
+   ${x.deleted?`<button class="btn" style="background:#fff;color:#000;border:2px solid #000" onclick="adminDeletePdf(this,false)">Restore</button>`:`<button class="btn" style="background:#b00000" onclick="adminDeletePdf(this,true)">Delete</button>`}
+   </div></div>`;
+ }).join(""):"<p>No PDF found.</p>";
+}
+function adminRowData(btn,deleted){
+ const row=btn.closest(".admin-row");const key=row.dataset.key;
+ const raw=(adminAllPdfs||pdfs).find(p=>adminKey(p)===key);
+ const prev=adminOverrides[key]||{};
+ return{key:key,deleted:deleted===undefined?!!prev.deleted:deleted,
+  name:row.querySelector(".adm-name").value.trim(),
+  subject:row.querySelector(".adm-subject").value,
+  type:row.querySelector(".adm-type").value,
+  targetName:raw?raw.name:"",targetFile:raw?raw.file:""};
+}
+async function adminSavePdf(btn){
+ if(!adminLoggedIn)return;const old=btn.textContent;btn.disabled=true;btn.textContent="Saving...";
+ try{const d=adminRowData(btn);await adminSaveRow("AdminOverride",d);adminOverrides[d.key]=d;refreshAdminPdfs();btn.textContent="Saved"}
+ catch(e){btn.textContent="Save nahi hua"}
+ setTimeout(()=>{btn.disabled=false;btn.textContent=old},2000);
+}
+async function adminDeletePdf(btn,del){
+ if(!adminLoggedIn)return;
+ if(del&&!confirm("Ye PDF website/app se hide kar dein? Restore baad mein ho sakega."))return;
+ const old=btn.textContent;btn.disabled=true;btn.textContent="...";
+ try{const d=adminRowData(btn,del);await adminSaveRow("AdminOverride",d);adminOverrides[d.key]=d;refreshAdminPdfs()}
+ catch(e){btn.disabled=false;btn.textContent=old;alert("Nahi ho paya, phir try karo.")}
+}
+async function adminSaveConfig(btn){
+ if(!adminLoggedIn)return;const old=btn.textContent;btn.disabled=true;btn.textContent="Saving...";
+ const cfg={title:document.getElementById("cfgTitle").value.trim()||"CLASS X PORTAL",
+  subtitle:document.getElementById("cfgSubtitle").value.trim(),
+  announcement:document.getElementById("cfgAnnouncement").value.trim()};
+ try{await adminSaveRow("AdminConfig",cfg);adminConfig=cfg;applySiteConfig();btn.textContent="Saved"}
+ catch(e){btn.textContent="Save nahi hua"}
+ setTimeout(()=>{btn.disabled=false;btn.textContent=old},2000);
+}
+loadAdminRows();
+
 // Small website/PDF changes refresh inside the app without an APK install.
 // Every website change must bump SITE_VERSION here AND site-version.txt.
 // site-version.txt format: first line is the version, following lines are
@@ -808,7 +963,7 @@ async function recordAppEvent(subject,namePrefix,heading,extra){
 // In the app a small update shows a centre popup with the list and only a
 // Refresh button (no Cancel/Later); tapping it refreshes the whole app.
 // The big native APK update popup (Update/Later) stays separate in the app.
-const SITE_VERSION="2026-12-22-website-no-mb-2";
+const SITE_VERSION="2026-12-22-admin-search-card-1";
 let siteUpdatePending=null,siteUpdateChecking=false,siteUpdateShownFor="";
 function siteUpdateBusy(){return !!currentViewer||(typeof pendingFiles!=="undefined"&&Object.keys(pendingFiles).length>0)}
 function refreshSiteNow(target){
