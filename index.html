@@ -18,7 +18,7 @@
 <meta name="twitter:card" content="summary">
 <meta name="twitter:image" content="https://nltftrmuowpassjohnke.supabase.co/storage/v1/object/public/pdfs/classx-icon-512.png">
 <meta name="theme-color" content="#000000">
-<meta name="apple-mobile-web-app-title" content="Portal">
+<meta name="apple-mobile-web-app-title" content="PORTAL">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -159,7 +159,7 @@ html,body{max-width:100%;overflow-x:hidden}
 <button class="btn top-icon" id="searchBtn" aria-label="Search" title="Search" onclick="searchBtnClick()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg></button>
 <button class="btn top-icon" id="topBtn" aria-label="Upload PDF" title="Upload PDF" onclick="show('upload')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4"/><path d="M6 10l6-6 6 6"/><path d="M4 20h16"/></svg></button>
 <button class="btn top-icon" id="adminBtn" aria-label="Admin" title="Admin" onclick="show('admin')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button>
-<a class="btn top-side" id="downloadAppBtn" download="Portal.apk" href="https://nltftrmuowpassjohnke.supabase.co/storage/v1/object/public/pdfs/PORTAL_v3_7_code28.apk?download=Portal.apk"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M6 11l6 6 6-6"/><path d="M4 21h16"/></svg><span>Download App</span></a>
+<a class="btn top-side" id="downloadAppBtn" download="PORTAL.apk" href="https://nltftrmuowpassjohnke.supabase.co/storage/v1/object/public/pdfs/PORTAL_v3_8_code29.apk?download=PORTAL.apk"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M6 11l6 6 6-6"/><path d="M4 21h16"/></svg><span>Download App</span></a>
 </div>
 <div id="searchRow"><input id="search" type="search" enterkeyhint="search" placeholder="Search PDFs..." oninput="render()" onfocus="searchMode(true)" onblur="setTimeout(()=>searchMode(false),200)" onkeydown="if(event.key==='Enter'){event.preventDefault();doSearch()}"><button class="btn" id="searchClose" aria-label="Close search" title="Close search" onclick="closeSearch()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
 <script>window.__cxShortcut=!!((window.matchMedia&&matchMedia("(display-mode: standalone)").matches)||window.navigator.standalone);window.isAppLike=function(){return !!window.AndroidBridge||window.__cxShortcut};async function shareAppLink(){var link="https://class-x-pdf-portal.github.io/download-app.html";if(navigator.share){try{await navigator.share({title:"CLASS X PORTAL App",text:"CLASS X PORTAL App download karo",url:link})}catch(e){}return}try{await navigator.clipboard.writeText(link);alert("App link copied")}catch(e){alert(link)}}if(window.isAppLike()){var _dab=document.getElementById("downloadAppBtn");if(_dab&&window.AndroidBridge)_dab.style.display="none";if(_dab&&window.__cxShortcut&&!window.AndroidBridge){_dab.removeAttribute("download");_dab.href="#";_dab.setAttribute("aria-label","Share App");_dab.title="Share App";_dab.innerHTML='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg><span>Share App</span>';_dab.onclick=function(e){e.preventDefault();shareAppLink()}}var _swb=document.getElementById("shareWebsiteBtn");if(_swb)_swb.style.display="none";var _jgb=document.getElementById("joinGroupBtn");if(_jgb)_jgb.style.display="flex"}</script>
@@ -1012,7 +1012,7 @@ loadAdminRows();
 // In the app a small update shows a centre popup with the list and only a
 // Refresh button (no Cancel/Later); tapping it refreshes the whole app.
 // The big native APK update popup (Update/Later) stays separate in the app.
-const SITE_VERSION="2026-12-22-portal-name-1";
+const SITE_VERSION="2026-12-22-portal-caps-1";
 let siteUpdatePending=null,siteUpdateChecking=false,siteUpdateShownFor="";
 function siteUpdateBusy(){return !!currentViewer||(typeof pendingFiles!=="undefined"&&Object.keys(pendingFiles).length>0)}
 function refreshSiteNow(target){
