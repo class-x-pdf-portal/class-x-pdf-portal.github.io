@@ -1,5 +1,3 @@
-2026-12-22-download-app-supabase-1
+2026-12-22-programme-tag-fix-1
+• Elective Arabic Programme wala galat PYQ card hataya, programme par PYQ tag nahi lagega
 • Download App dabate hi app seedha download hoga, Google Drive ka scan wala page nahi aayega
-• Share App ka link bhi seedha download wala ho gaya hai
-• Upar se neeche swipe karke refresh karne par home page khulega
-• Jo PDF pehle se website par hai woh dobara upload nahi hoga
