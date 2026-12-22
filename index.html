@@ -469,8 +469,9 @@ function startUpload(id){
    if((typ==="MCQ"||typ==="Essay")&&!upName0.toLowerCase().includes(typ.toLowerCase()))upName0=upName0.replace(/\.pdf$/i,"_"+typ+".pdf");
    const upName=med==="English Medium"&&!/english/i.test(f.name)?upName0.replace(/\.pdf$/i,"_English_Medium.pdf"):upName0;
    const item={name:upName,subject:subj,type:typ==="PYQ"?"pyq":"notes",size:(f.size/1048576).toFixed(2)+" MB",file:SB_URL+"/storage/v1/object/public/pdfs/"+encodeURIComponent(path)};
-   await fetch(SB_URL+"/rest/v1/pdfs",{method:"POST",headers:{apikey:SB_KEY,Authorization:"Bearer "+SB_KEY,"Content-Type":"application/json"},
+   const insertRes=await fetch(SB_URL+"/rest/v1/pdfs",{method:"POST",headers:{apikey:SB_KEY,Authorization:"Bearer "+SB_KEY,"Content-Type":"application/json"},
     body:JSON.stringify({name:item.name,subject:item.subject,type:item.type,size:item.size,file_url:item.file})});
+   if(insertRes.ok){try{await fetch(SB_URL+"/realtime/v1/api/broadcast",{method:"POST",headers:{apikey:SB_KEY,Authorization:"Bearer "+SB_KEY,"Content-Type":"application/json"},body:JSON.stringify({messages:[{topic:"classx-new-pdf",event:"new-pdf",payload:{name:item.name}}]})})}catch(e){}}
    const keepY=window.scrollY;pdfs.unshift(item);delete pendingFiles[id];
    document.getElementById("card-"+id).remove();
    const below=document.getElementById("uploadedBelow");
@@ -502,7 +503,7 @@ function startUpload(id){
 })();
 // Small website/PDF changes refresh inside the app without an APK install.
 // Every website change must bump SITE_VERSION here AND site-version.txt.
-const SITE_VERSION="2026-12-22-notification-1";
+const SITE_VERSION="2026-12-22-notification-2";
 let siteUpdatePending=false,siteUpdateChecking=false;
 function siteUpdateBusy(){return !!currentViewer||(typeof pendingFiles!=="undefined"&&Object.keys(pendingFiles).length>0)}
 function refreshSiteNow(target){
