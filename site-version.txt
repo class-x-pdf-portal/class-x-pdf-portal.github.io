@@ -1,4 +1,3 @@
-2026-12-22-back-fix-1
-• PYQ, MCQ aur Essay mein subject badal-badal kar tap karne par bhi ek back mein poora page peeche jayega, har subject tap ek-ek karke nahi aayega
-• Home page par subject aur English/Assamese Medium badalne par bhi har tap ki alag history nahi banegi
-• PDF khula ho to back pehle PDF band karega, phir ek back mein pichhle page par jayega
+2026-12-22-website-no-mb-1
+• Website par PDF card mein MB size nahi dikhega aur card pehle se chhota hoga
+• App ke andar PDF card mein MB size pehle jaisa dikhega
