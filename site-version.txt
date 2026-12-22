@@ -1,4 +1,5 @@
-2026-12-22-routine-home-1
+2026-12-22-duplicate-hide-1
+• Duplicate PDF card hide kar diye, aasan text wala PDF rakha hai
 • Board exam routine ab sirf home page par rahega, kisi subject ya PYQ tab mein nahi
 • Routine ka sahi naam HSLC Examination 2027 Programme, us par koi PYQ tag nahi
 • Upload par AI programme/routine pehchan kar sahi naam dega
