@@ -98,6 +98,9 @@ html,body{max-width:100%;overflow-x:hidden}
 .top #shareWebsiteBtn,.top #downloadAppBtn,.top #joinGroupBtn,.top #appShareBtn{background:#fff;color:#000;border:2px solid #000}
 .top #backBtn{background:#000;color:#fff;border:2px solid #000}
 .top .top-side svg{flex:none}
+.top #shareWebsiteBtn,.top #downloadAppBtn,.top #joinGroupBtn,.top #appShareBtn{flex:1 1 0!important;min-width:0!important;width:auto!important;height:42px!important;padding:8px 6px!important;border:2px solid #000!important;border-radius:12px!important;background:#fff!important;color:#000!important;font-size:12px!important;font-weight:700!important;box-sizing:border-box!important}
+@media(max-width:700px){.top #shareWebsiteBtn,.top #downloadAppBtn,.top #joinGroupBtn,.top #appShareBtn{height:40px!important;padding:7px 4px!important;font-size:10.5px!important}}
+@media(max-width:380px){.top #shareWebsiteBtn,.top #downloadAppBtn,.top #joinGroupBtn,.top #appShareBtn{height:38px!important;padding:6px 3px!important;font-size:10px!important}}
 #searchRow{display:none;gap:6px;margin:0 0 12px;width:100%;max-width:100%}
 #searchRow.open{display:flex}
 #searchRow #search{flex:1;min-width:0;width:100%;height:42px;padding:9px 12px;border:2px solid #000;border-radius:12px;font-size:14px;background:#fff;color:#111;box-sizing:border-box}
@@ -184,9 +187,9 @@ html,body{max-width:100%;overflow-x:hidden}
 <section id="view-about" style="display:none"><h2>About Us</h2><p class="sub">About CLASS X PORTAL</p><p style="line-height:1.7">CLASS X PORTAL is a free study website for Class 10 students of Assam. We provide notes, important questions and answers, previous year questions, MCQ and essay PDFs for Assamese Medium and English Medium students, all in one place.</p></section>
 <section id="view-cookie" style="display:none"><h2>Cookie Policy</h2><p class="sub">How cookies are used</p><p style="line-height:1.7">This website may use small cookies to remember your preferences and to understand how many students visit the website. Cookies do not collect your name, password or personal files. You can block cookies in your browser settings at any time.</p></section>
 <section id="view-admin" style="display:none">
-<h2>Admin Panel</h2><p class="sub">Login karke PDF edit, delete aur website customize karo.</p>
+<h2>Admin Panel</h2><p class="sub">Login to edit or delete PDFs and customize the website.</p>
 <div id="adminLogin">
-<input type="password" id="adminPassword" placeholder="Admin password" autocomplete="current-password" onkeydown="if(event.key==='Enter')adminLogin()">
+<input type="password" id="adminPassword" placeholder="Admin password" autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false" onkeydown="if(event.key==='Enter')adminLogin()">
 <button class="btn" style="width:100%;padding:13px" onclick="adminLogin()">Login</button>
 <p id="adminLoginMsg" style="color:#b00000;margin-top:10px;font-size:13.5px"></p>
 </div>
@@ -195,11 +198,11 @@ html,body{max-width:100%;overflow-x:hidden}
 <h3 style="margin:22px 0 8px">Website Customize</h3>
 <input type="text" id="cfgTitle" placeholder="Website title">
 <input type="text" id="cfgSubtitle" placeholder="Subtitle">
-<input type="text" id="cfgAnnouncement" placeholder="Announcement (khali rakho to nahi dikhega)">
+<input type="text" id="cfgAnnouncement" placeholder="Announcement (leave empty to hide)">
 <button class="btn" style="width:100%;padding:12px" onclick="adminSaveConfig(this)">Save Customize</button>
 <h3 style="margin:22px 0 8px">PDF Edit / Delete</h3>
-<input type="text" id="adminSearch" placeholder="PDF search karo..." oninput="renderAdminList()">
-<p style="color:#666;font-size:12.5px;margin:6px 0">Delete matlab PDF website/app se hide ho jayega, wapas Restore bhi ho sakega. Naam mein MCQ ya Essay likhne se woh us section mein jayega.</p>
+<input type="text" id="adminSearch" placeholder="Search PDFs..." oninput="renderAdminList()">
+<p style="color:#666;font-size:12.5px;margin:6px 0">Delete hides the PDF from the website and app. You can Restore it later.</p>
 <div id="adminList"></div>
 </div>
 </section>
@@ -906,8 +909,8 @@ async function adminLogin(){
  const msg=document.getElementById("adminLoginMsg");msg.textContent="";
  try{
   const lock=+localStorage.getItem("cxAdminLock")||0;
-  if(Date.now()<lock){msg.textContent="Bahut galat try ho gaya. Thodi der baad try karo.";return}
-  const pw=document.getElementById("adminPassword").value;
+  if(Date.now()<lock){msg.textContent="Too many wrong tries. Please try again after some time.";return}
+  const pw=document.getElementById("adminPassword").value.trim();msg.style.color="#555";msg.textContent="Checking...";
   const key=await crypto.subtle.importKey("raw",new TextEncoder().encode(pw),"PBKDF2",false,["deriveBits"]);
   const bits=await crypto.subtle.deriveBits({name:"PBKDF2",salt:b64Bytes(ADMIN_SALT),iterations:ADMIN_ITER,hash:"SHA-256"},key,256);
   const got=new Uint8Array(bits),want=b64Bytes(ADMIN_HASH);
@@ -915,15 +918,15 @@ async function adminLogin(){
   if(diff!==0){
    const tries=(+localStorage.getItem("cxAdminTries")||0)+1;localStorage.setItem("cxAdminTries",String(tries));
    if(tries>=5){localStorage.setItem("cxAdminLock",String(Date.now()+300000));localStorage.setItem("cxAdminTries","0")}
-   msg.textContent="Password galat hai.";return;
+   msg.style.color="#b00000";msg.textContent="Wrong password.";return;
   }
   localStorage.removeItem("cxAdminTries");localStorage.removeItem("cxAdminLock");
-  adminLoggedIn=true;
+  msg.textContent="";adminLoggedIn=true;
   document.getElementById("adminPassword").value="";
   document.getElementById("adminLogin").style.display="none";
   document.getElementById("adminPanel").style.display="block";
   applySiteConfig();renderAdminList();
- }catch(e){msg.textContent="Login nahi ho paya, phir try karo."}
+ }catch(e){msg.style.color="#b00000";msg.textContent="Login failed. Please try again."}
 }
 function adminLogout(){adminLoggedIn=false;document.getElementById("adminPanel").style.display="none";document.getElementById("adminLogin").style.display="block"}
 function adminSubjects(){return ["Maths","Science","Social Science","English","Elective","Assamese","Programme"]}
@@ -985,7 +988,7 @@ loadAdminRows();
 // In the app a small update shows a centre popup with the list and only a
 // Refresh button (no Cancel/Later); tapping it refreshes the whole app.
 // The big native APK update popup (Update/Later) stays separate in the app.
-const SITE_VERSION="2026-12-22-join-pdf-group-1";
+const SITE_VERSION="2026-12-22-admin-english-shape-1";
 let siteUpdatePending=null,siteUpdateChecking=false,siteUpdateShownFor="";
 function siteUpdateBusy(){return !!currentViewer||(typeof pendingFiles!=="undefined"&&Object.keys(pendingFiles).length>0)}
 function refreshSiteNow(target){

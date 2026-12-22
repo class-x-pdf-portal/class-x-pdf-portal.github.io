@@ -1,4 +1,4 @@
-2026-12-22-join-pdf-group-1
-• App mein left par Join PDF Group button hai, dabane par WhatsApp group khulega
-• Join PDF Group aur Share App dono ka shape ek jaisa hai
-• Website par left mein Share Website pehle jaisa hi hai
+2026-12-22-admin-english-shape-1
+• Admin password check slow network par bhi sahi chalega
+• Galat password par English mein Wrong password dikhega
+• Share Website aur Download App ka shape aur size bilkul ek jaisa hai
