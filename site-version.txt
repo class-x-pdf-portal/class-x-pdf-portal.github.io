@@ -1,4 +1,4 @@
-2026-12-22-admin-search-card-1
-• Search dabane par sirf magnifying glass wala nishan dikhega
-• Saare PDF card ek hi size ke honge
-• Footer mein Admin panel joda gaya hai
+2026-12-22-card-glitch-fix-1
+• PDF card chhota kiya, neeche khali jagah hatayi
+• PDF ka naam poora dikhega, katega nahi
+• Ek line ke saare card ek hi size ke rahenge
