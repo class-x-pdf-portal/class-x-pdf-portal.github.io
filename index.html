@@ -101,7 +101,6 @@ section{animation:fadeUp .35s ease both}
 <main>
 <h2 style="text-align:center;font-family:Georgia,serif;font-size:clamp(24px,6.5vw,38px);letter-spacing:1px;white-space:nowrap;margin:4px 0 10px">CLASS X PORTAL</h2><div style="width:180px;height:2px;background:#000;margin:0 auto 10px;position:relative"><span style="position:absolute;left:50%;top:-4px;width:8px;height:8px;background:#000;transform:translateX(-50%) rotate(45deg)"></span></div><p style="text-align:center;color:#666;font-size:12px;margin:-4px 0 12px">Study Materials &bull; PDF Resources</p>
 <div class="top">
-<button class="menu" id="menuBtn" aria-label="Menu" onclick="toggleMenu()"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
 <button class="btn" id="backBtn" style="display:none;padding:10px 14px" onclick="show('home')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H5"/><path d="M11 5l-7 7 7 7"/></svg></button>
 
 <input id="search" type="search" enterkeyhint="search" placeholder="Search notes, chapters, PDFs..." oninput="render()" onfocus="searchMode(true)" onblur="setTimeout(()=>searchMode(false),200)" onkeydown="if(event.key==='Enter'){event.preventDefault();doSearch()}">
@@ -146,6 +145,17 @@ section{animation:fadeUp .35s ease both}
 <section id="view-contact" style="display:none"><h2>Contact</h2><p class="sub">Questions, corrections or copyright requests.</p><p style="line-height:1.7">Email: ai8472826472@gmail.com<br>Please write the PDF name clearly in your message.</p></section>
 <section id="view-about" style="display:none"><h2>About Us</h2><p class="sub">About CLASS X PORTAL</p><p style="line-height:1.7">CLASS X PORTAL is a free study website for Class 10 students of Assam. We provide notes, important questions and answers, previous year questions, MCQ and essay PDFs for Assamese Medium and English Medium students, all in one place.</p></section>
 <section id="view-cookie" style="display:none"><h2>Cookie Policy</h2><p class="sub">How cookies are used</p><p style="line-height:1.7">This website may use small cookies to remember your preferences and to understand how many students visit the website. Cookies do not collect your name, password or personal files. You can block cookies in your browser settings at any time.</p></section>
+<footer style="text-align:center;margin-top:36px;padding:22px 10px;border-top:1px solid #e5e5e5;font-size:13px;line-height:2">
+<a onclick="show('terms',this)" style="cursor:pointer;margin:0 8px">Terms &amp; Conditions</a>
+<a onclick="show('privacy',this)" style="cursor:pointer;margin:0 8px">Privacy Policy</a>
+<a onclick="show('disclaimer',this)" style="cursor:pointer;margin:0 8px">Disclaimer</a>
+<a onclick="show('copyright',this)" style="cursor:pointer;margin:0 8px">Copyright / DMCA</a>
+<a onclick="show('contact',this)" style="cursor:pointer;margin:0 8px">Contact</a>
+<a onclick="show('about',this)" style="cursor:pointer;margin:0 8px">About Us</a>
+<a onclick="show('cookie',this)" style="cursor:pointer;margin:0 8px">Cookie Policy</a>
+<a href="https://t.me/arifulislamays" target="_blank" style="font-weight:700;margin:0 8px">Message Admin</a>
+<p style="margin:8px 0 0">&copy; 2026 CLASS X PORTAL. All rights reserved.</p>
+</footer>
 <div id="viewer" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:100;align-items:center;justify-content:center;padding:54px 8px 8px" onclick="if(event.target===this)closeViewer()">
 <div style="background:#fff;border-radius:16px;width:100%;max-width:900px;height:calc(100dvh - 62px);display:flex;flex-direction:column;overflow:hidden">
 <div style="display:flex;gap:8px;align-items:center;padding:10px;flex-shrink:0;border-bottom:1px solid #e5e5e5">
