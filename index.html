@@ -162,8 +162,9 @@ section{animation:fadeUp .35s ease both}
 <div style="background:#fff;border-radius:16px;width:100%;max-width:900px;height:calc(100dvh - 62px);display:flex;flex-direction:column;overflow:hidden">
 <div style="display:flex;gap:8px;align-items:center;padding:10px;flex-shrink:0;border-bottom:1px solid #e5e5e5">
 <button class="btn" style="width:42px;height:38px;padding:0;display:flex;align-items:center;justify-content:center" onclick="closeViewer()"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
-<b id="viewerName" style="flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"></b>
-<button class="btn" id="viewerDownload" style="width:42px;height:38px;padding:0;display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12M6 11l6 6 6-6M4 21h16"/></svg></button>
+<b id="viewerName" style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"></b>
+<button class="btn" id="viewerShare" aria-label="Share PDF" title="Share PDF" style="width:42px;height:38px;padding:0;display:flex;align-items:center;justify-content:center;flex:none;background:#fff;color:#000;border:2px solid #000"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.5 10.5l7-4M8.5 13.5l7 4"/></svg></button>
+<button class="btn" id="viewerDownload" aria-label="Download PDF" title="Download PDF" style="width:42px;height:38px;padding:0;display:flex;align-items:center;justify-content:center;flex:none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12M6 11l6 6 6-6M4 21h16"/></svg></button>
 </div>
 <div id="viewerPages" style="flex:1;overflow:auto;background:#f2f2f2;padding:12px;text-align:center"></div>
 </div>
@@ -184,6 +185,7 @@ async function openViewer(file,name){
  const vv=document.getElementById("viewer");vv.classList.remove("closing");vv.style.display="flex";
  document.getElementById("viewerName").textContent=name;
  const d=document.getElementById("viewerDownload");d.onclick=()=>downloadPdf(file,name);
+ const s=document.getElementById("viewerShare");if(s)s.onclick=()=>sharePdf(file,name);
  const box=document.getElementById("viewerPages");
  box.innerHTML="<p style='padding:30px'>Loading PDF...</p>";
  document.body.style.overflow="hidden";
