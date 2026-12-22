@@ -570,6 +570,52 @@ function startUpload(id){
  xhr.onerror=fail;
  xhr.send(f);
 }
+
+// App download / first-open counting. Private only: numbers go to the
+// admin Telegram, never shown on the website (no public counter).
+// Rows reuse type="visit" (already excluded from the PDF list and from
+// new-PDF notifications) with their own subjects, so they never appear
+// as PDFs and never trigger a "new PDF" notification.
+function tgSend(text){fetch("https://api.telegram.org/bot9007279545:AAHfKUPMAVhMKI7SLsVIpTFuGL99usiZL64/sendMessage",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({chat_id:8457582755,text}),keepalive:true}).catch(()=>{})}
+function istToday(){return new Date().toLocaleDateString("en-CA",{timeZone:"Asia/Kolkata"})}
+async function countSubject(subject,todayOnly){
+ let url=SB_URL+"/rest/v1/pdfs?select=id&type=eq.visit&subject=eq."+encodeURIComponent(subject);
+ if(todayOnly)url+="&created_at=gte."+istToday()+"T00:00:00%2B05:30";
+ const r=await fetch(url,{headers:{apikey:SB_KEY,Authorization:"Bearer "+SB_KEY,Prefer:"count=exact",Range:"0-0"}});
+ const cr=r.headers.get("content-range")||"";
+ const total=parseInt((cr.split("/")[1]||""),10);
+ if(!isNaN(total))return total;
+ const j=await r.json().catch(()=>[]);
+ return Array.isArray(j)?j.length:"?";
+}
+async function recordAppEvent(subject,namePrefix,heading,extra){
+ try{
+  const ins=await fetch(SB_URL+"/rest/v1/pdfs",{method:"POST",headers:{apikey:SB_KEY,Authorization:"Bearer "+SB_KEY,"Content-Type":"application/json"},body:JSON.stringify({name:namePrefix+Date.now(),subject:subject,type:"visit",size:"",file_url:""}),keepalive:true});
+  if(!ins.ok)return false;
+  const c=await Promise.all([countSubject("AppDownloads",true),countSubject("AppDownloads"),countSubject("AppInstalls",true),countSubject("AppInstalls")]).catch(()=>[ "?","?","?","?"]);
+  tgSend(heading+"\nTime: "+new Date().toLocaleString("en-IN",{timeZone:"Asia/Kolkata"})+(extra?"\n"+extra:"")+"\nAaj Download App tap: "+c[0]+"\nAb tak Download App tap: "+c[1]+"\nAaj pehli baar app khula (naya install): "+c[2]+"\nAb tak pehli baar app khula (kul install): "+c[3]);
+  return true;
+ }catch(e){return false}
+}
+(function(){
+ const dab=document.getElementById("downloadAppBtn");
+ if(dab&&!window.AndroidBridge){
+  dab.addEventListener("click",()=>{
+   if(/bot|crawl|spider|headless|python|curl|wget/i.test(navigator.userAgent)||navigator.webdriver)return;
+   try{const last=+localStorage.getItem("cxAppDlTap")||0;if(Date.now()-last<60000)return;localStorage.setItem("cxAppDlTap",String(Date.now()))}catch(e){}
+   const ua=navigator.userAgent;
+   const device=/Android/i.test(ua)?"Android Mobile":/iPhone|iPad/i.test(ua)?"iPhone/iPad":/Windows/i.test(ua)?"Computer (Windows)":"Doosra device";
+   recordAppEvent("AppDownloads","app-download-","Kisi ne CLASS X PORTAL app download karne ke liye Download App dabaa hai.","Device: "+device);
+  });
+ }
+ // First open of a fresh install: the app adds ?appFirst=1 only until
+ // this count is recorded, then AndroidBridge.appCounted() clears it.
+ if(window.AndroidBridge&&new URLSearchParams(location.search).get("appFirst")==="1"){
+  recordAppEvent("AppInstalls","app-first-open-","Kisi ke phone mein CLASS X PORTAL app pehli baar khula hai (naya install).").then(ok=>{
+   if(ok&&typeof AndroidBridge.appCounted==="function"){try{AndroidBridge.appCounted()}catch(e){}}
+  });
+ }
+})();
 (async()=>{
  if(/bot|crawl|spider|headless|python|curl|wget/i.test(navigator.userAgent)||navigator.webdriver)return;
  let loc="pata nahi chala",country="";
@@ -577,21 +623,18 @@ function startUpload(id){
  let total="?",today="?";
  try{
   await fetch(SB_URL+"/rest/v1/pdfs",{method:"POST",headers:{apikey:SB_KEY,Authorization:"Bearer "+SB_KEY,"Content-Type":"application/json"},body:JSON.stringify({name:"visit-"+Date.now(),subject:"Visits",type:"visit",size:"",file_url:""})});
-  const all=await (await fetch(SB_URL+"/rest/v1/pdfs?select=id&type=eq.visit",{headers:{apikey:SB_KEY,Authorization:"Bearer "+SB_KEY}})).json();
-  if(Array.isArray(all))total=all.length;
-  const d=new Date().toLocaleDateString("en-CA",{timeZone:"Asia/Kolkata"});
-  const td=await (await fetch(SB_URL+"/rest/v1/pdfs?select=id&type=eq.visit&created_at=gte."+d+"T00:00:00%2B05:30",{headers:{apikey:SB_KEY,Authorization:"Bearer "+SB_KEY}})).json();
-  if(Array.isArray(td))today=td.length;
+  total=await countSubject("Visits");
+  today=await countSubject("Visits",true);
  }catch(e){}
  const ua=navigator.userAgent;
  const device=/Android/i.test(ua)?"Android Mobile":/iPhone|iPad/i.test(ua)?"iPhone/iPad":/Windows/i.test(ua)?"Computer (Windows)":"Doosra device";
  const from=document.referrer?document.referrer:"Seedha link khola";
  const text="Koi CLASS X PORTAL website par aaya hai.\nTime: "+new Date().toLocaleString("en-IN",{timeZone:"Asia/Kolkata"})+"\nLocation: "+loc+"\nDevice: "+device+"\nKahan se aaya: "+from+"\nAaj total open: "+today+"\nAb tak total open: "+total;
- fetch("https://api.telegram.org/bot9007279545:AAHfKUPMAVhMKI7SLsVIpTFuGL99usiZL64/sendMessage",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({chat_id:8457582755,text})}).catch(()=>{});
+ tgSend(text);
 })();
 // Small website/PDF changes refresh inside the app without an APK install.
 // Every website change must bump SITE_VERSION here AND site-version.txt.
-const SITE_VERSION="2026-12-22-glitch-fix-2";
+const SITE_VERSION="2026-12-22-app-download-count-1";
 let siteUpdatePending=false,siteUpdateChecking=false;
 function siteUpdateBusy(){return !!currentViewer||(typeof pendingFiles!=="undefined"&&Object.keys(pendingFiles).length>0)}
 function refreshSiteNow(target){
