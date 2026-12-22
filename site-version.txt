@@ -1,3 +1,2 @@
-2026-12-22-shortcut-app-features-1
-• Shortcut mein app jaisa Share App aur Join PDF Group
-• Shortcut mein PDF ka MB nahi dikhega
+2026-12-22-whatsapp-logo-fix-1
+• Join PDF Group ka WhatsApp logo sahi kiya
