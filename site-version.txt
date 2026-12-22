@@ -1,4 +1,5 @@
-2026-12-22-card-glitch-fix-1
-• PDF card chhota kiya, neeche khali jagah hatayi
-• PDF ka naam poora dikhega, katega nahi
-• Ek line ke saare card ek hi size ke rahenge
+2026-12-22-admin-top-centre-1
+• Admin panel page centre mein hai
+• Admin profile nishan upar search upload ke paas hai
+• Search upload profile teeno ek size ke nishan hain
+• Download App likha rahega
