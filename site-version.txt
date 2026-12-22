@@ -1,3 +1,3 @@
-2026-12-22-shortcut-refresh-download-1
-• Shortcut mein neeche Refresh App aur Download All barabar size mein
-• Shortcut mein Terms wala footer nahi dikhega
+2026-12-22-other-tab-top-same-1
+• Dusre tab mein upar back, search, upload, profile shortcut jaisa same
+• Website aur app dono mein ek jaisa style

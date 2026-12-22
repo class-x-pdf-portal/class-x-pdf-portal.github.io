@@ -382,7 +382,7 @@ if(shared){const _sb=shared.replace(/-v\d+(\.pdf)$/i,"$1");const p=pdfs.find(x=>
 let currentView="home";
 function menuOrBack(){if(currentView!=="home"){show("home")}else{toggleMenu()}}
 function toggleMenu(){document.getElementById("side").classList.toggle("open");document.getElementById("backdrop").classList.toggle("show")}
-function show(v,el,dir){const sameView=currentView===v;navSaveScroll();currentView=v;document.getElementById("backBtn").style.display=v==="home"?"none":"flex";var _sw=document.getElementById("shareWebsiteBtn");if(_sw)_sw.style.display=(v==="home"&&!window.isAppLike())?"flex":"none";var _jg=document.getElementById("joinGroupBtn");if(_jg)_jg.style.display=(v==="home"&&window.isAppLike())?"flex":"none";var _da=document.getElementById("downloadAppBtn");if(_da&&window.__cxShortcut&&!window.AndroidBridge)_da.style.display=v==="home"?"flex":"none";
+function show(v,el,dir){const sameView=currentView===v;navSaveScroll();currentView=v;document.getElementById("backBtn").style.display=v==="home"?"none":"flex";var _sw=document.getElementById("shareWebsiteBtn");if(_sw)_sw.style.display=(v==="home"&&!window.isAppLike())?"flex":"none";var _jg=document.getElementById("joinGroupBtn");if(_jg)_jg.style.display=(v==="home"&&window.isAppLike())?"flex":"none";var _da=document.getElementById("downloadAppBtn");if(_da)_da.style.display=(v==="home"&&!window.AndroidBridge)?"flex":"none";var _sr=document.getElementById("searchRow");if(_sr)_sr.classList.remove("open");
  ["home","all","pyq","essay","mcq","upload","ai","terms","privacy","disclaimer","copyright","contact","about","cookie","admin"].forEach(x=>document.getElementById("view-"+x).style.display=x===v?"block":"none");
  document.querySelectorAll("aside a").forEach(a=>a.classList.remove("active"));
  if(el)el.classList.add("active");
@@ -1005,7 +1005,7 @@ loadAdminRows();
 // In the app a small update shows a centre popup with the list and only a
 // Refresh button (no Cancel/Later); tapping it refreshes the whole app.
 // The big native APK update popup (Update/Later) stays separate in the app.
-const SITE_VERSION="2026-12-22-shortcut-refresh-download-1";
+const SITE_VERSION="2026-12-22-other-tab-top-same-1";
 let siteUpdatePending=null,siteUpdateChecking=false,siteUpdateShownFor="";
 function siteUpdateBusy(){return !!currentViewer||(typeof pendingFiles!=="undefined"&&Object.keys(pendingFiles).length>0)}
 function refreshSiteNow(target){
