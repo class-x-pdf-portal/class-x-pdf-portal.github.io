@@ -382,7 +382,55 @@ function byTypeSubject(list,t){const s=typeSubject[t];return s==="All"?list:list
 function serialSort(list){const key=p=>{const n=p.name.replace(/_/g," ");const multi=/all chapters|ch \d+ to \d+|ch \d+ \d+|lesson \d+ to|unit test|important qa|special|ebook|programme|syllabus/i.test(n);const m=n.match(/ch(?:apter)?\s*(\d+)/i)||n.match(/lesson\s*(\d+)/i);const ch=m?parseInt(m[1]):999;const subj=curSubjects().indexOf(/advanced/i.test(n)?"Eng Advanced Math":p.subject);return [multi?1:0,subj<0?99:subj,ch,n]};return [...list].sort((a,b)=>{const ka=key(a),kb=key(b);for(let i=0;i<3;i++)if(ka[i]!==kb[i])return ka[i]-kb[i];return ka[3].localeCompare(kb[3])})}
 
 let currentLists={};
-async function downloadAll(gid,btn){const list=currentLists[gid]||[];if(!list.length)return;btn.disabled=true;const old=btn.textContent;let done=0;for(const p of list){btn.textContent="Downloading "+(++done)+" / "+list.length;await downloadPdf(p.file,p.name,null);await new Promise(r=>setTimeout(r,600))}btn.textContent="All downloaded";setTimeout(()=>{btn.textContent=old;btn.disabled=false},2000)}
+function dlFileName(name){let n=String(name||"file.pdf").replace(/[\\/:*?"<>|]/g,"_");if(!/\.pdf$/i.test(n))n+=".pdf";return n}
+function dlUrl(url,name){try{const u=new URL(url,location.href);u.searchParams.set("download",dlFileName(name));return u.href}catch(e){return url}}
+async function downloadAll(gid,btn){
+ const seen={},list=(currentLists[gid]||[]).filter(p=>p&&p.file&&!seen[p.file+"|"+p.name]&&(seen[p.file+"|"+p.name]=1));
+ if(!list.length||btn.disabled)return;
+ const old=btn.textContent;btn.disabled=true;
+ const finish=(msg,ms)=>{btn.textContent=msg;setTimeout(()=>{btn.textContent=old;btn.disabled=false},ms||4000)};
+ // App: native DownloadManager queues every shown PDF as a separate file.
+ if(window.AndroidBridge&&typeof window.AndroidBridge.downloadAll==="function"){
+  try{
+   const started=window.AndroidBridge.downloadAll(JSON.stringify(list.map(p=>({url:p.file,name:dlFileName(p.name)}))));
+   finish("Downloading "+started+" / "+list.length+" PDFs started",5000);return;
+  }catch(e){}
+ }
+ // Desktop Chrome/Edge: user picks one folder, then every PDF is written
+ // there one by one as a separate file. This cannot be blocked as
+ // "multiple downloads" because the folder permission covers the batch.
+ if(window.showDirectoryPicker){
+  try{
+   const dir=await showDirectoryPicker({mode:"readwrite"});
+   let done=0,failed=0;const used={};
+   for(const p of list){
+    btn.textContent="Downloading "+(done+failed+1)+" / "+list.length;
+    try{
+     let name=dlFileName(p.name);
+     if(used[name.toLowerCase()])name=name.replace(/\.pdf$/i," ("+(++used[name.toLowerCase()])+")"+".pdf");else used[name.toLowerCase()]=1;
+     const r=await fetch(p.file,{cache:"no-store"});if(!r.ok)throw new Error(r.status);
+     const fh=await dir.getFileHandle(name,{create:true});
+     const w=await fh.createWritable();await w.write(await r.blob());await w.close();done++;
+    }catch(e){failed++}
+   }
+   finish(failed?("Downloaded "+done+" / "+list.length+" PDFs"):("All "+done+" PDFs downloaded"),6000);return;
+  }catch(e){if(e&&e.name==="AbortError"){finish(old,10);return}}
+ }
+ // Phone browser: fire every download inside this same tap, using the
+ // storage "download" parameter so each response is an attachment.
+ // The old code fetched each PDF first; by the second file the tap had
+ // expired and the browser silently blocked the rest, while the number
+ // kept increasing. Firing together makes Chrome ask once for multiple
+ // downloads; tapping Allow queues every shown PDF separately.
+ let started=0;
+ for(const p of list){
+  const a=document.createElement("a");
+  a.href=dlUrl(p.file,p.name);a.download=dlFileName(p.name);a.rel="noopener";
+  document.body.appendChild(a);a.click();a.remove();started++;
+  btn.textContent="Downloading "+started+" / "+list.length;
+ }
+ finish(started+" downloads started. Tap Allow if browser asks.",6000);
+}
 function setDl(gid,list){currentLists[gid]=serialSort(list);const b=document.getElementById("dlAll-"+gid);if(b)b.style.display=list.length?"block":"none"}
 function render(){
  const q=(document.getElementById("search").value||"").trim().toLowerCase();
@@ -523,7 +571,7 @@ function startUpload(id){
 })();
 // Small website/PDF changes refresh inside the app without an APK install.
 // Every website change must bump SITE_VERSION here AND site-version.txt.
-const SITE_VERSION="2026-12-22-viewer-center-fullscreen-1";
+const SITE_VERSION="2026-12-22-download-all-1";
 let siteUpdatePending=false,siteUpdateChecking=false;
 function siteUpdateBusy(){return !!currentViewer||(typeof pendingFiles!=="undefined"&&Object.keys(pendingFiles).length>0)}
 function refreshSiteNow(target){
