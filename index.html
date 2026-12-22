@@ -166,7 +166,7 @@ section{animation:fadeUp .35s ease both}
 <button class="btn" id="viewerShare" aria-label="Share PDF" title="Share PDF" style="width:42px;height:38px;padding:0;display:flex;align-items:center;justify-content:center;flex:none;background:#fff;color:#000;border:2px solid #000"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.5 10.5l7-4M8.5 13.5l7 4"/></svg></button>
 <button class="btn" id="viewerDownload" aria-label="Download PDF" title="Download PDF" style="width:42px;height:38px;padding:0;display:flex;align-items:center;justify-content:center;flex:none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12M6 11l6 6 6-6M4 21h16"/></svg></button>
 </div>
-<div id="viewerPages" style="flex:1;overflow:auto;background:#f2f2f2;padding:12px;text-align:center"></div>
+<div id="viewerPages" style="flex:1;overflow:auto;background:#f2f2f2;padding:12px;text-align:center;touch-action:pan-x pan-y;overscroll-behavior:contain;-webkit-overflow-scrolling:touch"></div>
 </div>
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
@@ -179,6 +179,15 @@ section{animation:fadeUp .35s ease both}
 </div>
 <script>
 let viewerToken=0;
+let viewerZoom=1,pinchDist=0,pinchZoom=1,pinchX=0,pinchY=0,lastTap=0;
+function applyViewerZoom(z,cx,cy){z=Math.max(1,Math.min(4,z));const box=document.getElementById("viewerPages");const wrap=document.getElementById("viewerZoom");if(!box||!wrap){viewerZoom=z;return}const old=viewerZoom;if(Math.abs(z-old)<.001)return;const r=z/old;const sl=box.scrollLeft, st=box.scrollTop;viewerZoom=z;wrap.style.width=(100*z)+"%";box.scrollLeft=(sl+cx)*r-cx;box.scrollTop=(st+cy)*r-cy}
+function setupViewerZoom(){const box=document.getElementById("viewerPages");if(!box||box.dataset.zoomReady)return;box.dataset.zoomReady="1";
+ box.addEventListener("touchstart",e=>{if(e.touches.length===2){const a=e.touches[0],b=e.touches[1];pinchDist=Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY);pinchZoom=viewerZoom;const r=box.getBoundingClientRect();pinchX=(a.clientX+b.clientX)/2-r.left;pinchY=(a.clientY+b.clientY)/2-r.top}},{passive:true});
+ box.addEventListener("touchmove",e=>{if(e.touches.length===2&&pinchDist>0){e.preventDefault();const a=e.touches[0],b=e.touches[1];const d=Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY);applyViewerZoom(pinchZoom*d/pinchDist,pinchX,pinchY)}},{passive:false});
+ box.addEventListener("touchend",e=>{if(e.touches.length<2)pinchDist=0;if(e.changedTouches.length===1&&e.touches.length===0){const now=Date.now();const t=e.changedTouches[0];const r=box.getBoundingClientRect();if(now-lastTap<320){applyViewerZoom(viewerZoom>1.05?1:2,t.clientX-r.left,t.clientY-r.top);lastTap=0}else lastTap=now}},{passive:true});
+ box.addEventListener("wheel",e=>{if(e.ctrlKey){e.preventDefault();const r=box.getBoundingClientRect();applyViewerZoom(viewerZoom*(e.deltaY<0?1.12:.89),e.clientX-r.left,e.clientY-r.top)}},{passive:false});
+}
+setupViewerZoom();
 try{const _sp=new URLSearchParams(location.search).get("pdf");if(_sp){document.getElementById("viewer").style.display="flex";document.getElementById("viewerName").textContent=_sp.replace(/_/g," ").replace(/\.pdf$/i,"");document.getElementById("viewerPages").innerHTML="<div style='padding:60px 30px;text-align:center'><span style='width:34px;height:34px;border:4px solid #ddd;border-top-color:#000;border-radius:50%;display:inline-block;animation:spin .8s linear infinite'></span><p>Loading PDF...</p></div>";document.body.style.overflow="hidden"}}catch(e){}
 async function openViewer(file,name){
  const token=++viewerToken;
@@ -186,7 +195,7 @@ async function openViewer(file,name){
  document.getElementById("viewerName").textContent=name;
  const d=document.getElementById("viewerDownload");d.onclick=()=>downloadPdf(file,name);
  const s=document.getElementById("viewerShare");if(s)s.onclick=()=>sharePdf(file,name);
- const box=document.getElementById("viewerPages");
+ const box=document.getElementById("viewerPages");viewerZoom=1;box.scrollLeft=0;box.scrollTop=0;
  box.innerHTML="<p style='padding:30px'>Loading PDF...</p>";
  document.body.style.overflow="hidden";
  try{
@@ -194,31 +203,31 @@ async function openViewer(file,name){
   pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
   const pdf=await pdfjsLib.getDocument(file).promise;
   if(token!==viewerToken)return;
-  box.innerHTML="";
+  box.innerHTML="";const wrap=document.createElement("div");wrap.id="viewerZoom";wrap.style.cssText="width:100%;margin:0 auto";box.appendChild(wrap);
   for(let n=1;n<=pdf.numPages;n++){
    const page=await pdf.getPage(n);
    if(token!==viewerToken)return;
    const base=page.getViewport({scale:1});
    const width=Math.max(box.clientWidth-16,320);
-   const scale=Math.max((width/base.width)*2.2,3);
+   const dpr=Math.min(window.devicePixelRatio||1,3);const targetWidth=Math.min(2048,Math.max(1080,width*dpr*1.7));const scale=targetWidth/base.width;
    const vp=page.getViewport({scale});
    const canvas=document.createElement("canvas");
    canvas.width=vp.width;canvas.height=vp.height;
-   canvas.style.cssText="width:100%;max-width:900px;background:#fff;margin:0 auto 12px;display:block;box-shadow:0 1px 6px rgba(0,0,0,.2)";
-   box.appendChild(canvas);
+   canvas.style.cssText="width:100%;background:#fff;margin:0 auto 12px;display:block;box-shadow:0 1px 6px rgba(0,0,0,.2)";
+   wrap.appendChild(canvas);
    page.render({canvasContext:canvas.getContext("2d"),viewport:vp}).promise.catch(()=>{});
   }
  }catch(e){
   if(token!==viewerToken)return;
-  box.innerHTML="<p style='padding:30px'>Loading PDF...</p>";
+  box.innerHTML="";const wrap=document.createElement("div");wrap.id="viewerZoom";wrap.style.cssText="width:100%;height:100%;margin:0 auto";wrap.innerHTML="<p style='padding:30px'>Loading PDF...</p>";box.appendChild(wrap);
   const fr=document.createElement("iframe");
-  fr.onload=()=>{const p=box.querySelector("p");if(p)p.remove()};
+  fr.onload=()=>{const p=wrap.querySelector("p");if(p)p.remove()};
   fr.src="https://docs.google.com/viewer?url="+encodeURIComponent(file)+"&embedded=true";fr.style.cssText="width:100%;height:100%;border:0;background:#fff";
-  box.appendChild(fr);
+  wrap.appendChild(fr);
  }
 }
 function closeViewer(){viewerToken++;const v=document.getElementById("viewer");v.classList.add("closing");
- setTimeout(()=>{v.style.display="none";v.classList.remove("closing");document.getElementById("viewerPages").innerHTML="";document.body.style.overflow=""},240)}
+ setTimeout(()=>{v.style.display="none";v.classList.remove("closing");document.getElementById("viewerPages").innerHTML="";viewerZoom=1;document.body.style.overflow=""},240)}
 let pickerTarget=null;
 function openPicker(target,title,options){pickerTarget=target;document.getElementById("pickerTitle").textContent=title;
  const cur=document.getElementById(target).value;
