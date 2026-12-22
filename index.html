@@ -127,6 +127,14 @@ html,body{max-width:100%;overflow-x:hidden}
 .top.app-top{gap:4px}.top.app-top .top-side{white-space:normal!important;line-height:1.05;text-align:center}.top.app-top #joinGroupBtn,.top.app-top #appShareBtn{font-size:9.5px!important;padding:4px 2px!important;gap:3px!important}.top.app-top #joinGroupBtn svg,.top.app-top #appShareBtn svg{width:12px;height:12px}.top.app-top #appMenuBtn{flex:none;width:40px;min-width:40px;max-width:40px;height:40px;padding:0;border:0;border-radius:12px;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;cursor:pointer;box-sizing:border-box}.top.app-top #appMenuBtn span{display:block;width:20px;height:3px;background:#fff;border-radius:99px}
 @media(max-width:380px){.top.app-top #appMenuBtn{width:38px;min-width:38px;max-width:38px;height:38px}.top.app-top #joinGroupBtn,.top.app-top #appShareBtn{font-size:9px!important}}
 </style>
+<style>
+/* Subject card jitna rounded corner (14px) sab card/button shape par same */
+.btn,.card,.card a,.card .actions .btn,.menu,aside a,.ad,.ai,.drop,.admin-row,.chip,
+.top .top-icon,.top .top-side,.top input,#searchRow #search,#searchClose,#siteAnnouncement,
+[id^="dlAll-"],[id^="row-dlAll-"] button,#viewerExitFullscreen,#picker>div,#pickerOptions button,
+#detectResult input,#detectResult button,.admin-row input,.admin-row select,#view-admin input,
+#appMenuBtn,#pyqSubjects button,#essaySubjects button,#mcqSubjects button{border-radius:14px!important}
+</style>
 </head>
 <body>
 <aside id="side">
@@ -236,7 +244,7 @@ html,body{max-width:100%;overflow-x:hidden}
 <p style="margin:8px 0 0">&copy; 2026 CLASS X PORTAL. All rights reserved.</p>
 </footer>
 <div id="viewer" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:100;align-items:center;justify-content:center" onclick="if(event.target===this)closeViewer()">
-<div id="viewerCard" style="background:#fff;border-radius:16px;width:100%;max-width:900px;display:flex;flex-direction:column;overflow:hidden">
+<div id="viewerCard" style="background:#fff;border-radius:14px;width:100%;max-width:900px;display:flex;flex-direction:column;overflow:hidden">
 <div id="viewerBar" style="display:flex;gap:8px;align-items:center;padding:10px;flex-shrink:0;border-bottom:1px solid #e5e5e5">
 <button class="btn" style="width:42px;height:38px;padding:0;display:flex;align-items:center;justify-content:center" onclick="closeViewer()"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
 <b id="viewerName" style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"></b>
@@ -288,7 +296,7 @@ let viewerFullscreen=false,viewerFsNative=false;
 function viewerFsEls(){return{v:document.getElementById("viewer"),card:document.getElementById("viewerCard"),bar:document.getElementById("viewerBar"),xb:document.getElementById("viewerExitFullscreen")}}
 function applyViewerFullscreenUI(on){const e=viewerFsEls();if(!e.v||!e.card)return;viewerFullscreen=on;
  if(on){e.v.style.padding="0";e.v.style.background="#000";e.card.style.maxWidth="none";e.card.style.width="100%";e.card.style.height="100dvh";e.card.style.borderRadius="0";if(e.bar)e.bar.style.display="none";if(e.xb)e.xb.style.display="flex"}
- else{e.v.style.padding="";e.v.style.background="rgba(0,0,0,.55)";e.card.style.maxWidth="900px";e.card.style.width="100%";e.card.style.height="";e.card.style.borderRadius="16px";if(e.bar)e.bar.style.display="flex";if(e.xb)e.xb.style.display="none"}
+ else{e.v.style.padding="";e.v.style.background="rgba(0,0,0,.55)";e.card.style.maxWidth="900px";e.card.style.width="100%";e.card.style.height="";e.card.style.borderRadius="14px";if(e.bar)e.bar.style.display="flex";if(e.xb)e.xb.style.display="none"}
  requestAnimationFrame(()=>layoutViewerZoom())}
 function enterViewerFullscreen(){applyViewerFullscreenUI(true);const e=viewerFsEls();
  try{const r=e.v.requestFullscreen?e.v.requestFullscreen():(e.v.webkitRequestFullscreen?e.v.webkitRequestFullscreen():null);if(r&&r.catch)r.catch(()=>{})}catch(err){}}
@@ -1012,7 +1020,7 @@ loadAdminRows();
 // In the app a small update shows a centre popup with the list and only a
 // Refresh button (no Cancel/Later); tapping it refreshes the whole app.
 // The big native APK update popup (Update/Later) stays separate in the app.
-const SITE_VERSION="2026-12-22-portal-caps-1";
+const SITE_VERSION="2026-12-22-corner-rounded-same-1";
 let siteUpdatePending=null,siteUpdateChecking=false,siteUpdateShownFor="";
 function siteUpdateBusy(){return !!currentViewer||(typeof pendingFiles!=="undefined"&&Object.keys(pendingFiles).length>0)}
 function refreshSiteNow(target){

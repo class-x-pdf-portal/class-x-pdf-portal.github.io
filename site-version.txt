@@ -1,3 +1,2 @@
-2026-12-22-portal-caps-1
-• App ka naam PORTAL ho gaya hai
-• Shortcut ka naam bhi PORTAL hai
+2026-12-22-corner-rounded-same-1
+• Sab card aur button ke corner subject card jaisa rounded ho gaya hai
