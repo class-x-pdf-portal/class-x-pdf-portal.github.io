@@ -231,7 +231,7 @@ html,body{max-width:100%;overflow-x:hidden}
 <a onclick="show('cookie',this)" style="cursor:pointer;margin:0 8px">Cookie Policy</a>
 <a href="https://t.me/arifulislamays" target="_blank" style="font-weight:700;margin:0 8px">Message Admin</a>
 <a id="refreshFooterLink" onclick="location.reload()" style="cursor:pointer;font-weight:700;margin:0 8px">Refresh Website</a>
-<script>(function(){var r=document.getElementById("refreshFooterLink");if(!r)return;if(window.AndroidBridge){r.style.display="none"}else if(window.__cxShortcut){r.textContent="Refresh App"}})();</script>
+<script>(function(){var r=document.getElementById("refreshFooterLink");if(window.AndroidBridge){if(r)r.style.display="none";return}if(!window.__cxShortcut)return;var f=document.querySelector("footer");if(f)f.style.display="none";document.querySelectorAll('[id^="dlAll-"]').forEach(function(b){var row=document.createElement("div");row.id="row-"+b.id;row.style.cssText="display:none;gap:10px;margin:16px 0";b.parentNode.insertBefore(row,b);var rb=document.createElement("button");rb.type="button";rb.textContent="Refresh App";rb.onclick=function(){location.reload()};rb.style.cssText="flex:1 1 0;min-width:0;margin:0;padding:16px 8px;border:2px solid #000;border-radius:18px;background:#fff;color:#000;font-size:16px;font-weight:700;cursor:pointer";b.textContent="Download All";b.style.cssText="flex:1 1 0;min-width:0;margin:0;padding:16px 8px;border:2px solid #000;border-radius:18px;background:#000;color:#fff;font-size:16px;font-weight:700;cursor:pointer";row.appendChild(rb);row.appendChild(b)})})();</script>
 <p style="margin:8px 0 0">&copy; 2026 CLASS X PORTAL. All rights reserved.</p>
 </footer>
 <div id="viewer" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:100;align-items:center;justify-content:center" onclick="if(event.target===this)closeViewer()">
@@ -542,7 +542,7 @@ async function downloadAll(gid,btn){
  }
  finish(started+" downloads started. Tap Allow if browser asks.",6000);
 }
-function setDl(gid,list){currentLists[gid]=serialSort(list);const b=document.getElementById("dlAll-"+gid);if(b)b.style.display=list.length?"block":"none"}
+function setDl(gid,list){currentLists[gid]=serialSort(list);const b=document.getElementById("dlAll-"+gid);const row=document.getElementById("row-dlAll-"+gid);if(row)row.style.display=list.length?"flex":"none";else if(b)b.style.display=list.length?"block":"none"}
 function render(){
  const q=(document.getElementById("search").value||"").trim().toLowerCase();
  const searchedSubject=subjectFromSearch(q);
@@ -1005,7 +1005,7 @@ loadAdminRows();
 // In the app a small update shows a centre popup with the list and only a
 // Refresh button (no Cancel/Later); tapping it refreshes the whole app.
 // The big native APK update popup (Update/Later) stays separate in the app.
-const SITE_VERSION="2026-12-22-refresh-footer-1";
+const SITE_VERSION="2026-12-22-shortcut-refresh-download-1";
 let siteUpdatePending=null,siteUpdateChecking=false,siteUpdateShownFor="";
 function siteUpdateBusy(){return !!currentViewer||(typeof pendingFiles!=="undefined"&&Object.keys(pendingFiles).length>0)}
 function refreshSiteNow(target){
