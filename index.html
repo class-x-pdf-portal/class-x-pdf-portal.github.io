@@ -1003,7 +1003,7 @@ loadAdminRows();
 // In the app a small update shows a centre popup with the list and only a
 // Refresh button (no Cancel/Later); tapping it refreshes the whole app.
 // The big native APK update popup (Update/Later) stays separate in the app.
-const SITE_VERSION="2026-12-22-whatsapp-logo-fix-1";
+const SITE_VERSION="2026-12-22-pdf-popup-gap-1";
 let siteUpdatePending=null,siteUpdateChecking=false,siteUpdateShownFor="";
 function siteUpdateBusy(){return !!currentViewer||(typeof pendingFiles!=="undefined"&&Object.keys(pendingFiles).length>0)}
 function refreshSiteNow(target){
@@ -1054,7 +1054,7 @@ window.addEventListener("online",checkSiteUpdate);
 navInit();
 render();
 </script>
-<button id="topArrow" onclick="window.scrollTo({top:0,behavior:'smooth'})" style="display:none;position:fixed;right:16px;bottom:24px;width:54px;height:54px;border-radius:50%;background:#000;color:#fff;border:none;font-size:28px;font-weight:900;z-index:999;box-shadow:0 4px 14px rgba(0,0,0,.3)">&#8593;</button><script>window.addEventListener("scroll",()=>{document.getElementById("topArrow").style.display=window.scrollY>600?"block":"none"})</script><script>
+<button id="topArrow" onclick="window.scrollTo({top:0,behavior:'smooth'})" style="display:none;position:fixed;right:16px;bottom:24px;width:54px;height:54px;border-radius:50%;background:#000;color:#fff;border:none;font-size:28px;font-weight:900;z-index:90;box-shadow:0 4px 14px rgba(0,0,0,.3)">&#8593;</button><script>window.addEventListener("scroll",()=>{document.getElementById("topArrow").style.display=window.scrollY>600?"block":"none"})</script><script>
 // App ka purana code menu ko search box ke pehle lagane ki koshish karta hai;
 // search box ab alag row mein hai, isliye woh fail ho jata tha aur menu ke
 // saath Share App bhi gayab ho jata tha. Website khud dono button bana kar
