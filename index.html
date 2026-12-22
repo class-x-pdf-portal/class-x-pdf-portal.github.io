@@ -230,6 +230,8 @@ html,body{max-width:100%;overflow-x:hidden}
 <a onclick="show('about',this)" style="cursor:pointer;margin:0 8px">About Us</a>
 <a onclick="show('cookie',this)" style="cursor:pointer;margin:0 8px">Cookie Policy</a>
 <a href="https://t.me/arifulislamays" target="_blank" style="font-weight:700;margin:0 8px">Message Admin</a>
+<a id="refreshFooterLink" onclick="location.reload()" style="cursor:pointer;font-weight:700;margin:0 8px">Refresh Website</a>
+<script>(function(){var r=document.getElementById("refreshFooterLink");if(!r)return;if(window.AndroidBridge){r.style.display="none"}else if(window.__cxShortcut){r.textContent="Refresh App"}})();</script>
 <p style="margin:8px 0 0">&copy; 2026 CLASS X PORTAL. All rights reserved.</p>
 </footer>
 <div id="viewer" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:100;align-items:center;justify-content:center" onclick="if(event.target===this)closeViewer()">
@@ -1003,7 +1005,7 @@ loadAdminRows();
 // In the app a small update shows a centre popup with the list and only a
 // Refresh button (no Cancel/Later); tapping it refreshes the whole app.
 // The big native APK update popup (Update/Later) stays separate in the app.
-const SITE_VERSION="2026-12-22-auto-refresh-1";
+const SITE_VERSION="2026-12-22-refresh-footer-1";
 let siteUpdatePending=null,siteUpdateChecking=false,siteUpdateShownFor="";
 function siteUpdateBusy(){return !!currentViewer||(typeof pendingFiles!=="undefined"&&Object.keys(pendingFiles).length>0)}
 function refreshSiteNow(target){
