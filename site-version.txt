@@ -1,3 +1,3 @@
-2026-12-22-no-zoom-outside-pdf-1
-• PDF khule bina card/page zoom nahi hoga
-• PDF ke andar zoom pehle jaisa chalega
+2026-12-22-portal-name-1
+• Shortcut ka naam Portal ho gaya hai
+• App ka naam Portal ho gaya hai
