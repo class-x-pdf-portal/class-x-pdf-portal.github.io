@@ -275,7 +275,7 @@ try{const c=JSON.parse(localStorage.getItem("pdfsCache")||"null");if(c&&Array.is
 .then(r=>r.json()).then(d=>{pdfs=d.filter(x=>x.type!=="visit").map(x=>({id:x.id,name:x.name,subject:x.subject,type:x.type,size:x.size,file:x.file_url}));
 const seen={};const TEXTBOOK_SIZES={"Textbook_Maths_Assamese.pdf": "487.44 MB", "Textbook_Social_Science_Geography_Assamese.pdf": "321.54 MB", "Textbook_Social_Science_Political_Economics_Assamese.pdf": "119.63 MB", "Textbook_Assamese_Baichitramoy_Axom.pdf": "790.68 MB", "Textbook_Elective_Arabic_Assamese.pdf": "2.45 MB", "Textbook_Maths_English_Medium.pdf": "635.70 MB", "Textbook_Social_Science_Geography_English_Medium.pdf": "39.27 MB", "Textbook_Social_Science_Political_Economics_English_Medium.pdf": "233.02 MB"};pdfs.forEach(p=>{if(TEXTBOOK_SIZES[p.name])p.size=TEXTBOOK_SIZES[p.name]});pdfs.forEach(p=>{if(p.name.toLowerCase().includes("classification of elements"))p.subject="Science"});pdfs=pdfs.filter(p=>!HIDE_IDS.includes(p.id));pdfs=pdfs.filter(p=>!p.name.toLowerCase().startsWith("textbook_"));pdfs=pdfs.filter(p=>!HIDE_ONE.includes(p.name.toLowerCase()));pdfs=pdfs.filter(p=>!HIDE_DUP2.includes(p.name.replace(/-v\d+(\.pdf)$/i,"$1")));pdfs=pdfs.filter(p=>!isHideDup(p));pdfs=pdfs.filter(p=>{const base=p.name.replace(/-v\d+(\.pdf)$/i,"$1");if(seen[base])return false;seen[base]=1;p.name=base;applyCleanName(p);return true});try{localStorage.setItem("pdfsCache",JSON.stringify({t:Date.now(),items:pdfs}))}catch(e){}render();
 const shared=new URLSearchParams(location.search).get("pdf");
-if(shared){const p=pdfs.find(x=>x.name===shared||x.name.replace(/\.pdf$/i,"")===shared.replace(/\.pdf$/i,""));history.replaceState(history.state,"",location.pathname);if(p)openViewer(p.file,p.name);else{document.getElementById("viewer").style.display="flex";document.getElementById("viewerName").textContent=shared;document.getElementById("viewerPages").innerHTML="<p style='padding:30px'>Loading PDF...</p>"}}
+if(shared){const _sb=shared.replace(/-v\d+(\.pdf)$/i,"$1");const p=pdfs.find(x=>x.name===shared||x.name===_sb||x.name.replace(/\.pdf$/i,"")===shared.replace(/\.pdf$/i,"")||x.name.replace(/\.pdf$/i,"")===_sb.replace(/\.pdf$/i,"")||decodeURIComponent(x.file||"").includes("/"+_sb)||decodeURIComponent(x.file||"").includes("/"+shared));history.replaceState(history.state,"",location.pathname);if(p)openViewer(p.file,p.name);else{document.getElementById("viewer").style.display="flex";document.getElementById("viewerName").textContent=shared;document.getElementById("viewerPages").innerHTML="<p style='padding:30px'>Loading PDF...</p>"}}
 }).catch(()=>render());
 let currentView="home";
 function menuOrBack(){if(currentView!=="home"){show("home")}else{toggleMenu()}}
@@ -502,7 +502,7 @@ function startUpload(id){
 })();
 // Small website/PDF changes refresh inside the app without an APK install.
 // Every website change must bump SITE_VERSION here AND site-version.txt.
-const SITE_VERSION="2026-12-22-small-update-1";
+const SITE_VERSION="2026-12-22-notification-1";
 let siteUpdatePending=false,siteUpdateChecking=false;
 function siteUpdateBusy(){return !!currentViewer||(typeof pendingFiles!=="undefined"&&Object.keys(pendingFiles).length>0)}
 function refreshSiteNow(target){
