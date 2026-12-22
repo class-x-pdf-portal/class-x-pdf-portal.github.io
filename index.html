@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
@@ -27,6 +27,7 @@
 <link rel="apple-touch-icon" sizes="180x180" href="https://nltftrmuowpassjohnke.supabase.co/storage/v1/object/public/pdfs/classx-icon-180.png">
 <link rel="manifest" href="manifest.webmanifest">
 <style>
+html,body{touch-action:pan-y}body *{touch-action:pan-y}#viewerPages,#viewerPages *{touch-action:none}
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,Helvetica,sans-serif}
 body{background:#fff;color:#111;display:flex;min-height:100vh}
 aside{width:260px;background:#000;color:#fff;padding:24px 18px;position:fixed;top:0;bottom:0;left:0;overflow:auto;transform:translateX(-110%);transition:.3s;z-index:50;visibility:hidden}aside.open{transform:none;visibility:visible;box-shadow:0 0 40px rgba(0,0,0,.3)}
@@ -277,6 +278,12 @@ function setupViewerZoom(){const box=document.getElementById("viewerPages");if(!
  box.addEventListener("wheel",e=>{if(e.ctrlKey){e.preventDefault();const r=box.getBoundingClientRect();queueViewerZoom(viewerZoom*(e.deltaY<0?1.12:.89),e.clientX-r.left,e.clientY-r.top)}},{passive:false});
 }
 setupViewerZoom();
+// PDF khule bina page/card zoom band; sirf viewer ke andar custom zoom.
+(function(){function inViewer(e){return e.target&&e.target.closest&&e.target.closest("#viewerPages")}
+["gesturestart","gesturechange","gestureend"].forEach(t=>document.addEventListener(t,e=>{if(!inViewer(e))e.preventDefault()},{passive:false}));
+document.addEventListener("touchmove",e=>{if(e.touches&&e.touches.length>1&&!inViewer(e))e.preventDefault()},{passive:false});
+document.addEventListener("dblclick",e=>{if(!inViewer(e))e.preventDefault()},{passive:false});
+document.addEventListener("wheel",e=>{if(e.ctrlKey&&!inViewer(e))e.preventDefault()},{passive:false});})();
 let viewerFullscreen=false,viewerFsNative=false;
 function viewerFsEls(){return{v:document.getElementById("viewer"),card:document.getElementById("viewerCard"),bar:document.getElementById("viewerBar"),xb:document.getElementById("viewerExitFullscreen")}}
 function applyViewerFullscreenUI(on){const e=viewerFsEls();if(!e.v||!e.card)return;viewerFullscreen=on;
@@ -1005,7 +1012,7 @@ loadAdminRows();
 // In the app a small update shows a centre popup with the list and only a
 // Refresh button (no Cancel/Later); tapping it refreshes the whole app.
 // The big native APK update popup (Update/Later) stays separate in the app.
-const SITE_VERSION="2026-12-22-other-tab-top-same-1";
+const SITE_VERSION="2026-12-22-no-zoom-outside-pdf-1";
 let siteUpdatePending=null,siteUpdateChecking=false,siteUpdateShownFor="";
 function siteUpdateBusy(){return !!currentViewer||(typeof pendingFiles!=="undefined"&&Object.keys(pendingFiles).length>0)}
 function refreshSiteNow(target){
