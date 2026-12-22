@@ -636,8 +636,13 @@ async function recordAppEvent(subject,namePrefix,heading,extra){
 })();
 // Small website/PDF changes refresh inside the app without an APK install.
 // Every website change must bump SITE_VERSION here AND site-version.txt.
-const SITE_VERSION="2026-12-22-no-app-downloads-menu-1";
-let siteUpdatePending=false,siteUpdateChecking=false;
+// site-version.txt format: first line is the version, following lines are
+// the "naya kya hai" list shown in the app refresh popup (one per line).
+// In the app a small update shows a centre popup with the list and only a
+// Refresh button (no Cancel/Later); tapping it refreshes the whole app.
+// The big native APK update popup (Update/Later) stays separate in the app.
+const SITE_VERSION="2026-12-22-refresh-popup-1";
+let siteUpdatePending=null,siteUpdateChecking=false,siteUpdateShownFor="";
 function siteUpdateBusy(){return !!currentViewer||(typeof pendingFiles!=="undefined"&&Object.keys(pendingFiles).length>0)}
 function refreshSiteNow(target){
  try{
@@ -649,19 +654,39 @@ function refreshSiteNow(target){
  const next=location.pathname+"?refresh="+Date.now()+(pdf?"&pdf="+encodeURIComponent(pdf):"");
  location.replace(next);return true;
 }
+function maybeShowSiteUpdate(){
+ if(!siteUpdatePending||siteUpdateBusy())return;
+ const pending=siteUpdatePending;
+ if(window.AndroidBridge&&typeof AndroidBridge.siteUpdateAvailable==="function"){
+  if(siteUpdateShownFor===pending.version)return;
+  siteUpdateShownFor=pending.version;
+  try{AndroidBridge.siteUpdateAvailable(pending.version,pending.notes.join("\n"))}catch(e){}
+  return;
+ }
+ // Browser, or an old app without the refresh popup: refresh in place.
+ refreshSiteNow(pending.version);
+}
 async function checkSiteUpdate(){
  if(siteUpdateChecking)return;siteUpdateChecking=true;
  try{
   const r=await fetch("site-version.txt?t="+Date.now(),{cache:"no-store"});
-  if(r.ok){const v=(await r.text()).trim();if(v&&v!==SITE_VERSION)siteUpdatePending=v;}
+  if(r.ok){
+   const lines=(await r.text()).split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
+   const v=lines[0]||"";
+   if(v&&v!==SITE_VERSION){
+    const notes=lines.slice(1).map(x=>x.replace(/^[\u2022\-*]\s*/,"")).filter(Boolean);
+    siteUpdatePending={version:v,notes:notes.length?notes:["Naya update taiyaar hai"]};
+   }
+  }
  }catch(e){}
  siteUpdateChecking=false;
- if(siteUpdatePending&&!siteUpdateBusy())refreshSiteNow(siteUpdatePending);
+ maybeShowSiteUpdate();
 }
 window.__cxCheckSiteUpdate=checkSiteUpdate;
-window.__cxForceRefreshIfIdle=function(){if(!siteUpdateBusy()&&currentView==="home")refreshSiteNow("resume-"+SITE_VERSION)};
-setTimeout(checkSiteUpdate,5000);
+window.__cxForceRefreshIfIdle=function(){checkSiteUpdate()};
+setTimeout(checkSiteUpdate,3000);
 setInterval(checkSiteUpdate,45000);
+setInterval(maybeShowSiteUpdate,3000);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)checkSiteUpdate()});
 window.addEventListener("online",checkSiteUpdate);
 navInit();
