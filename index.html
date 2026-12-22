@@ -162,14 +162,16 @@ section{animation:fadeUp .35s ease both}
 <p style="margin:8px 0 0">&copy; 2026 CLASS X PORTAL. All rights reserved.</p>
 </footer>
 <div id="viewer" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:100;align-items:center;justify-content:center;padding:54px 8px 8px" onclick="if(event.target===this)closeViewer()">
-<div style="background:#fff;border-radius:16px;width:100%;max-width:900px;height:calc(100dvh - 62px);display:flex;flex-direction:column;overflow:hidden">
-<div style="display:flex;gap:8px;align-items:center;padding:10px;flex-shrink:0;border-bottom:1px solid #e5e5e5">
+<div id="viewerCard" style="background:#fff;border-radius:16px;width:100%;max-width:900px;height:calc(100dvh - 62px);display:flex;flex-direction:column;overflow:hidden">
+<div id="viewerBar" style="display:flex;gap:8px;align-items:center;padding:10px;flex-shrink:0;border-bottom:1px solid #e5e5e5">
 <button class="btn" style="width:42px;height:38px;padding:0;display:flex;align-items:center;justify-content:center" onclick="closeViewer()"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
 <b id="viewerName" style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"></b>
 <button class="btn" id="viewerShare" aria-label="Share PDF" title="Share PDF" style="width:42px;height:38px;padding:0;display:flex;align-items:center;justify-content:center;flex:none;background:#fff;color:#000;border:2px solid #000"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.5 10.5l7-4M8.5 13.5l7 4"/></svg></button>
+<button class="btn" id="viewerFullscreen" aria-label="Full Screen" title="Full Screen" onclick="toggleViewerFullscreen()" style="width:42px;height:38px;padding:0;display:flex;align-items:center;justify-content:center;flex:none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5"/></svg></button>
 <button class="btn" id="viewerDownload" aria-label="Download PDF" title="Download PDF" style="width:42px;height:38px;padding:0;display:flex;align-items:center;justify-content:center;flex:none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12M6 11l6 6 6-6M4 21h16"/></svg></button>
 </div>
-<div id="viewerPages" style="flex:1;overflow:auto;background:#f2f2f2;padding:12px;text-align:center;position:relative;touch-action:none;overscroll-behavior:contain;overflow-anchor:none;-webkit-overflow-scrolling:touch;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none"></div>
+<button id="viewerExitFullscreen" aria-label="Exit Full Screen" title="Exit Full Screen" onclick="exitViewerFullscreen()" style="display:none;position:fixed;top:10px;right:10px;z-index:130;width:42px;height:42px;padding:0;border:0;border-radius:12px;background:rgba(0,0,0,.75);align-items:center;justify-content:center;cursor:pointer;-webkit-tap-highlight-color:transparent"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3v5H3M16 3v5h5M8 21v-5H3M16 21v-5h5"/></svg></button>
+<div id="viewerPages" style="flex:1;overflow:auto;background:#f2f2f2;padding:0;text-align:center;position:relative;touch-action:none;overscroll-behavior:contain;overflow-anchor:none;-webkit-overflow-scrolling:touch;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none"></div>
 </div>
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
@@ -183,10 +185,10 @@ section{animation:fadeUp .35s ease both}
 <script>
 let viewerToken=0;let currentViewer=null;let pickerState=null;let pickerToken=0;
 let viewerZoom=1,pinchDist=0,pinchZoom=1,lastTap=0,panX=0,panY=0,panMoved=0,panTime=0,panVelX=0,panVelY=0,panLastT=0,inertiaId=0,zoomRaf=0,pendingZoom=null,zoomAnimId=0;
-window.__cxZoomFix=15;
+window.__cxZoomFix=16;
 function nativePdfZoomAvailable(){try{return !!(window.AndroidBridge&&typeof AndroidBridge.setPdfZoom==="function")}catch(e){return false}}
 function setNativePdfZoom(on){try{if(nativePdfZoomAvailable())AndroidBridge.setPdfZoom(!!on)}catch(e){}}
-function layoutViewerZoom(){const box=document.getElementById("viewerPages");const wrap=document.getElementById("viewerZoom");const sizer=document.getElementById("viewerSizer");if(!box||!wrap||!sizer)return;const w=Math.max(box.clientWidth-24,200);wrap.style.width=w+"px";const h=Math.max(wrap.scrollHeight,1);sizer.style.width=(viewerZoom<=1.001?w:w*viewerZoom+24)+"px";sizer.style.height=(h*viewerZoom+24)+"px";wrap.style.transform="translate3d(12px,12px,0) scale("+viewerZoom+")";if(viewerZoom<=1.001)box.scrollLeft=0}
+function layoutViewerZoom(){const box=document.getElementById("viewerPages");const wrap=document.getElementById("viewerZoom");const sizer=document.getElementById("viewerSizer");if(!box||!wrap||!sizer)return;const w=Math.max(box.clientWidth-24,200);wrap.style.width=w+"px";const h=Math.max(wrap.scrollHeight,1);sizer.style.width=(viewerZoom<=1.001?box.clientWidth:w*viewerZoom+24)+"px";sizer.style.height=(h*viewerZoom+24)+"px";wrap.style.transform="translate3d(12px,12px,0) scale("+viewerZoom+")";if(viewerZoom<=1.001)box.scrollLeft=0}
 function applyViewerZoom(z,cx,cy){z=Math.max(1,Math.min(4,z));const box=document.getElementById("viewerPages");const wrap=document.getElementById("viewerZoom");if(!box||!wrap){viewerZoom=z;return}const old=viewerZoom;if(Math.abs(z-old)<.0005)return;const r=z/old;const sl=box.scrollLeft,st=box.scrollTop;viewerZoom=z;layoutViewerZoom();box.scrollLeft=z<=1.001?0:12+(sl+cx-12)*r-cx;box.scrollTop=12+(st+cy-12)*r-cy}
 function queueViewerZoom(z,cx,cy){pendingZoom={z:z,cx:cx,cy:cy};if(zoomRaf)return;zoomRaf=requestAnimationFrame(()=>{zoomRaf=0;if(pendingZoom){const q=pendingZoom;pendingZoom=null;applyViewerZoom(q.z,q.cx,q.cy)}})}
 function animateViewerZoom(target,cx,cy){cancelAnimationFrame(zoomAnimId);const start=viewerZoom;const t0=performance.now();const step=t=>{const k=Math.min(1,(t-t0)/200);const e=1-Math.pow(1-k,3);applyViewerZoom(start+(target-start)*e,cx,cy);if(k<1)zoomAnimId=requestAnimationFrame(step)};zoomAnimId=requestAnimationFrame(step)}
@@ -202,6 +204,22 @@ function setupViewerZoom(){const box=document.getElementById("viewerPages");if(!
  box.addEventListener("wheel",e=>{if(e.ctrlKey){e.preventDefault();const r=box.getBoundingClientRect();queueViewerZoom(viewerZoom*(e.deltaY<0?1.12:.89),e.clientX-r.left,e.clientY-r.top)}},{passive:false});
 }
 setupViewerZoom();
+let viewerFullscreen=false,viewerFsNative=false;
+function viewerFsEls(){return{v:document.getElementById("viewer"),card:document.getElementById("viewerCard"),bar:document.getElementById("viewerBar"),xb:document.getElementById("viewerExitFullscreen")}}
+function applyViewerFullscreenUI(on){const e=viewerFsEls();if(!e.v||!e.card)return;viewerFullscreen=on;
+ if(on){e.v.style.padding="0";e.v.style.background="#000";e.card.style.maxWidth="none";e.card.style.width="100%";e.card.style.height="100dvh";e.card.style.borderRadius="0";if(e.bar)e.bar.style.display="none";if(e.xb)e.xb.style.display="flex"}
+ else{e.v.style.padding="54px 8px 8px";e.v.style.background="rgba(0,0,0,.55)";e.card.style.maxWidth="900px";e.card.style.width="100%";e.card.style.height="calc(100dvh - 62px)";e.card.style.borderRadius="16px";if(e.bar)e.bar.style.display="flex";if(e.xb)e.xb.style.display="none"}
+ requestAnimationFrame(()=>layoutViewerZoom())}
+function enterViewerFullscreen(){applyViewerFullscreenUI(true);const e=viewerFsEls();
+ try{const r=e.v.requestFullscreen?e.v.requestFullscreen():(e.v.webkitRequestFullscreen?e.v.webkitRequestFullscreen():null);if(r&&r.catch)r.catch(()=>{})}catch(err){}}
+function exitViewerFullscreen(){if(!viewerFullscreen)return;applyViewerFullscreenUI(false);
+ try{if(document.fullscreenElement&&document.exitFullscreen)document.exitFullscreen()}catch(err){}}
+function toggleViewerFullscreen(){if(viewerFullscreen)exitViewerFullscreen();else enterViewerFullscreen()}
+document.addEventListener("fullscreenchange",()=>{const e=viewerFsEls();
+ if(document.fullscreenElement===e.v)viewerFsNative=true;
+ else if(viewerFsNative){viewerFsNative=false;if(viewerFullscreen)applyViewerFullscreenUI(false)}});
+if(window.AndroidBridge){const _fb=document.getElementById("viewerFullscreen");if(_fb)_fb.style.display="none"}
+
 try{const _sp=new URLSearchParams(location.search).get("pdf");if(_sp){document.getElementById("viewer").style.display="flex";document.getElementById("viewerName").textContent=_sp.replace(/_/g," ").replace(/\.pdf$/i,"");document.getElementById("viewerPages").innerHTML="<div style='padding:60px 30px;text-align:center'><span style='width:34px;height:34px;border:4px solid #ddd;border-top-color:#000;border-radius:50%;display:inline-block;animation:spin .8s linear infinite'></span><p>Loading PDF...</p></div>";document.body.style.overflow="hidden"}}catch(e){}
 async function openViewer(file,name){
  if(typeof navSaveScroll==="function")navSaveScroll();
@@ -212,6 +230,7 @@ async function openViewer(file,name){
  document.getElementById("viewerName").textContent=name;
  const d=document.getElementById("viewerDownload");d.onclick=()=>downloadPdf(file,name);
  const s=document.getElementById("viewerShare");if(s)s.onclick=()=>sharePdf(file,name);
+ const fb=document.getElementById("viewerFullscreen");if(fb&&window.AndroidBridge)fb.style.display="none";
  const box=document.getElementById("viewerPages");viewerZoom=1;box.scrollLeft=0;box.scrollTop=0;
  box.innerHTML="<p style='padding:30px'>Loading PDF...</p>";
  document.body.style.overflow="hidden";
@@ -230,20 +249,21 @@ async function openViewer(file,name){
    const vp=page.getViewport({scale});
    const canvas=document.createElement("canvas");
    canvas.width=vp.width;canvas.height=vp.height;
-   canvas.style.cssText="width:100%;background:#fff;margin:0 auto 12px;display:block;box-shadow:0 1px 6px rgba(0,0,0,.2)";
+   canvas.style.cssText="width:100%;height:auto;max-width:100%;background:#fff;margin:0 auto 12px;display:block;box-shadow:0 1px 6px rgba(0,0,0,.2)";
    wrap.appendChild(canvas);
    page.render({canvasContext:canvas.getContext("2d"),viewport:vp}).promise.catch(()=>{});
   }
+  layoutViewerZoom();requestAnimationFrame(()=>layoutViewerZoom());
  }catch(e){
   if(token!==viewerToken)return;
   const wrap=makeViewerWrap(box,true);wrap.innerHTML="<p style='padding:30px'>Loading PDF...</p>";
   const fr=document.createElement("iframe");
   fr.onload=()=>{const p=wrap.querySelector("p");if(p)p.remove()};
   fr.src="https://docs.google.com/viewer?url="+encodeURIComponent(file)+"&embedded=true";fr.style.cssText="width:100%;height:100%;border:0;background:#fff";
-  wrap.appendChild(fr);
+  wrap.appendChild(fr);layoutViewerZoom();
  }
 }
-function closeViewer(){const st=history.state&&history.state.cxState;if(!window.AndroidBridge&&!window.__cxNavApplying&&st&&st.viewer&&(st.seq||0)>0&&currentViewer){history.back();return}currentViewer=null;setNativePdfZoom(false);stopViewerInertia();const t=++viewerToken;const v=document.getElementById("viewer");v.classList.add("closing");
+function closeViewer(){const st=history.state&&history.state.cxState;if(!window.AndroidBridge&&!window.__cxNavApplying&&st&&st.viewer&&(st.seq||0)>0&&currentViewer){history.back();return}currentViewer=null;exitViewerFullscreen();setNativePdfZoom(false);stopViewerInertia();const t=++viewerToken;const v=document.getElementById("viewer");v.classList.add("closing");
  setTimeout(()=>{if(t!==viewerToken)return;v.style.display="none";v.classList.remove("closing");document.getElementById("viewerPages").innerHTML="";viewerZoom=1;document.body.style.overflow=""},240)}
 let pickerTarget=null;
 function openPicker(target,title,options){if(typeof navSaveScroll==="function")navSaveScroll();pickerState={target:target,title:title,options:[...options]};if(typeof navPush==="function")navPush();pickerTarget=target;document.getElementById("pickerTitle").textContent=title;
@@ -503,7 +523,7 @@ function startUpload(id){
 })();
 // Small website/PDF changes refresh inside the app without an APK install.
 // Every website change must bump SITE_VERSION here AND site-version.txt.
-const SITE_VERSION="2026-12-22-notification-2";
+const SITE_VERSION="2026-12-22-viewer-center-fullscreen-1";
 let siteUpdatePending=false,siteUpdateChecking=false;
 function siteUpdateBusy(){return !!currentViewer||(typeof pendingFiles!=="undefined"&&Object.keys(pendingFiles).length>0)}
 function refreshSiteNow(target){
