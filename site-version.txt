@@ -1,6 +1,4 @@
-2026-12-22-duplicate-hide-1
-• Duplicate PDF card hide kar diye, aasan text wala PDF rakha hai
-• Board exam routine ab sirf home page par rahega, kisi subject ya PYQ tab mein nahi
-• Routine ka sahi naam HSLC Examination 2027 Programme, us par koi PYQ tag nahi
-• Upload par AI programme/routine pehchan kar sahi naam dega
-• Download App dabate hi app seedha download hoga, Google Drive ka scan wala page nahi aayega
+2026-12-22-back-fix-1
+• PYQ, MCQ aur Essay mein subject badal-badal kar tap karne par bhi ek back mein poora page peeche jayega, har subject tap ek-ek karke nahi aayega
+• Home page par subject aur English/Assamese Medium badalne par bhi har tap ki alag history nahi banegi
+• PDF khula ho to back pehle PDF band karega, phir ek back mein pichhle page par jayega
