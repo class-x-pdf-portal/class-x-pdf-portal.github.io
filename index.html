@@ -106,6 +106,8 @@ section{animation:fadeUp .35s ease both}
 <input id="search" type="search" enterkeyhint="search" placeholder="Search notes, chapters, PDFs..." oninput="render()" onfocus="searchMode(true)" onblur="setTimeout(()=>searchMode(false),200)" onkeydown="if(event.key==='Enter'){event.preventDefault();doSearch()}">
 <button class="btn" id="topBtn" onclick="topBtnClick()">Upload PDF</button>
 </div>
+<a id="downloadAppBtn" href="https://drive.usercontent.google.com/download?id=1zmHMBuKPFx-oFIBW-rWJrZIAadsIuOUn&amp;export=download&amp;confirm=t" style="display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:12px 2px;margin-bottom:12px;background:#fff;color:#000;border:2px solid #000;border-radius:14px;font-size:15px;font-weight:700;text-decoration:none;box-sizing:border-box"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M6 11l6 6 6-6"/><path d="M4 21h16"/></svg>Download App</a>
+<script>if(window.AndroidBridge){var _dab=document.getElementById("downloadAppBtn");if(_dab)_dab.style.display="none"}</script>
 <section id="view-home">
 <button class="btn" id="mediumBtn" style="width:100%;padding:13px 2px;font-size:15px;margin-bottom:12px" onclick="toggleMedium()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" style="vertical-align:-4px;margin-right:8px"><path d="M12 6c-2-2-6-2-8-1v14c2-1 6-1 8 1 2-2 6-2 8-1V5c-2-1-6-1-8 1zM12 6v14"/></svg>Open English Medium &nbsp;&gt;</button>
 <div class="subjects" id="subjectCards"></div>
