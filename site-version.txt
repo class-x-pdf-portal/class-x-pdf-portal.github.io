@@ -1,5 +1,4 @@
-2026-12-22-top-row-fit-1
-• Upar ek hi search nishan hai, dabane par search box khulta hai
-• Left mein Share Website aur right mein Download App ek shape ke hain
-• Beech ke search upload profile teeno ek size ke hain
-• Upload page par khali box nahi hai, sab button screen ke andar hain
+2026-12-22-join-pdf-group-1
+• App mein left par Join PDF Group button hai, dabane par WhatsApp group khulega
+• Join PDF Group aur Share App dono ka shape ek jaisa hai
+• Website par left mein Share Website pehle jaisa hi hai
