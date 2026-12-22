@@ -161,7 +161,7 @@ html,body{max-width:100%;overflow-x:hidden}
 <a class="btn top-side" id="downloadAppBtn" download="CLASS X PORTAL.apk" href="https://nltftrmuowpassjohnke.supabase.co/storage/v1/object/public/pdfs/CLASS_X_PORTAL_v3_6_code27.apk?download=CLASS%20X%20PORTAL.apk"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M6 11l6 6 6-6"/><path d="M4 21h16"/></svg><span>Download App</span></a>
 </div>
 <div id="searchRow"><input id="search" type="search" enterkeyhint="search" placeholder="Search PDFs..." oninput="render()" onfocus="searchMode(true)" onblur="setTimeout(()=>searchMode(false),200)" onkeydown="if(event.key==='Enter'){event.preventDefault();doSearch()}"><button class="btn" id="searchClose" aria-label="Close search" title="Close search" onclick="closeSearch()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
-<script>if(window.AndroidBridge){var _dab=document.getElementById("downloadAppBtn");if(_dab)_dab.style.display="none";var _swb=document.getElementById("shareWebsiteBtn");if(_swb)_swb.style.display="none";var _jgb=document.getElementById("joinGroupBtn");if(_jgb)_jgb.style.display="flex"}</script>
+<script>window.__cxShortcut=!!((window.matchMedia&&matchMedia("(display-mode: standalone)").matches)||window.navigator.standalone);window.isAppLike=function(){return !!window.AndroidBridge||window.__cxShortcut};async function shareAppLink(){var link="https://class-x-pdf-portal.github.io/download-app.html";if(navigator.share){try{await navigator.share({title:"CLASS X PORTAL App",text:"CLASS X PORTAL App download karo",url:link})}catch(e){}return}try{await navigator.clipboard.writeText(link);alert("App link copied")}catch(e){alert(link)}}if(window.isAppLike()){var _dab=document.getElementById("downloadAppBtn");if(_dab&&window.AndroidBridge)_dab.style.display="none";if(_dab&&window.__cxShortcut&&!window.AndroidBridge){_dab.removeAttribute("download");_dab.href="#";_dab.setAttribute("aria-label","Share App");_dab.title="Share App";_dab.innerHTML='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg><span>Share App</span>';_dab.onclick=function(e){e.preventDefault();shareAppLink()}}var _swb=document.getElementById("shareWebsiteBtn");if(_swb)_swb.style.display="none";var _jgb=document.getElementById("joinGroupBtn");if(_jgb)_jgb.style.display="flex"}</script>
 <section id="view-home">
 <button class="btn" id="mediumBtn" style="width:100%;padding:13px 2px;font-size:15px;margin-bottom:12px" onclick="toggleMedium()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" style="vertical-align:-4px;margin-right:8px"><path d="M12 6c-2-2-6-2-8-1v14c2-1 6-1 8 1 2-2 6-2 8-1V5c-2-1-6-1-8 1zM12 6v14"/></svg>Open English Medium &nbsp;&gt;</button>
 <div class="subjects" id="subjectCards"></div>
@@ -380,7 +380,7 @@ if(shared){const _sb=shared.replace(/-v\d+(\.pdf)$/i,"$1");const p=pdfs.find(x=>
 let currentView="home";
 function menuOrBack(){if(currentView!=="home"){show("home")}else{toggleMenu()}}
 function toggleMenu(){document.getElementById("side").classList.toggle("open");document.getElementById("backdrop").classList.toggle("show")}
-function show(v,el,dir){const sameView=currentView===v;navSaveScroll();currentView=v;document.getElementById("backBtn").style.display=v==="home"?"none":"flex";var _sw=document.getElementById("shareWebsiteBtn");if(_sw)_sw.style.display=(v==="home"&&!window.AndroidBridge)?"flex":"none";var _jg=document.getElementById("joinGroupBtn");if(_jg)_jg.style.display=(v==="home"&&window.AndroidBridge)?"flex":"none";
+function show(v,el,dir){const sameView=currentView===v;navSaveScroll();currentView=v;document.getElementById("backBtn").style.display=v==="home"?"none":"flex";var _sw=document.getElementById("shareWebsiteBtn");if(_sw)_sw.style.display=(v==="home"&&!window.isAppLike())?"flex":"none";var _jg=document.getElementById("joinGroupBtn");if(_jg)_jg.style.display=(v==="home"&&window.isAppLike())?"flex":"none";var _da=document.getElementById("downloadAppBtn");if(_da&&window.__cxShortcut&&!window.AndroidBridge)_da.style.display=v==="home"?"flex":"none";
  ["home","all","pyq","essay","mcq","upload","ai","terms","privacy","disclaimer","copyright","contact","about","cookie","admin"].forEach(x=>document.getElementById("view-"+x).style.display=x===v?"block":"none");
  document.querySelectorAll("aside a").forEach(a=>a.classList.remove("active"));
  if(el)el.classList.add("active");
@@ -838,7 +838,7 @@ async function recordAppEvent(subject,namePrefix,heading,extra){
 }
 (function(){
  const dab=document.getElementById("downloadAppBtn");
- if(dab&&!window.AndroidBridge){
+ if(dab&&!window.AndroidBridge&&!window.__cxShortcut){
   // Seedha download: APK Supabase par hai, href seedha attachment
   // download hai. Google Drive ka scan wala page beech mein nahi
   // aayega (iPhone Safari par bhi). Neeche sirf ginati wala handler hai.
@@ -1003,7 +1003,7 @@ loadAdminRows();
 // In the app a small update shows a centre popup with the list and only a
 // Refresh button (no Cancel/Later); tapping it refreshes the whole app.
 // The big native APK update popup (Update/Later) stays separate in the app.
-const SITE_VERSION="2026-12-22-shortcut-fullscreen-1";
+const SITE_VERSION="2026-12-22-shortcut-app-features-1";
 let siteUpdatePending=null,siteUpdateChecking=false,siteUpdateShownFor="";
 function siteUpdateBusy(){return !!currentViewer||(typeof pendingFiles!=="undefined"&&Object.keys(pendingFiles).length>0)}
 function refreshSiteNow(target){

@@ -1,2 +1,3 @@
-2026-12-22-shortcut-fullscreen-1
-• Home screen shortcut app jaisa full screen khulega
+2026-12-22-shortcut-app-features-1
+• Shortcut mein app jaisa Share App aur Join PDF Group
+• Shortcut mein PDF ka MB nahi dikhega
