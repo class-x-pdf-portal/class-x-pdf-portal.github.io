@@ -1,3 +1,5 @@
-2026-12-22-programme-tag-fix-1
-• Elective Arabic Programme wala galat PYQ card hataya, programme par PYQ tag nahi lagega
+2026-12-22-routine-home-1
+• Board exam routine ab sirf home page par rahega, kisi subject ya PYQ tab mein nahi
+• Routine ka sahi naam HSLC Examination 2027 Programme, us par koi PYQ tag nahi
+• Upload par AI programme/routine pehchan kar sahi naam dega
 • Download App dabate hi app seedha download hoga, Google Drive ka scan wala page nahi aayega
