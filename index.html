@@ -551,7 +551,7 @@ function render(){
  document.getElementById("sideSubjects").innerHTML=curSubjects().map(s=>`<a onclick="setFilter('${s}')">${s}</a>`).join("");
  
 }
-function setFilter(s){searchFilter=null;document.getElementById("side").classList.remove("open");document.getElementById("backdrop").classList.remove("show");if(currentView!=="home")show("home");filter=s;render();navReplace();const g=document.getElementById("pdfGrid");g.style.animation="none";void g.offsetWidth;g.style.animation="fadeUp .4s ease both"}
+function setFilter(s){searchFilter=null;const _si=document.getElementById("search");if(_si)_si.value="";const _sr=document.getElementById("searchRow");if(_sr)_sr.classList.remove("open");searchMode(false);document.getElementById("side").classList.remove("open");document.getElementById("backdrop").classList.remove("show");if(currentView!=="home")show("home");filter=s;render();navReplace();const g=document.getElementById("pdfGrid");g.style.animation="none";void g.offsetWidth;g.style.animation="fadeUp .4s ease both"}
 let pendingFiles={},pendingCount=0;
 
 // Upload naam chhota/saaf: filename se turant, phir AI PDF padh kar
@@ -991,7 +991,7 @@ loadAdminRows();
 // In the app a small update shows a centre popup with the list and only a
 // Refresh button (no Cancel/Later); tapping it refreshes the whole app.
 // The big native APK update popup (Update/Later) stays separate in the app.
-const SITE_VERSION="2026-12-22-big-screen-4pdf-1";
+const SITE_VERSION="2026-12-22-search-subject-fix-1";
 let siteUpdatePending=null,siteUpdateChecking=false,siteUpdateShownFor="";
 function siteUpdateBusy(){return !!currentViewer||(typeof pendingFiles!=="undefined"&&Object.keys(pendingFiles).length>0)}
 function refreshSiteNow(target){
