@@ -1,4 +1,4 @@
-2026-12-22-refresh-popup-1
-• Chhota website update aane par app ke beech mein popup aayega, sirf Refresh button hoga
-• Refresh dabate hi poora app refresh hokar naya update ho jayega, install nahi karna padega
-• Popup mein is update mein naya kya hai, woh list bhi dikhegi
+2026-12-22-upload-short-name-1
+• PDF upload karte samay naam chhota aur saaf apne aap ban jayega
+• AI PDF padh kar subject, chapter, type aur medium hisaab se sahi naam dega
+• Naam pasand na ho to khud badal sakte ho

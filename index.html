@@ -270,7 +270,7 @@ function openPicker(target,title,options){if(typeof navSaveScroll==="function")n
  const _t=document.getElementById(target);const cur=_t?_t.value:"";
  document.getElementById("pickerOptions").innerHTML=options.map(o=>`<button onclick="pickOption('${o}')" style="display:block;width:100%;text-align:left;padding:14px;margin-bottom:8px;border:1px solid ${o===cur?"#000":"#ddd"};border-radius:18px;background:${o===cur?"#000":"#fff"};color:${o===cur?"#fff":"#111"};font-size:16px;cursor:pointer">${o}</button>`).join("");
  const pp=document.getElementById("picker");pp.classList.remove("closing");pp.style.display="flex"}
-function pickOption(v){const t=document.getElementById(pickerTarget);t.dataset.manual="1";t.value=v;document.getElementById(pickerTarget+"Btn").textContent=v;closePicker()}
+function pickOption(v){const t=document.getElementById(pickerTarget);t.dataset.manual="1";t.value=v;document.getElementById(pickerTarget+"Btn").textContent=v;closePicker();const m=pickerTarget.match(/^(?:subj|type|med)-(p\d+)$/);if(m&&typeof refreshUploadName==="function")refreshUploadName(m[1])}
 function closePicker(){const st=history.state&&history.state.cxState;if(!window.AndroidBridge&&!window.__cxNavApplying&&st&&st.picker&&(st.seq||0)>0&&pickerState){history.back();return}pickerState=null;const t=++pickerToken;const p=document.getElementById("picker");p.classList.add("closing");setTimeout(()=>{if(t!==pickerToken)return;p.style.display="none";p.classList.remove("closing")},220)}
 </script>
 </main>
@@ -461,8 +461,93 @@ function render(){
 }
 function setFilter(s){searchFilter=null;document.getElementById("side").classList.remove("open");document.getElementById("backdrop").classList.remove("show");if(currentView!=="home")show("home");if(filter!==s)navSaveScroll();filter=s;render();navPush();const g=document.getElementById("pdfGrid");g.style.animation="none";void g.offsetWidth;g.style.animation="fadeUp .4s ease both"}
 let pendingFiles={},pendingCount=0;
+
+// Upload naam chhota/saaf: filename se turant, phir AI PDF padh kar
+// subject/chapter/type/medium hisaab se sahi short naam. Manual naam
+// Bhai badle to AI use nahi badlega.
+const KNOWN_CHAPTERS=[
+ [["chemical reaction"],"Science",1,"Chemical Reactions"],[["acids bases","acid base","acids and bases"],"Science",2,"Acids Bases Salts"],
+ [["metals and non","metals nonmetals","metals and nonmetals"],"Science",3,"Metals Nonmetals"],[["carbon compound","carbon and its"],"Science",4,"Carbon Compounds"],
+ [["periodic classification","classification of elements","periodic table"],"Science",5,"Periodic Classification"],[["life process"],"Science",6,"Life Processes"],
+ [["control and coordination","control coordination"],"Science",7,"Control Coordination"],[["reproduction","how do organisms reproduce"],"Science",8,"Reproduction"],
+ [["heredity"],"Science",9,"Heredity"],[["light reflection","reflection and refraction"],"Science",10,"Light"],
+ [["human eye"],"Science",11,"Human Eye"],[["electricity"],"Science",12,"Electricity"],
+ [["magnetic effect"],"Science",13,"Magnetic Effects"],[["sources of energy"],"Science",14,"Sources of Energy"],
+ [["our environment"],"Science",15,"Our Environment"],[["natural resources"],"Science",16,"Natural Resources"],
+ [["real numbers"],"Maths",1,"Real Numbers"],[["polynomial"],"Maths",2,"Polynomials"],
+ [["pair of linear","linear equations"],"Maths",3,"Linear Equations"],[["quadratic equation"],"Maths",4,"Quadratic Equations"],
+ [["arithmetic progression"],"Maths",5,"Arithmetic Progressions"],[["triangles"],"Maths",6,"Triangles"],
+ [["coordinate geometry"],"Maths",7,"Coordinate Geometry"],[["applications of trigonometry"],"Maths",9,"Applications Trigonometry"],
+ [["trigonometry"],"Maths",8,"Trigonometry"],[["areas related"],"Maths",12,"Areas Related Circles"],
+ [["surface areas"],"Maths",13,"Surface Areas Volumes"],[["constructions"],"Maths",11,"Constructions"],
+ [["circles"],"Maths",10,"Circles"],[["statistics"],"Maths",14,"Statistics"],[["probability"],"Maths",15,"Probability"],
+ [["letter to god"],"English",1,"A Letter to God"],[["nelson mandela"],"English",2,"Nelson Mandela"],
+ [["glimpses of india","tea from assam","coorg"],"English",3,"Glimpses of India"],[["madam rides"],"English",4,"Madam Rides the Bus"],
+ [["sermon at benares"],"English",5,"Sermon at Benares"],[["mijbil"],"English",6,"Mijbil the Otter"],
+ [["animals poem","poem animals"],"English",7,"Animals"],[["amanda"],"English",8,"Amanda"],
+ [["custard"],"English",9,"Custard Dragon"],[["hack driver"],"English",13,"The Hack Driver"],
+ [["footprints without feet"],"English",12,"Footprints Without Feet"],
+ [["barget","bargeet"],"Assamese",1,"Bargeet"],[["zikir"],"Assamese",2,"Zikir"],
+ [["prashasti"],"Assamese",3,"Prashasti"],[["moi asomiya"],"Assamese",4,"Moi Asomiya"],
+ [["kanair chaturi"],"Assamese",13,"Kanair Chaturi"],
+ [["ibnatun"],"Elective Arabic",3,"Ibnatun Wa Ummuha"],[["sahibi al kitab","sahibi"],"Elective Arabic",4,"Sahibi Al Kitab"],
+ [["hamamatun","hamama"],"Elective Arabic",5,"Al Hamamatun"],[["manjarul"],"Elective Arabic",6,"Manjarul Huqul"],
+ [["indat tabib"],"Elective Arabic",7,"Indat Tabib"],[["nashid"],"Elective Arabic",8,"Nashidul Amal"],
+ [["tawakkul"],"Elective Arabic",9,"Tawakkulun Ala Allah"],[["fil funduq"],"Elective Arabic",10,"Fil Funduq"],
+ [["talimul fatah","talim al fatah"],"Elective Arabic",11,"Talimul Fatah"],[["rajulun"],"Elective Arabic",12,"Rajulun Wa Namirun"],
+ [["hadith","ahadith"],"Elective Arabic",2,"Hadith"],[["minal quran","quranil karim"],"Elective Arabic",1,"Minal Quranil Karim"]];
+function normWords(x){return " "+String(x||"").toLowerCase().replace(/\.pdf$/i,"").replace(/[^a-z0-9]+/g," ").replace(/\s+/g," ").trim()+" "}
+function shortUploadName(fileName,subj,typ,med,text){
+ const fn=normWords(fileName),tx=normWords(String(text||"").slice(0,2500));
+ const hay=fn+tx;
+ let label=subj==="Eng Advanced Math"?"Advanced Maths":subj;
+ if(/ arabic | nashid | hadith | ibnatun | sahibi | talim/.test(hay))label="Elective Arabic";
+ let known=null;
+ for(const k of KNOWN_CHAPTERS){if(k[0].some(w=>fn.includes(" "+w)||fn.includes(w+" "))){known=k;break}}
+ if(!known&&tx.trim().length>20){for(const k of KNOWN_CHAPTERS){if(k[0].some(w=>tx.includes(w))){known=k;break}}}
+ if(known&&(label===known[1]||subj==="Elective"||known[1]==="Elective Arabic"))label=known[1];
+ const chM=fn.match(/\b(?:ch|chapter|lesson|unit)\s*(\d{1,2})\b/)||tx.match(/\b(?:chapter|lesson)\s*(\d{1,2})\b/);
+ const ch=known?known[2]:(chM?+chM[1]:null);
+ let title=known?known[3]:"";
+ if(!title){
+  const stop=new Set("class x 10 seba asseb hslc board exam examination special notes note pdf final copy new version v1 v2 v3 assamese english medium science maths math mathematics social history geography civics economics political elective arabic advanced general chapter chapters ch lesson unit question questions answer answers qa mcq mcqs pyq essay important most previous year years solved complete full part the and of to in for with from a an".split(" "));
+  const words=fn.trim().split(/\s+/).filter(w=>w&&!stop.has(w)&&!/^\d+$/.test(w)&&w.length>1);
+  title=words.slice(0,4).map(w=>w[0].toUpperCase()+w.slice(1)).join(" ");
+ }
+ let typeWord=typ;
+ if(typ==="Notes")typeWord=/\bqa\b|question answer|questions answers/.test(hay)?"QA":"Notes";
+ const yearM=fn.match(/\b(20(?:1[4-9]|2[0-6]))\b/);
+ let parts=[];
+ if(typ==="PYQ"&&yearM&&!known)parts=[label,"HSLC",yearM[1],"PYQ"];
+ else if(typ==="PYQ"&&/10 years|10 year|ten years/.test(hay)&&!known)parts=[label,"PYQ","10 Years"];
+ else{
+  parts=[label];
+  if(/history/.test(fn)&&label==="Social Science")parts.push("History");
+  else if(/geography/.test(fn)&&label==="Social Science")parts.push("Geography");
+  else if(/civics|political/.test(fn)&&label==="Social Science")parts.push("Civics");
+  else if(/economics/.test(fn)&&label==="Social Science")parts.push("Economics");
+  if(ch)parts.push(label==="Elective Arabic"?"Lesson":"Ch",String(ch));
+  else if(/all chapters|all chapter/.test(hay))parts.push("All Chapters");
+  if(title&&!parts.join(" ").toLowerCase().includes(title.toLowerCase()))parts.push(title);
+  if(typeWord&&!parts.join(" ").toLowerCase().includes(typeWord.toLowerCase()))parts.push(typeWord);
+ }
+ if(med==="English Medium"&&label!=="English")parts.push("English Medium");
+ let out=parts.join(" ").replace(/\s+/g," ").trim();
+ if(out.length>60)out=out.slice(0,60).replace(/\s+\S*$/,"").trim();
+ return out||label+" "+typeWord;
+}
+function refreshUploadName(id){
+ const nameEl=document.getElementById("name-"+id),f=pendingFiles[id];
+ if(!nameEl||!f||nameEl.dataset.manual)return;
+ const subj=(document.getElementById("subj-"+id)||{}).value||"Elective";
+ const typ=(document.getElementById("type-"+id)||{}).value||"Notes";
+ const med=(document.getElementById("med-"+id)||{}).value||"";
+ nameEl.value=shortUploadName(f.name,subj,typ,med,f.__aiText||"");
+}
 function detectSubject(name){
+ if(name.includes("advanced")&&(name.includes("math")))return "Eng Advanced Math";
  if(name.includes("arabic")||name.includes("sanskrit"))return "Elective";
+ if(/history|geography|civics|economics|political/.test(name))return "Social Science";
  const rules=[["Elective",["elective","computer","urdu"]],["Maths",["math","algebra","geometry","trigonometry","quadratic"]],["Science",["science","physics","chemistry","biology","light","acid"]],["Social Science",["history","geography","civics","social science"]],["English",["english","letter to god","poem","grammar","first flight"]],["Assamese",["assamese","axomiya"]]];
  for(const [s,words] of rules){if(words.some(w=>name.includes(w)))return s}
  return "Elective";
@@ -472,11 +557,13 @@ function detect(input){
  files.forEach(f=>{
   const id="p"+(++pendingCount);pendingFiles[id]=f;
   const name=f.name.toLowerCase(),subject=detectSubject(name);
-  const type=(name.includes("pyq")||name.includes("previous")||name.includes("question paper"))?"PYQ":"Notes";
+  const type=(name.includes("mcq"))?"MCQ":(name.includes("essay"))?"Essay":(name.includes("pyq")||name.includes("previous")||name.includes("question paper"))?"PYQ":"Notes";
+  const med0=engMode?"English Medium":"Assamese Medium";
+  const shortName=shortUploadName(f.name,subject,type,med0,"");
   const div=document.createElement("div");div.className="card";div.id="card-"+id;div.style.marginTop="14px";
   div.innerHTML=`
    <button onclick="cancelPending('${id}')" style="position:absolute;top:8px;right:10px;width:32px;height:32px;border:none;background:transparent;color:#d00;font-size:22px;font-weight:700;cursor:pointer;line-height:1">X</button>
-   <div class="tag">AI DETECTED</div><label style="display:block;margin:10px 0 6px"><b>PDF Name</b></label><input id="name-${id}" value="${esc(f.name.replace(/\.pdf$/i,""))}" style="width:100%;padding:14px;border:1px solid #ccc;border-radius:18px;background:#fff;font-size:16px;box-sizing:border-box">
+   <div class="tag">AI DETECTED</div><label style="display:block;margin:10px 0 6px"><b>PDF Name</b></label><input id="name-${id}" value="${esc(shortName)}" oninput="this.dataset.manual=1" style="width:100%;padding:14px;border:1px solid #ccc;border-radius:18px;background:#fff;font-size:16px;box-sizing:border-box">
    <p>Size: ${(f.size/1048576).toFixed(2)} MB</p>
    <div style="background:#eee;border-radius:99px;height:14px;overflow:hidden;margin:14px 0 6px"><div id="bar-${id}" style="background:#000;height:100%;width:0%"></div></div>
    <p id="pct-${id}">AI is reading your PDF... You can tap Subject, Type or Medium to change anytime.</p>
@@ -499,9 +586,12 @@ async function aiDetect(f,id){
  try{
   if(!window.pdfjsLib)throw 0;
   pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
-  const pdf=await pdfjsLib.getDocument({data:await f.arrayBuffer()}).promise;
+  const extract=(async()=>{const pdf=await pdfjsLib.getDocument({data:await f.arrayBuffer()}).promise;
   let text="";
   for(let n=1;n<=Math.min(3,pdf.numPages);n++){const pg=await pdf.getPage(n);const tc=await pg.getTextContent();text+=" "+tc.items.map(i=>i.str).join(" ")}
+  return text})();
+  const text=await Promise.race([extract,new Promise(r=>setTimeout(()=>r(""),2800))]);
+  f.__aiText=text;
   const t=text.toLowerCase();
   if(t.trim().length>20){
    const rules=[["Eng Advanced Math",["advanced mathematics","advanced maths"]],["Elective",["arabic","nashid","talim al"]],["Science",["general science","physics","chemistry","biology","electricity","chemical reaction","carbon compound","reproduction","heredity","magnetic effect","light reflection","acid","cell biology"]],["Maths",["mathematics","quadratic equation","trigonometry","polynomial","arithmetic progression","real numbers","pair of linear","probability","coordinate geometry"]],["Social Science",["social science","history","geography","political science","economics","civics"]],["English",["first flight","footprints without feet","english grammar","letter to god","nelson mandela","prose section","writing skills"]],["Assamese",["sahitya chayanika","baichitryamoy","kanair chaturi","assamese literature"]]];
@@ -517,6 +607,7 @@ async function aiDetect(f,id){
    else if(t.includes("assamese medium")||assameseChars>50)set("med","Assamese Medium");
   }
  }catch(e){}
+ refreshUploadName(id);
  const pct=document.getElementById("pct-"+id);if(pct&&pct.textContent.startsWith("AI is reading"))pct.textContent="Ready to upload. You can tap Subject, Type or Medium to change.";
 }
 function cancelPending(id){delete pendingFiles[id];const c=document.getElementById("card-"+id);if(c){c.style.transition="opacity .25s,transform .25s";c.style.opacity="0";c.style.transform="scale(.95)";setTimeout(()=>c.remove(),250)}}
@@ -538,7 +629,7 @@ function startUpload(id){
  const upName=finalUploadName(f,id,typ,med);
  const nameEdited=((document.getElementById("name-"+id)||{}).value||"").trim()!==f.name.replace(/\.pdf$/i,"");
  const baseName=n=>n.toLowerCase().replace(/-v\d+(\.pdf)$/,"$1");
- const dupOnSite=pdfs.some(p=>baseName(p.name)===baseName(upName)||(!nameEdited&&baseName(p.name)===baseName(f.name)));
+ const dupOnSite=pdfs.some(p=>baseName(p.name)===baseName(upName)||baseName(p.name)===baseName(f.name));
  const dupPending=Object.keys(pendingFiles).some(k=>k!==id&&pendingFiles[k].__uploading&&baseName(pendingFiles[k].name)===baseName(f.name));
  if(dupOnSite||dupPending){
   const ub=document.getElementById("upBtn-"+id);ub.disabled=true;ub.textContent="Already on website";
@@ -641,7 +732,7 @@ async function recordAppEvent(subject,namePrefix,heading,extra){
 // In the app a small update shows a centre popup with the list and only a
 // Refresh button (no Cancel/Later); tapping it refreshes the whole app.
 // The big native APK update popup (Update/Later) stays separate in the app.
-const SITE_VERSION="2026-12-22-refresh-popup-1";
+const SITE_VERSION="2026-12-22-upload-short-name-1";
 let siteUpdatePending=null,siteUpdateChecking=false,siteUpdateShownFor="";
 function siteUpdateBusy(){return !!currentViewer||(typeof pendingFiles!=="undefined"&&Object.keys(pendingFiles).length>0)}
 function refreshSiteNow(target){
