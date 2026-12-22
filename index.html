@@ -599,21 +599,6 @@ async function recordAppEvent(subject,namePrefix,heading,extra){
   return true;
  }catch(e){return false}
 }
-// App menu (three-line) top par App Downloads: Aaj / Kul. Sirf app ke
-// andar dikhta hai, public website par kabhi nahi. Menu khulne par app
-// __cxRefreshAppDownloads bulata hai taaki number taaza rahe.
-let cxDownloadsBusy=false;
-window.__cxRefreshAppDownloads=async function(){
- if(!window.AndroidBridge||typeof AndroidBridge.setAppDownloadCounts!=="function"||cxDownloadsBusy)return;
- cxDownloadsBusy=true;
- try{
-  const c=await Promise.all([countSubject("AppDownloads",true),countSubject("AppDownloads")]);
-  AndroidBridge.setAppDownloadCounts(
-   typeof c[0]==="number"?c[0]:-1,
-   typeof c[1]==="number"?c[1]:-1);
- }catch(e){try{AndroidBridge.setAppDownloadCounts(-1,-1)}catch(_){}}
- cxDownloadsBusy=false;
-};
 (function(){
  const dab=document.getElementById("downloadAppBtn");
  if(dab&&!window.AndroidBridge){
@@ -632,7 +617,6 @@ window.__cxRefreshAppDownloads=async function(){
    if(ok&&typeof AndroidBridge.appCounted==="function"){try{AndroidBridge.appCounted()}catch(e){}}
   });
  }
- if(window.AndroidBridge)window.__cxRefreshAppDownloads();
 })();
 (async()=>{
  if(/bot|crawl|spider|headless|python|curl|wget/i.test(navigator.userAgent)||navigator.webdriver)return;
@@ -652,7 +636,7 @@ window.__cxRefreshAppDownloads=async function(){
 })();
 // Small website/PDF changes refresh inside the app without an APK install.
 // Every website change must bump SITE_VERSION here AND site-version.txt.
-const SITE_VERSION="2026-12-22-pdf-loading-1";
+const SITE_VERSION="2026-12-22-no-app-downloads-menu-1";
 let siteUpdatePending=false,siteUpdateChecking=false;
 function siteUpdateBusy(){return !!currentViewer||(typeof pendingFiles!=="undefined"&&Object.keys(pendingFiles).length>0)}
 function refreshSiteNow(target){
