@@ -343,9 +343,31 @@ function navApply(s){
   else if(currentViewer)closeViewer();
  }finally{window.__cxNavApplying=false}
 }
+function isPageReload(){
+ try{const n=performance.getEntriesByType&&performance.getEntriesByType("navigation")[0];if(n&&n.type)return n.type==="reload"}catch(e){}
+ try{return !!(performance.navigation&&performance.navigation.type===1)}catch(e){return false}
+}
 function navInit(){
- if(window.AndroidBridge)return;
  try{history.scrollRestoration="manual"}catch(e){}
+ // Upar se neeche swipe karke refresh (ya browser refresh) ho to website
+ // dobara khula jaisa lage: pura home page, search saaf, koi subject
+ // chuna hua nahi. Shared PDF link (?pdf=) par PDF hi khulega.
+ if(isPageReload()&&!new URLSearchParams(location.search).get("pdf")){
+  engMode=false;filter="All";typeSubject={pyq:"All",essay:"All",mcq:"All"};
+  searchFilter=null;searching=false;
+  document.getElementById("search").value="";
+  searchMode(false);updateMediumUI();
+  window.__cxNavApplying=true;
+  try{show("home",null,"back");render()}finally{window.__cxNavApplying=false}
+  window.scrollTo(0,0);
+  if(window.AndroidBridge)return;
+  navReady=true;lastNavSeq=0;
+  window.addEventListener("popstate",e=>{navApply(e.state&&e.state.cxState)});
+  window.addEventListener("scroll",()=>{clearTimeout(navScrollTimer);navScrollTimer=setTimeout(navSaveScroll,200)},{passive:true});
+  history.replaceState({cxState:navSnapshot(0)},"",location.pathname);
+  return;
+ }
+ if(window.AndroidBridge)return;
  navReady=true;
  window.addEventListener("popstate",e=>{navApply(e.state&&e.state.cxState)});
  window.addEventListener("scroll",()=>{clearTimeout(navScrollTimer);navScrollTimer=setTimeout(navSaveScroll,200)},{passive:true});
@@ -793,7 +815,7 @@ async function recordAppEvent(subject,namePrefix,heading,extra){
 // In the app a small update shows a centre popup with the list and only a
 // Refresh button (no Cancel/Later); tapping it refreshes the whole app.
 // The big native APK update popup (Update/Later) stays separate in the app.
-const SITE_VERSION="2026-12-22-duplicate-upload-band-1";
+const SITE_VERSION="2026-12-22-pull-refresh-home-1";
 let siteUpdatePending=null,siteUpdateChecking=false,siteUpdateShownFor="";
 function siteUpdateBusy(){return !!currentViewer||(typeof pendingFiles!=="undefined"&&Object.keys(pendingFiles).length>0)}
 function refreshSiteNow(target){
