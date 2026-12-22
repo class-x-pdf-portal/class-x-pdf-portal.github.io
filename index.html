@@ -300,7 +300,7 @@ try{const c=JSON.parse(localStorage.getItem("pdfsCache")||"null");if(c&&Array.is
 // gayab mile). Isliye page-by-page saari rows lao.
 (async()=>{let d=[];for(let off=0;;off+=1000){const r=await fetch(SB_URL+"/rest/v1/pdfs?select=*&type=neq.visit&order=id.desc&limit=1000&offset="+off,{cache:"no-store",headers:{apikey:SB_KEY,Authorization:"Bearer "+SB_KEY,"Cache-Control":"no-cache"}});if(!r.ok)throw new Error(r.status);const page=await r.json();if(!Array.isArray(page))throw new Error("bad list");d=d.concat(page);if(page.length<1000)break}return d})()
 .then(d=>{pdfs=d.filter(x=>x.type!=="visit").map(x=>({id:x.id,name:x.name,subject:x.subject,type:x.type,size:x.size,file:x.file_url}));
-const seen={};const TEXTBOOK_SIZES={"Textbook_Maths_Assamese.pdf": "487.44 MB", "Textbook_Social_Science_Geography_Assamese.pdf": "321.54 MB", "Textbook_Social_Science_Political_Economics_Assamese.pdf": "119.63 MB", "Textbook_Assamese_Baichitramoy_Axom.pdf": "790.68 MB", "Textbook_Elective_Arabic_Assamese.pdf": "2.45 MB", "Textbook_Maths_English_Medium.pdf": "635.70 MB", "Textbook_Social_Science_Geography_English_Medium.pdf": "39.27 MB", "Textbook_Social_Science_Political_Economics_English_Medium.pdf": "233.02 MB"};pdfs.forEach(p=>{if(TEXTBOOK_SIZES[p.name])p.size=TEXTBOOK_SIZES[p.name]});pdfs.forEach(p=>{if(p.name.toLowerCase().includes("classification of elements"))p.subject="Science"});pdfs=pdfs.filter(p=>!HIDE_IDS.includes(p.id));pdfs=pdfs.filter(p=>!p.name.toLowerCase().startsWith("textbook_"));pdfs=pdfs.filter(p=>!HIDE_ONE.includes(p.name.toLowerCase()));pdfs=pdfs.filter(p=>!HIDE_DUP2.includes(p.name.replace(/-v\d+(\.pdf)$/i,"$1")));pdfs=pdfs.filter(p=>!isHideDup(p));pdfs=pdfs.filter(p=>{const base=p.name.replace(/-v\d+(\.pdf)$/i,"$1");if(seen[base])return false;seen[base]=1;p.name=base;applyCleanName(p);return true});try{localStorage.setItem("pdfsCache",JSON.stringify({t:Date.now(),items:pdfs}))}catch(e){}pdfsLoaded=true;pdfLoadFailed=false;render();
+const seen={};const TEXTBOOK_SIZES={"Textbook_Maths_Assamese.pdf": "487.44 MB", "Textbook_Social_Science_Geography_Assamese.pdf": "321.54 MB", "Textbook_Social_Science_Political_Economics_Assamese.pdf": "119.63 MB", "Textbook_Assamese_Baichitramoy_Axom.pdf": "790.68 MB", "Textbook_Elective_Arabic_Assamese.pdf": "2.45 MB", "Textbook_Maths_English_Medium.pdf": "635.70 MB", "Textbook_Social_Science_Geography_English_Medium.pdf": "39.27 MB", "Textbook_Social_Science_Political_Economics_English_Medium.pdf": "233.02 MB"};pdfs.forEach(p=>{if(TEXTBOOK_SIZES[p.name])p.size=TEXTBOOK_SIZES[p.name]});pdfs.forEach(p=>{if(p.name.toLowerCase().includes("classification of elements"))p.subject="Science"});pdfs=pdfs.filter(p=>!HIDE_IDS.includes(p.id));pdfs=pdfs.filter(p=>!p.name.toLowerCase().startsWith("textbook_"));pdfs=pdfs.filter(p=>!HIDE_ONE.includes(p.name.toLowerCase()));pdfs=pdfs.filter(p=>!HIDE_DUP2.includes(p.name.replace(/-v\d+(\.pdf)$/i,"$1")));pdfs=pdfs.filter(p=>!isHideDup(p));pdfs=pdfs.filter(p=>{const base=p.name.replace(/-v\d+(\.pdf)$/i,"$1");if(seen[base])return false;seen[base]=1;p.name=base;applyCleanName(p);return true});try{localStorage.setItem("pdfsCache",JSON.stringify({t:Date.now(),items:pdfs}))}catch(e){}pdfsLoaded=true;pdfLoadFailed=false;render();if(typeof pendingFiles!=="undefined"&&typeof checkDuplicate==="function")Object.keys(pendingFiles).forEach(checkDuplicate);
 const shared=new URLSearchParams(location.search).get("pdf");
 if(shared){const _sb=shared.replace(/-v\d+(\.pdf)$/i,"$1");const p=pdfs.find(x=>x.name===shared||x.name===_sb||x.name.replace(/\.pdf$/i,"")===shared.replace(/\.pdf$/i,"")||x.name.replace(/\.pdf$/i,"")===_sb.replace(/\.pdf$/i,"")||decodeURIComponent(x.file||"").includes("/"+_sb)||decodeURIComponent(x.file||"").includes("/"+shared));history.replaceState(history.state,"",location.pathname);if(p)openViewer(p.file,p.name);else{document.getElementById("viewer").style.display="flex";document.getElementById("viewerName").textContent=shared;document.getElementById("viewerPages").innerHTML="<p style='padding:30px'>Loading PDF...</p>"}}
 }).catch(()=>{pdfsLoaded=true;if(!pdfs.length)pdfLoadFailed=true;render()});
@@ -538,11 +538,52 @@ function shortUploadName(fileName,subj,typ,med,text){
 }
 function refreshUploadName(id){
  const nameEl=document.getElementById("name-"+id),f=pendingFiles[id];
- if(!nameEl||!f||nameEl.dataset.manual)return;
- const subj=(document.getElementById("subj-"+id)||{}).value||"Elective";
+ if(!nameEl||!f)return;
+ if(!nameEl.dataset.manual){
+  const subj=(document.getElementById("subj-"+id)||{}).value||"Elective";
+  const typ=(document.getElementById("type-"+id)||{}).value||"Notes";
+  const med=(document.getElementById("med-"+id)||{}).value||"";
+  nameEl.value=shortUploadName(f.name,subj,typ,med,f.__aiText||"");
+ }
+ checkDuplicate(id);
+}
+// Duplicate pakka band: naam ke space/underscore/hyphen ka farak, .pdf
+// aur -vN version hata kar milao, warna "Science Ch 4 ... .pdf" aur
+// "Science_Ch_4_....pdf" alag samajh kar duplicate upload ho jata tha
+// aur neeche Uploaded PDFs mein bhi aa jata tha.
+function normPdfName(n){return String(n||"").toLowerCase().replace(/\.pdf$/,"").replace(/-v\d+$/,"").replace(/[^a-z0-9]+/g," ").trim()}
+function isDuplicateUpload(id){
+ const f=pendingFiles[id];if(!f)return false;
  const typ=(document.getElementById("type-"+id)||{}).value||"Notes";
  const med=(document.getElementById("med-"+id)||{}).value||"";
- nameEl.value=shortUploadName(f.name,subj,typ,med,f.__aiText||"");
+ const mine=[normPdfName(finalUploadName(f,id,typ,med)),normPdfName(f.name),normPdfName((document.getElementById("name-"+id)||{}).value)].filter(Boolean);
+ if(pdfs.some(p=>mine.includes(normPdfName(p.name))))return true;
+ const myNum=parseInt(String(id).slice(1),10)||0;
+ return Object.keys(pendingFiles).some(k=>{
+  if(k===id)return false;
+  const other=pendingFiles[k];
+  if(other.__uploading)return mine.includes(normPdfName(other.name));
+  const otherNum=parseInt(String(k).slice(1),10)||0;
+  if(otherNum>=myNum)return false;
+  const oTyp=(document.getElementById("type-"+k)||{}).value||"Notes";
+  const oMed=(document.getElementById("med-"+k)||{}).value||"";
+  return mine.includes(normPdfName(other.name))||mine.includes(normPdfName(finalUploadName(other,k,oTyp,oMed)));
+ });
+}
+function checkDuplicate(id){
+ const f=pendingFiles[id],ub=document.getElementById("upBtn-"+id);
+ if(!f||!ub||f.__uploading)return false;
+ const pct=document.getElementById("pct-"+id);
+ if(isDuplicateUpload(id)){
+  ub.disabled=true;ub.textContent="Already on website";
+  if(pct)pct.textContent="This PDF is already on the website, so it will not be uploaded again.";
+  return true;
+ }
+ if(ub.textContent==="Already on website"){
+  ub.disabled=false;ub.textContent="Upload";
+  if(pct)pct.textContent="Ready to upload. You can tap Subject, Type or Medium to change.";
+ }
+ return false;
 }
 function detectSubject(name){
  if(name.includes("advanced")&&(name.includes("math")))return "Eng Advanced Math";
@@ -563,7 +604,7 @@ function detect(input){
   const div=document.createElement("div");div.className="card";div.id="card-"+id;div.style.marginTop="14px";
   div.innerHTML=`
    <button onclick="cancelPending('${id}')" style="position:absolute;top:8px;right:10px;width:32px;height:32px;border:none;background:transparent;color:#d00;font-size:22px;font-weight:700;cursor:pointer;line-height:1">X</button>
-   <div class="tag">AI DETECTED</div><label style="display:block;margin:10px 0 6px"><b>PDF Name</b></label><input id="name-${id}" value="${esc(shortName)}" oninput="this.dataset.manual=1" style="width:100%;padding:14px;border:1px solid #ccc;border-radius:18px;background:#fff;font-size:16px;box-sizing:border-box">
+   <div class="tag">AI DETECTED</div><label style="display:block;margin:10px 0 6px"><b>PDF Name</b></label><input id="name-${id}" value="${esc(shortName)}" oninput="this.dataset.manual=1;checkDuplicate('${id}')" style="width:100%;padding:14px;border:1px solid #ccc;border-radius:18px;background:#fff;font-size:16px;box-sizing:border-box">
    <p>Size: ${(f.size/1048576).toFixed(2)} MB</p>
    <div style="background:#eee;border-radius:99px;height:14px;overflow:hidden;margin:14px 0 6px"><div id="bar-${id}" style="background:#000;height:100%;width:0%"></div></div>
    <p id="pct-${id}">AI is reading your PDF... You can tap Subject, Type or Medium to change anytime.</p>
@@ -577,7 +618,7 @@ function detect(input){
    <input type="hidden" id="med-${id}" value="${engMode?"English Medium":"Assamese Medium"}">
    <button type="button" id="med-${id}Btn" onclick="openPicker('med-${id}','Choose Medium',['Assamese Medium','English Medium'])" style="width:100%;padding:14px;border:1px solid #ccc;border-radius:18px;background:#fff;text-align:left;font-size:16px;cursor:pointer">${engMode?"English Medium":"Assamese Medium"}</button>
    <button class="btn" id="upBtn-${id}" style="width:100%;margin-top:18px" onclick="startUpload('${id}')">Upload</button>`;
-  document.getElementById("detectResult").appendChild(div);aiDetect(f,id);
+  document.getElementById("detectResult").appendChild(div);checkDuplicate(id);aiDetect(f,id);
  });
  input.value="";
 }
@@ -627,14 +668,7 @@ function startUpload(id){
  const subj=document.getElementById("subj-"+id).value,typ=document.getElementById("type-"+id).value;
  const med=(document.getElementById("med-"+id)||{}).value||"";
  const upName=finalUploadName(f,id,typ,med);
- const nameEdited=((document.getElementById("name-"+id)||{}).value||"").trim()!==f.name.replace(/\.pdf$/i,"");
- const baseName=n=>n.toLowerCase().replace(/-v\d+(\.pdf)$/,"$1");
- const dupOnSite=pdfs.some(p=>baseName(p.name)===baseName(upName)||baseName(p.name)===baseName(f.name));
- const dupPending=Object.keys(pendingFiles).some(k=>k!==id&&pendingFiles[k].__uploading&&baseName(pendingFiles[k].name)===baseName(f.name));
- if(dupOnSite||dupPending){
-  const ub=document.getElementById("upBtn-"+id);ub.disabled=true;ub.textContent="Already on website";
-  const pct=document.getElementById("pct-"+id);if(pct)pct.textContent="This PDF is already on the website, so it will not be uploaded again.";
-  return;}
+ if(checkDuplicate(id))return;
  f.__uploading=true;
  const ub=document.getElementById("upBtn-"+id);ub.disabled=true;ub.textContent="Uploading...";
  const fail=()=>{f.__uploading=false;ub.disabled=false;ub.textContent="Upload failed, try again"};
@@ -759,7 +793,7 @@ async function recordAppEvent(subject,namePrefix,heading,extra){
 // In the app a small update shows a centre popup with the list and only a
 // Refresh button (no Cancel/Later); tapping it refreshes the whole app.
 // The big native APK update popup (Update/Later) stays separate in the app.
-const SITE_VERSION="2026-12-22-download-app-direct-1";
+const SITE_VERSION="2026-12-22-duplicate-upload-band-1";
 let siteUpdatePending=null,siteUpdateChecking=false,siteUpdateShownFor="";
 function siteUpdateBusy(){return !!currentViewer||(typeof pendingFiles!=="undefined"&&Object.keys(pendingFiles).length>0)}
 function refreshSiteNow(target){
