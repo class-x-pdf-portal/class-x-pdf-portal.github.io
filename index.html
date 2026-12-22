@@ -108,7 +108,7 @@ section{animation:fadeUp .35s ease both}
 
 <input id="search" type="search" enterkeyhint="search" placeholder="Search notes, chapters, PDFs..." oninput="render()" onfocus="searchMode(true)" onblur="setTimeout(()=>searchMode(false),200)" onkeydown="if(event.key==='Enter'){event.preventDefault();doSearch()}">
 <button class="btn" id="topBtn" onclick="topBtnClick()">Upload PDF</button>
-<a class="btn" id="downloadAppBtn" download="CLASS X PORTAL.apk" href="https://drive.usercontent.google.com/download?id=1zmHMBuKPFx-oFIBW-rWJrZIAadsIuOUn&amp;export=download&amp;confirm=t" style="display:flex;align-items:center;justify-content:center;gap:5px;padding:9px 10px;background:#fff;color:#000;border:2px solid #000;border-radius:14px;font-weight:700;text-decoration:none;box-sizing:border-box"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M6 11l6 6 6-6"/><path d="M4 21h16"/></svg>Download App</a>
+<a class="btn" id="downloadAppBtn" download="CLASS X PORTAL.apk" href="https://nltftrmuowpassjohnke.supabase.co/storage/v1/object/public/pdfs/CLASS_X_PORTAL_v3_6_code27.apk?download=CLASS%20X%20PORTAL.apk" style="display:flex;align-items:center;justify-content:center;gap:5px;padding:9px 10px;background:#fff;color:#000;border:2px solid #000;border-radius:14px;font-weight:700;text-decoration:none;box-sizing:border-box"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M6 11l6 6 6-6"/><path d="M4 21h16"/></svg>Download App</a>
 </div>
 <script>if(window.AndroidBridge){var _dab=document.getElementById("downloadAppBtn");if(_dab)_dab.style.display="none"}</script>
 <section id="view-home">
@@ -749,33 +749,9 @@ async function recordAppEvent(subject,namePrefix,heading,extra){
 (function(){
  const dab=document.getElementById("downloadAppBtn");
  if(dab&&!window.AndroidBridge){
-  // Seedha download: Drive page/app kabhi na khule. File peeche se
-  // laakar browser ko download ke roop mein dete hain; hamesha latest
-  // APK hi aayega kyunki link wahi ek Drive file hai jo update par
-  // badli jati hai. Fetch fail ho to purana direct link chalega.
-  dab.addEventListener("click",async(ev)=>{
-   ev.preventDefault();
-   if(dab.dataset.busy)return;
-   dab.dataset.busy="1";
-   const label=dab.innerHTML;
-   dab.innerHTML="Downloading...";
-   try{
-    const r=await fetch(dab.href,{cache:"no-store"});
-    if(!r.ok)throw new Error("bad");
-    const blob=await r.blob();
-    if(!blob.size)throw new Error("empty");
-    const url=URL.createObjectURL(blob);
-    const a=document.createElement("a");
-    a.href=url;a.download="CLASS X PORTAL.apk";
-    document.body.appendChild(a);a.click();a.remove();
-    setTimeout(()=>URL.revokeObjectURL(url),60000);
-    dab.innerHTML="Download started";
-   }catch(e){
-    dab.innerHTML=label;
-    location.href=dab.href;
-   }
-   setTimeout(()=>{dab.innerHTML=label;delete dab.dataset.busy},2500);
-  });
+  // Seedha download: APK Supabase par hai, href seedha attachment
+  // download hai. Google Drive ka scan wala page beech mein nahi
+  // aayega (iPhone Safari par bhi). Neeche sirf ginati wala handler hai.
   dab.addEventListener("click",()=>{
    if(/bot|crawl|spider|headless|python|curl|wget/i.test(navigator.userAgent)||navigator.webdriver)return;
    try{const last=+localStorage.getItem("cxAppDlTap")||0;if(Date.now()-last<60000)return;localStorage.setItem("cxAppDlTap",String(Date.now()))}catch(e){}
@@ -815,7 +791,7 @@ async function recordAppEvent(subject,namePrefix,heading,extra){
 // In the app a small update shows a centre popup with the list and only a
 // Refresh button (no Cancel/Later); tapping it refreshes the whole app.
 // The big native APK update popup (Update/Later) stays separate in the app.
-const SITE_VERSION="2026-12-22-pull-refresh-home-1";
+const SITE_VERSION="2026-12-22-download-app-supabase-1";
 let siteUpdatePending=null,siteUpdateChecking=false,siteUpdateShownFor="";
 function siteUpdateBusy(){return !!currentViewer||(typeof pendingFiles!=="undefined"&&Object.keys(pendingFiles).length>0)}
 function refreshSiteNow(target){

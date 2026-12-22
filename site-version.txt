@@ -1,6 +1,5 @@
-2026-12-22-pull-refresh-home-1
+2026-12-22-download-app-supabase-1
+• Download App dabate hi app seedha download hoga, Google Drive ka scan wala page nahi aayega
+• Share App ka link bhi seedha download wala ho gaya hai
 • Upar se neeche swipe karke refresh karne par home page khulega
-• Refresh par search saaf ho jayega aur chuna hua subject band ho jayega
 • Jo PDF pehle se website par hai woh dobara upload nahi hoga
-• Duplicate PDF ka Upload button band rahega
-• Duplicate PDF neeche Uploaded PDFs mein bhi nahi aayega
