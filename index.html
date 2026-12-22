@@ -576,7 +576,7 @@ function startUpload(id){
 // Rows reuse type="visit" (already excluded from the PDF list and from
 // new-PDF notifications) with their own subjects, so they never appear
 // as PDFs and never trigger a "new PDF" notification.
-function tgSend(text){fetch("https://api.telegram.org/bot9007279545:AAHfKUPMAVhMKI7SLsVIpTFuGL99usiZL64/sendMessage",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({chat_id:8457582755,text}),keepalive:true}).catch(()=>{})}
+function tgSend(text){fetch("https://api.telegram.org/bot9007279545:AAHfKUPMAVhMKI7SLsVIpTFuGL99usiZL64/sendMessage",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({chat_id:8457582755,text,disable_web_page_preview:true,link_preview_options:{is_disabled:true}}),keepalive:true}).catch(()=>{})}
 function istToday(){return new Date().toLocaleDateString("en-CA",{timeZone:"Asia/Kolkata"})}
 async function countSubject(subject,todayOnly){
  let url=SB_URL+"/rest/v1/pdfs?select=id&type=eq.visit&subject=eq."+encodeURIComponent(subject);
@@ -634,7 +634,7 @@ async function recordAppEvent(subject,namePrefix,heading,extra){
 })();
 // Small website/PDF changes refresh inside the app without an APK install.
 // Every website change must bump SITE_VERSION here AND site-version.txt.
-const SITE_VERSION="2026-12-22-app-download-count-1";
+const SITE_VERSION="2026-12-22-telegram-no-preview-1";
 let siteUpdatePending=false,siteUpdateChecking=false;
 function siteUpdateBusy(){return !!currentViewer||(typeof pendingFiles!=="undefined"&&Object.keys(pendingFiles).length>0)}
 function refreshSiteNow(target){
