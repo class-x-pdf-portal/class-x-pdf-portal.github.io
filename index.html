@@ -182,7 +182,7 @@ html.cx-app-like input,html.cx-app-like textarea,html.cx-app-like select,html.cx
 </aside>
 <div id="backdrop" onclick="toggleMenu()"></div>
 <main>
-<h2 id="siteTitle" style="text-align:center;font-family:Georgia,serif;font-size:clamp(24px,6.5vw,38px);letter-spacing:1px;white-space:nowrap;margin:4px 0 10px">CLASS X PORTAL</h2><div style="width:180px;height:2px;background:#000;margin:0 auto 10px;position:relative"><span style="position:absolute;left:50%;top:-4px;width:8px;height:8px;background:#000;transform:translateX(-50%) rotate(45deg)"></span></div><p id="siteSubtitle" style="text-align:center;color:#666;font-size:12px;margin:-4px 0 12px">Study Materials &bull; PDF Resources</p><div id="siteAnnouncement" style="display:none;text-align:center;background:#000;color:#fff;border-radius:12px;padding:10px 12px;margin:0 0 12px;font-size:13.5px"></div>
+<h2 id="siteTitle" style="text-align:center;font-family:Georgia,serif;font-size:clamp(24px,6.5vw,38px);letter-spacing:1px;white-space:nowrap;margin:4px 0 10px">CLASS X PORTAL</h2><div style="width:180px;height:2px;background:#000;margin:0 auto 10px;position:relative"><span style="position:absolute;left:50%;top:50%;width:8px;height:8px;background:#000;transform:translate(-50%,-50%) rotate(45deg)"></span></div><p id="siteSubtitle" style="text-align:center;color:#666;font-size:12px;margin:-4px 0 12px">Study Materials &bull; PDF Resources</p><div id="siteAnnouncement" style="display:none;text-align:center;background:#000;color:#fff;border-radius:12px;padding:10px 12px;margin:0 0 12px;font-size:13.5px"></div>
 <div class="top">
 <button class="btn top-side" id="backBtn" style="display:none" onclick="siteBack()" aria-label="Back" title="Back"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H5"/><path d="M11 5l-7 7 7 7"/></svg></button>
 <button class="btn top-side" id="shareWebsiteBtn" onclick="shareWebsite()" aria-label="Share Website" title="Share Website"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg><span>Share Website</span></button>
@@ -1240,7 +1240,7 @@ loadAdminRows();
 // In the app a small update shows a centre popup with the list and only a
 // Refresh button (no Cancel/Later); tapping it refreshes the whole app.
 // The big native APK update popup (Update/Later) stays separate in the app.
-const SITE_VERSION="2026-12-23-pdf-view-count-1";
+const SITE_VERSION="2026-12-23-title-diamond-centre-1";
 let siteUpdatePending=null,siteUpdateChecking=false,siteUpdateShownFor="";
 function siteUpdateBusy(){return !!currentViewer||(typeof pendingFiles!=="undefined"&&Object.keys(pendingFiles).length>0)}
 function refreshSiteNow(target){
