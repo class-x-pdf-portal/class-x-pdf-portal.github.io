@@ -85,7 +85,7 @@ h2{font-size:22px;margin-bottom:5px}.sub{color:#555;margin-bottom:14px;font-size
 #viewer{animation:fadeBg .25s ease both;padding:calc(env(safe-area-inset-top,0px) + 12px) 8px calc(env(safe-area-inset-bottom,0px) + 12px)}#viewerCard{height:100%}
 #viewer>div{animation:viewerPop .35s cubic-bezier(.2,.9,.3,1.2) both}
 section{animation:fadeUp .35s ease both}
-.card{animation:fadeUp .4s ease both;transition:transform .2s ease,box-shadow .2s ease}
+.no-card-anim .card{animation:none!important}.card{animation:fadeUp .4s ease both;transition:transform .2s ease,box-shadow .2s ease}
 .card:hover{transform:translateY(-3px);box-shadow:0 8px 22px rgba(0,0,0,.12)}
 .btn,.subject,.menu{transition:transform .15s ease,background .2s ease,color .2s ease}
 .btn:active,.subject:active,.menu:active{transform:scale(.94)}
@@ -370,7 +370,7 @@ async function openViewer(file,name){
 let suppressNextSlide=false;
 // PDF close par page side-slide nahi hoga: dikhai dene wale card
 // neeche se upar ek-ek karke (stagger) aayenge.
-function replayCardsRise(){try{const sec=document.getElementById("view-"+currentView);if(!sec)return;const all=[...sec.querySelectorAll(".card")];let vis=all.filter(c=>{const r=c.getBoundingClientRect();return r.bottom>0&&r.top<window.innerHeight});if(!vis.length)vis=all.slice(0,12);vis.slice(0,24).forEach((c,i)=>{c.style.animation="none";void c.offsetWidth;c.style.animation="riseUp .45s ease "+(i*45)+"ms both"})}catch(e){}}
+let lastRiseAt=0;function replayCardsRise(){try{const now=Date.now();if(now-lastRiseAt<900)return;lastRiseAt=now;const sec=document.getElementById("view-"+currentView);if(!sec)return;sec.classList.remove("no-card-anim");const all=[...sec.querySelectorAll(".card")];let vis=all.filter(c=>{const r=c.getBoundingClientRect();return r.bottom>0&&r.top<window.innerHeight});if(!vis.length)vis=all.slice(0,12);vis.slice(0,24).forEach((c,i)=>{c.style.animation="none";void c.offsetWidth;c.style.animation="riseUp .45s ease "+(i*45)+"ms both"})}catch(e){}}
 function closeViewer(){const st=history.state&&history.state.cxState;if(!window.AndroidBridge&&!window.__cxNavApplying&&st&&st.viewer&&(st.seq||0)>0&&currentViewer){history.back();return}currentViewer=null;exitViewerFullscreen();setNativePdfZoom(false);stopViewerInertia();const t=++viewerToken;const v=document.getElementById("viewer");v.classList.add("closing");
  setTimeout(()=>{if(t!==viewerToken)return;v.style.display="none";v.classList.remove("closing");document.getElementById("viewerPages").innerHTML="";viewerZoom=1;document.body.style.overflow="";replayCardsRise();if(window.__cxCheckSiteUpdate)window.__cxCheckSiteUpdate()},260)}
 let pickerTarget=null;
@@ -451,7 +451,8 @@ function navApply(s){
   const ts=s.typeSubject||{};typeSubject={pyq:ts.pyq||"All",essay:ts.essay||"All",mcq:ts.mcq||"All"};
   document.getElementById("search").value=s.search||"";
   updateMediumUI();
-  if(currentViewer&&!(s.viewer&&s.viewer.file))suppressNextSlide=true;
+  const closingViewer=!!(currentViewer&&!(s.viewer&&s.viewer.file));
+  if(closingViewer){suppressNextSlide=true;const _sec=document.getElementById("view-"+s.view);if(_sec){_sec.classList.add("no-card-anim");setTimeout(()=>_sec.classList.remove("no-card-anim"),700)}}
   show(s.view,null,dir);
   render();
   window.scrollTo(0,s.scrollY||0);
@@ -1041,7 +1042,7 @@ loadAdminRows();
 // In the app a small update shows a centre popup with the list and only a
 // Refresh button (no Cancel/Later); tapping it refreshes the whole app.
 // The big native APK update popup (Update/Later) stays separate in the app.
-const SITE_VERSION="2026-12-23-button-tap-feel-1";
+const SITE_VERSION="2026-12-23-pdf-close-one-rise-1";
 let siteUpdatePending=null,siteUpdateChecking=false,siteUpdateShownFor="";
 function siteUpdateBusy(){return !!currentViewer||(typeof pendingFiles!=="undefined"&&Object.keys(pendingFiles).length>0)}
 function refreshSiteNow(target){
