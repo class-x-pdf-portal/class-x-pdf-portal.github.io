@@ -1,3 +1,2 @@
-2026-12-23-back-slide-speed-1
-• Back button ab turant kaam karega, 1 second atka nahi rahega
-• Page khulne par daayen se baayen aur back par baayen se daayen slide animation aayega
+2026-12-23-pdf-close-no-bg-anim-1
+• PDF band karne par peeche background mein koi animation nahi hoga, sirf popup band hoga
