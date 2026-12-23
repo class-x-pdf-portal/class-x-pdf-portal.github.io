@@ -1,4 +1,4 @@
-2026-12-23-app-refresh-download-all-1
-• App ke neeche ab Refresh App aur Download All dono button shortcut jaise dikhenge
-• Download App se ab naya CX Portal milega jisme PDF notification hatane ka option hai
+2026-12-23-app-menu-order-1
+• App menu mein Notification, Check for Update aur Share ab Information se upar hain
+• Download App se naya CX Portal v4.1 milega
 • App ke andar Update popup aayega, Update dabane par naya version install hoga
