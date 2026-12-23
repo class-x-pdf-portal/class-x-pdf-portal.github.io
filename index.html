@@ -562,6 +562,12 @@ function pdfType(p){
  if(/essay/i.test(n))return "essay";
  if(/mcq/i.test(n))return "mcq";
  if(/(^|[^a-z])qa([^a-z]|$)|questions?[ _-]?answers?|probable|important[ _-]?questions?/i.test(n))return "qa";
+ // English Medium chapter PDF ke naam mein QA nahi likha, sirf
+ // "English Medium" likha hai, lekin andar Question Answer hai
+ // (Advanced Maths Ch 1/2/4/5, Science/Maths/Social chapter wale).
+ // Isliye woh QA tab mein nahi dikh rahe the. Notes/Slides wale
+ // English Medium PDF QA nahi hain, woh Notes hi rahenge.
+ if(/english[ _]medium/i.test(n)&&!/notes|slides|textbook/i.test(n))return "qa";
  return "notes";
 }
 function isPdfType(p,t){
@@ -1183,7 +1189,7 @@ loadAdminRows();
 // In the app a small update shows a centre popup with the list and only a
 // Refresh button (no Cancel/Later); tapping it refreshes the whole app.
 // The big native APK update popup (Update/Later) stays separate in the app.
-const SITE_VERSION="2026-12-23-qa-box-1";
+const SITE_VERSION="2026-12-23-advanced-qa-fix-1";
 let siteUpdatePending=null,siteUpdateChecking=false,siteUpdateShownFor="";
 function siteUpdateBusy(){return !!currentViewer||(typeof pendingFiles!=="undefined"&&Object.keys(pendingFiles).length>0)}
 function refreshSiteNow(target){
