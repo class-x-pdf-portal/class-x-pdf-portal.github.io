@@ -1,2 +1,2 @@
-2026-12-23-pdf-close-no-bg-anim-1
-• PDF band karne par peeche background mein koi animation nahi hoga, sirf popup band hoga
+2026-12-23-slide-no-card-rise-1
+• Page slide hokar aane ke baad PDF card neeche se upar nahi aayega, sirf daayen-baayen slide hoga

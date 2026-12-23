@@ -421,7 +421,7 @@ function show(v,el,dir){const sameView=currentView===v;navSaveScroll();currentVi
  document.querySelectorAll("aside a").forEach(a=>a.classList.remove("active"));
  if(el)el.classList.add("active");
  document.getElementById("side").classList.remove("open");document.getElementById("backdrop").classList.remove("show");
- window.scrollTo(0,0);const sec=document.getElementById("view-"+v);sec.style.animation="none";void sec.offsetWidth;if(suppressNextSlide){suppressNextSlide=false}else{sec.classList.add("no-card-anim");sec.style.animation=(dir==="back"||v==="home"?"slideBack":"slideIn")+" .32s cubic-bezier(.2,.8,.25,1) both";setTimeout(()=>sec.classList.remove("no-card-anim"),380)}
+ window.scrollTo(0,0);const sec=document.getElementById("view-"+v);sec.style.animation="none";void sec.offsetWidth;if(suppressNextSlide){suppressNextSlide=false}else{sec.classList.add("no-card-anim");sec.style.animation=(dir==="back"||v==="home"?"slideBack":"slideIn")+" .32s cubic-bezier(.2,.8,.25,1) both";setTimeout(()=>{sec.querySelectorAll(".card").forEach(c=>{c.style.animation="none"});sec.classList.remove("no-card-anim")},380)}
  if(sameView)navReplace();else navPush();
 }
 
@@ -451,7 +451,7 @@ function navApply(s){
   document.getElementById("search").value=s.search||"";
   updateMediumUI();
   const closingViewer=!!(currentViewer&&!(s.viewer&&s.viewer.file));
-  if(closingViewer){suppressNextSlide=true;const _sec=document.getElementById("view-"+s.view);if(_sec){_sec.classList.add("no-card-anim");setTimeout(()=>_sec.classList.remove("no-card-anim"),700)}}
+  if(closingViewer){suppressNextSlide=true;const _sec=document.getElementById("view-"+s.view);if(_sec){_sec.classList.add("no-card-anim");setTimeout(()=>{_sec.querySelectorAll(".card").forEach(c=>{c.style.animation="none"});_sec.classList.remove("no-card-anim")},700)}}
   show(s.view,null,dir);
   render();
   if(closingViewer)stopBackgroundCardAnim();
@@ -602,7 +602,7 @@ function render(){
  document.getElementById("sideSubjects").innerHTML=curSubjects().map(s=>`<a onclick="setFilter('${s}')">${s}</a>`).join("");
  
 }
-function setFilter(s){searchFilter=null;const _si=document.getElementById("search");if(_si)_si.value="";const _sr=document.getElementById("searchRow");if(_sr)_sr.classList.remove("open");searchMode(false);document.getElementById("side").classList.remove("open");document.getElementById("backdrop").classList.remove("show");if(currentView!=="home")show("home");filter=s;render();navReplace();const g=document.getElementById("pdfGrid");g.style.animation="none";void g.offsetWidth;g.style.animation="fadeUp .4s ease both"}
+function setFilter(s){searchFilter=null;const _si=document.getElementById("search");if(_si)_si.value="";const _sr=document.getElementById("searchRow");if(_sr)_sr.classList.remove("open");searchMode(false);document.getElementById("side").classList.remove("open");document.getElementById("backdrop").classList.remove("show");const _wasHome=currentView==="home";if(!_wasHome)show("home");filter=s;render();navReplace();if(_wasHome){const g=document.getElementById("pdfGrid");g.style.animation="none";void g.offsetWidth;g.style.animation="fadeUp .4s ease both"}}
 let pendingFiles={},pendingCount=0;
 
 // Upload naam chhota/saaf: filename se turant, phir AI PDF padh kar
@@ -1042,7 +1042,7 @@ loadAdminRows();
 // In the app a small update shows a centre popup with the list and only a
 // Refresh button (no Cancel/Later); tapping it refreshes the whole app.
 // The big native APK update popup (Update/Later) stays separate in the app.
-const SITE_VERSION="2026-12-23-pdf-close-no-bg-anim-1";
+const SITE_VERSION="2026-12-23-slide-no-card-rise-1";
 let siteUpdatePending=null,siteUpdateChecking=false,siteUpdateShownFor="";
 function siteUpdateBusy(){return !!currentViewer||(typeof pendingFiles!=="undefined"&&Object.keys(pendingFiles).length>0)}
 function refreshSiteNow(target){
