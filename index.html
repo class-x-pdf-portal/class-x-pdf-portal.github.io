@@ -212,7 +212,7 @@ html.cx-app-like input,html.cx-app-like textarea,html.cx-app-like select,html.cx
 <section id="view-essay" style="display:none"><h2>Essay</h2><p class="sub">Essay PDFs</p><div id="essaySubjects" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px"></div><div class="grid" id="essayGrid"><div class="pdf-loading" role="status" aria-live="polite"><span class="spinner"></span><span>Loading PDFs...</span></div></div><button id="dlAll-essayGrid" onclick="downloadAll('essayGrid',this)" style="display:none;width:100%;margin:16px 0;padding:16px;border:none;border-radius:18px;background:#000;color:#fff;font-size:16px;font-weight:700;cursor:pointer">Download all PDFs shown on this screen</button></section>
 <section id="view-mcq" style="display:none"><h2>MCQ</h2><p class="sub">MCQ practice PDFs</p><div id="mcqSubjects" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px"></div><div class="grid" id="mcqGrid"><div class="pdf-loading" role="status" aria-live="polite"><span class="spinner"></span><span>Loading PDFs...</span></div></div><button id="dlAll-mcqGrid" onclick="downloadAll('mcqGrid',this)" style="display:none;width:100%;margin:16px 0;padding:16px;border:none;border-radius:18px;background:#000;color:#fff;font-size:16px;font-weight:700;cursor:pointer">Download all PDFs shown on this screen</button></section>
 <section id="view-upload" style="display:none">
-<h2>Upload PDF</h2><p class="sub">Choose a PDF and AI will automatically detect the subject.</p>
+<h2>Upload PDF</h2><p class="sub">Choose a PDF and AI will automatically detect the subject. The CLASS X PORTAL watermark will be added at the bottom of the last page automatically, and any promotion will be removed. The PDF style will stay the same.</p>
 <div class="drop" onclick="document.getElementById('file').click()">Click here to choose PDFs<input type="file" id="file" accept="application/pdf" multiple hidden onchange="detect(this)"></div>
 <div id="detectResult"></div>
 <h3 style="margin:26px 0 14px">Uploaded PDFs</h3>
@@ -276,6 +276,7 @@ html.cx-app-like input,html.cx-app-like textarea,html.cx-app-like select,html.cx
 </div>
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
 <div id="picker" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:110;align-items:center;justify-content:center;padding:20px" onclick="if(event.target===this)closePicker()">
 <div style="background:#fff;border-radius:16px;padding:20px;width:100%;max-width:420px;max-height:80vh;overflow:auto">
 <h3 id="pickerTitle" style="margin:0 0 14px">Choose</h3>
@@ -831,6 +832,94 @@ function finalUploadName(f,id,typ,med,subj){
  if(med==="English Medium"&&subj!=="Programme"&&!/english/i.test(n))n=n.replace(/\.pdf$/i,"_English_Medium.pdf");
  return n;
 }
+
+// Upload par apna watermark + promotion saaf (Bhai rule 2026-12-23):
+// PDF ka style andar jaisa hai waisa hi rahega, sirf dusre ka
+// promotion/credit safed se saaf hoga aur last page ke bilkul neeche
+// CLASS X PORTAL watermark lagega. App aur website dono mein yahi
+// code chalta hai kyunki app website ko hi kholta hai.
+function cxPromoLine(text,pageNo,yRatio){
+ const t=" "+String(text||"").toLowerCase().replace(/\s+/g," ")+" ";
+ if(t.includes("downloaded from class x portal"))return false;
+ const strong=/subscribe|follow us|follow me|join (our|the|my) (whatsapp|telegram|group|channel)|whatsapp|telegram|instagram|facebook|youtube|t\.me\/|wa\.me\/|chat\.whatsapp|instagram\.com|youtube\.com|facebook\.com|prepared by|compiled by|powered by|made by|notes by|credit\s*[:\-]|contact us|call us|admission open|save\s*[•·|]\s*share|share\s*[•·|]\s*follow/;
+ if(strong.test(t))return true;
+ const margin=yRatio>0.90||yRatio<0.10;
+ if(margin&&(/www\.|https?:\/\/|\b[a-z0-9-]+\.(com|in|net|org)\b|[\w.+-]+@[\w-]+\.[\w.]+|@[a-z0-9_.]{3,}|\b[6-9]\d{4}[\s-]?\d{5}\b|downloaded from|all rights reserved/.test(t)))return true;
+ if(pageNo===1&&yRatio>0.76&&(/\b(high school|school|academy|institute|coaching|tuition|pathsala|vidyalaya|college|teacher)\b/.test(t)||t.includes('প্রস্তুতক')||t.includes('প্ৰস্তুতক')))return true;
+ if(margin&&/\b(academy|institute|coaching|pathsala)\b/.test(t))return true;
+ return false;
+}
+async function cxProcessPdfForUpload(f){
+ if(!window.PDFLib||!window.pdfjsLib)throw new Error("pdf tools not loaded");
+ const bytes=new Uint8Array(await f.arrayBuffer());
+ pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+ const scan=await pdfjsLib.getDocument({data:bytes.slice()}).promise;
+ const covers=[];let lastText="";
+ for(let n=1;n<=scan.numPages;n++){
+  const pg=await scan.getPage(n),vp=pg.getViewport({scale:1}),tc=await pg.getTextContent();
+  const lines={};
+  for(const it of tc.items){
+   if(!it.str||!it.str.trim())continue;
+   const x=it.transform[4],y=it.transform[5],h=Math.abs(it.transform[3])||it.height||10;
+   const key=Math.round(y/4)*4;
+   if(!lines[key])lines[key]={items:[],x0:x,x1:x+(it.width||0),y0:y-2,y1:y+h+2,text:""};
+   const L=lines[key];L.items.push(it);L.x0=Math.min(L.x0,x);L.x1=Math.max(L.x1,x+(it.width||0));
+   L.y0=Math.min(L.y0,y-2);L.y1=Math.max(L.y1,y+h+2);L.text+=(L.text?" ":"")+it.str;
+  }
+  if(n===scan.numPages)lastText=Object.values(lines).map(l=>l.text).join(" ").toLowerCase();
+  for(const L of Object.values(lines)){
+   const yRatio=L.y1/vp.height;
+   const lastPageNum=n===scan.numPages&&yRatio<0.10&&(/page\s*\d+\s*(of|\/)\s*\d+/i.test(L.text)||/পৃষ্ঠা[^\n]*\//.test(L.text)||(/^[-–—]?\s*\d{1,3}\s*[-–—]?$/.test(L.text.trim())&&L.x0>vp.width*0.35&&L.x1<vp.width*0.65));
+   if(lastPageNum)covers.push({page:n-1,x:0,y:Math.max(0,L.y0-4),w:vp.width,h:(L.y1-L.y0)+8});
+   else if(cxPromoLine(L.text,n,yRatio))covers.push({page:n-1,x:Math.max(0,L.x0-3),y:Math.max(0,L.y0-2),w:Math.min(vp.width,L.x1+3)-Math.max(0,L.x0-3),h:(L.y1-L.y0)+4});
+  }
+ }
+ const doc=await PDFLib.PDFDocument.load(bytes,{ignoreEncryption:true});
+ const pages=doc.getPages();if(!pages.length)throw new Error("empty pdf");
+ const white=PDFLib.rgb(1,1,1),black=PDFLib.rgb(0,0,0);
+ for(const c of covers){
+  const pg=pages[c.page];if(!pg)continue;
+  pg.drawRectangle({x:c.x,y:c.y,width:c.w,height:c.h,color:white});
+ }
+ // Promotion wale link bhi hatao, study wale link rehne do.
+ try{
+  const {PDFName,PDFArray,PDFDict,PDFString,PDFHexString}=PDFLib;
+  for(const pg of pages){
+   const annots=pg.node.lookup(PDFName.of("Annots"));
+   if(!(annots instanceof PDFArray))continue;
+   for(let i=annots.size()-1;i>=0;i--){
+    try{
+     const a=doc.context.lookup(annots.get(i));
+     if(!(a instanceof PDFDict))continue;
+     const act=a.lookup(PDFName.of("A"));
+     if(!(act instanceof PDFDict))continue;
+     const uri=act.lookup(PDFName.of("URI"));
+     const u=(uri instanceof PDFString||uri instanceof PDFHexString)?uri.decodeText():"";
+     if(/whatsapp|telegram|instagram|youtube|facebook|t\.me|wa\.me/i.test(u))annots.remove(i);
+    }catch(e){}
+   }
+  }
+ }catch(e){}
+ if(!lastText.includes("downloaded from class x portal")){
+  const pg=pages[pages.length-1],size=pg.getSize(),W=size.width,H=size.height,extra=70;
+  if(typeof pg.translateContent==="function")pg.translateContent(0,extra);
+  pg.setSize(W,H+extra);
+  pg.drawRectangle({x:0,y:-extra,width:W,height:extra,color:white});
+  pg.drawLine({start:{x:0,y:-12},end:{x:W,y:-12},thickness:1.5,color:black});
+  const bold=await doc.embedFont(PDFLib.StandardFonts.HelveticaBold);
+  const reg=await doc.embedFont(PDFLib.StandardFonts.Helvetica);
+  const t="Downloaded from CLASS X PORTAL",tw=bold.widthOfTextAtSize(t,12);
+  pg.drawText(t,{x:(W-tw)/2,y:-32,size:12,font:bold,color:black});
+  const link="class-x-pdf-portal.github.io",lw=reg.widthOfTextAtSize(link,11);
+  const cx=(W-lw-20)/2,cy=-50;
+  pg.drawCircle({x:cx,y:cy,size:6,borderColor:black,borderWidth:1});
+  pg.drawLine({start:{x:cx-6,y:cy},end:{x:cx+6,y:cy},thickness:0.8,color:black});
+  pg.drawEllipse({x:cx,y:cy,xScale:3,yScale:6,borderColor:black,borderWidth:0.8});
+  pg.drawText(link,{x:cx+12,y:cy-4,size:11,font:reg,color:black});
+ }
+ const out=await doc.save({useObjectStreams:false});
+ return new Blob([out],{type:"application/pdf"});
+}
 function startUpload(id){
  const f=pendingFiles[id];if(!f||f.__uploading)return;
  const subj=document.getElementById("subj-"+id).value,typ=document.getElementById("type-"+id).value;
@@ -838,8 +927,11 @@ function startUpload(id){
  const upName=finalUploadName(f,id,typ,med,subj);
  if(checkDuplicate(id))return;
  f.__uploading=true;
- const ub=document.getElementById("upBtn-"+id);ub.disabled=true;ub.textContent="Uploading...";
+ const ub=document.getElementById("upBtn-"+id);ub.disabled=true;ub.textContent="Preparing PDF...";
+ const pct0=document.getElementById("pct-"+id);if(pct0)pct0.textContent="Adding watermark and removing promotion...";
  const fail=()=>{f.__uploading=false;ub.disabled=false;ub.textContent="Upload failed, try again"};
+ cxProcessPdfForUpload(f).then(blob=>{
+ ub.textContent="Uploading...";
  const path=Date.now()+"-"+f.name.replace(/[^a-zA-Z0-9._-]/g,"_");
  const xhr=new XMLHttpRequest();
  xhr.open("POST",SB_URL+"/storage/v1/object/pdfs/"+encodeURIComponent(path));
@@ -850,7 +942,7 @@ function startUpload(id){
   if(bar)bar.style.width=p+"%";if(pct)pct.textContent=p>=100?"Publishing...":"Uploading "+p+"%"}};
  xhr.onload=async()=>{
   if(xhr.status>=200&&xhr.status<300){
-   const item=applyProgramme({name:upName,subject:subj,type:typ==="PYQ"?"pyq":"notes",size:(f.size/1048576).toFixed(2)+" MB",file:SB_URL+"/storage/v1/object/public/pdfs/"+encodeURIComponent(path)});
+   const item=applyProgramme({name:upName,subject:subj,type:typ==="PYQ"?"pyq":"notes",size:(blob.size/1048576).toFixed(2)+" MB",file:SB_URL+"/storage/v1/object/public/pdfs/"+encodeURIComponent(path)});
    const insertRes=await fetch(SB_URL+"/rest/v1/pdfs",{method:"POST",headers:{apikey:SB_KEY,Authorization:"Bearer "+SB_KEY,"Content-Type":"application/json"},
     body:JSON.stringify({name:item.name,subject:item.subject,type:item.type,size:item.size,file_url:item.file})}).catch(()=>null);
    if(!insertRes||!insertRes.ok){fail();const pct=document.getElementById("pct-"+id);if(pct)pct.textContent="PDF save nahi hua. Dobara Upload dabao.";return}
@@ -863,7 +955,8 @@ function startUpload(id){
   }else fail();
  };
  xhr.onerror=fail;
- xhr.send(f);
+ xhr.send(blob);
+ }).catch(()=>{fail();const pct=document.getElementById("pct-"+id);if(pct)pct.textContent="PDF could not be prepared for watermark. Please try again."});
 }
 
 // App download / first-open counting. Private only: numbers go to the
@@ -1059,7 +1152,7 @@ loadAdminRows();
 // In the app a small update shows a centre popup with the list and only a
 // Refresh button (no Cancel/Later); tapping it refreshes the whole app.
 // The big native APK update popup (Update/Later) stays separate in the app.
-const SITE_VERSION="2026-12-23-pyq-slide-no-rise-1";
+const SITE_VERSION="2026-12-23-upload-watermark-1";
 let siteUpdatePending=null,siteUpdateChecking=false,siteUpdateShownFor="";
 function siteUpdateBusy(){return !!currentViewer||(typeof pendingFiles!=="undefined"&&Object.keys(pendingFiles).length>0)}
 function refreshSiteNow(target){
