@@ -537,9 +537,12 @@ function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",
 // jayega — ek hi aadmi 100 ya 1000 baar khole to bhi har baar
 // gina jayega, koi rok/dedupe nahi. Views button par upar chhoti
 // aankh aur neeche count dikhega, us par tap karne se kuch nahi
-// khulega. Har PDF ka count 100 ke upar ek random number se shuru
-// hoga (jaise 110, 115, 152, 180 — 10/15/20 wale round number nahi,
-// kuch bhi ho sakta hai), phir har click par wahi number 1-1 karke
+// khulega. Har PDF ka count 100 se 500 ke beech ek random number
+// se shuru hoga (jaise 152, 287, 431, 486 — 10/15/20 wale round
+// number nahi, kuch bhi ho sakta hai; 100 se neeche nahi aur 500 ke
+// upar nahi), sirf home ke sabse upar wale 3 PDF (Maths Pre Final,
+// HSLC Programme, 2nd Unit Test Programme) 1K ke paar se shuru
+// honge. Phir har click par wahi number 1-1 karke
 // badhega (1.2K, 12K, 1.2M style mein). Random number PDF ke naam se
 // banta hai, isliye har phone/website/app/shortcut par usi PDF ka
 // number hamesha ek hi rahega, refresh par badlega/girega nahi.
@@ -550,7 +553,7 @@ function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",
 let pdfViewCounts={};
 try{pdfViewCounts=JSON.parse(localStorage.getItem("cxPdfViewCounts")||"{}")||{}}catch(e){pdfViewCounts={}}
 function pdfViewKey(name){return String(name||"").replace(/-v\d+(\.pdf)$/i,"$1").replace(/\.pdf$/i,"").replace(/[_-]+/g," ").replace(/\s+/g," ").trim().toLowerCase()}
-function viewBase(key){let h=2166136261;const t=String(key||"");for(let i=0;i<t.length;i++){h^=t.charCodeAt(i);h=Math.imul(h,16777619)}return 101+((h>>>0)%99)}
+function viewBase(key){const t=String(key||"");if(/maths pre final exam 2026 pyq/.test(t))return 1328;if(/hslc examination 2027 programme/.test(t))return 1186;if(/2nd unit test programme/.test(t))return 1083;let h=2166136261;for(let i=0;i<t.length;i++){h^=t.charCodeAt(i);h=Math.imul(h,16777619)}let h2=h^(h>>>16);h2=Math.imul(h2,2246822519);h2^=h2>>>13;return 101+((h>>>0)%99)+((h2>>>0)%293)}
 function fmtViewCount(n,key){n=Math.max(0,+n||0)+viewBase(key);if(n<1000)return String(n);const u=n<1000000?["K",1000]:["M",1000000];const v=n/u[1];let t=v<10?v.toFixed(1):String(Math.round(v));if(t.endsWith(".0"))t=t.slice(0,-2);return t+u[0]}
 function paintViewCounts(){document.querySelectorAll("[data-view-count]").forEach(el=>{const k=el.getAttribute("data-view-count");el.textContent=fmtViewCount(pdfViewCounts[k]||0,k)})}
 let lastViewCountAt={};
@@ -1250,7 +1253,7 @@ loadAdminRows();
 // In the app a small update shows a centre popup with the list and only a
 // Refresh button (no Cancel/Later); tapping it refreshes the whole app.
 // The big native APK update popup (Update/Later) stays separate in the app.
-const SITE_VERSION="2026-12-23-views-random-100plus-1";
+const SITE_VERSION="2026-12-23-views-random-100-500-1";
 let siteUpdatePending=null,siteUpdateChecking=false,siteUpdateShownFor="";
 function siteUpdateBusy(){return !!currentViewer||(typeof pendingFiles!=="undefined"&&Object.keys(pendingFiles).length>0)}
 function refreshSiteNow(target){
