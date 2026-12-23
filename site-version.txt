@@ -1,2 +1,3 @@
-2026-12-23-admin-type-separate-1
-• Admin panel mein Notes, QA, MCQ, Essay aur PYQ alag-alag ho gaye hain
+2026-12-23-qa-box-1
+• PYQ, Essay, MCQ ke paas QA box aa gaya hai, chaaron same size aur shape mein hain
+• QA box ke andar saare Probable Question Answer PDF subject ke hisaab se milenge
