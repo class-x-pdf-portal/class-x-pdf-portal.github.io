@@ -71,7 +71,7 @@ h2{font-size:22px;margin-bottom:5px}.sub{color:#555;margin-bottom:14px;font-size
 </style>
 
 <style>
-@keyframes slideIn{from{opacity:0;transform:translateX(40px)}to{opacity:1;transform:none}}@keyframes slideBack{from{opacity:0;transform:translateX(-40px)}to{opacity:1;transform:none}}#backBtn{transition:all 1s ease}#search{transition:all 1s ease}@keyframes spin{to{transform:rotate(360deg)}}.pdf-loading{grid-column:1/-1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:44px 16px;color:#555;font-size:14px;text-align:center}.pdf-loading .spinner{width:38px;height:38px;border:4px solid #ddd;border-top-color:#000;border-radius:50%;animation:spin .8s linear infinite}@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes slideIn{from{opacity:0;transform:translateX(56px)}to{opacity:1;transform:none}}@keyframes slideBack{from{opacity:0;transform:translateX(-56px)}to{opacity:1;transform:none}}#backBtn{transition:transform .12s ease,filter .12s ease,opacity .12s ease}#search{transition:transform .12s ease,filter .12s ease,opacity .12s ease}@keyframes spin{to{transform:rotate(360deg)}}.pdf-loading{grid-column:1/-1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:44px 16px;color:#555;font-size:14px;text-align:center}.pdf-loading .spinner{width:38px;height:38px;border:4px solid #ddd;border-top-color:#000;border-radius:50%;animation:spin .8s linear infinite}@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 @keyframes popIn{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:scale(1)}}
 @keyframes riseUp{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
 @keyframes viewerPop{from{opacity:0;transform:scale(.85) translateY(30px)}to{opacity:1;transform:scale(1) translateY(0)}}
@@ -422,7 +422,7 @@ function show(v,el,dir){const sameView=currentView===v;navSaveScroll();currentVi
  document.querySelectorAll("aside a").forEach(a=>a.classList.remove("active"));
  if(el)el.classList.add("active");
  document.getElementById("side").classList.remove("open");document.getElementById("backdrop").classList.remove("show");
- window.scrollTo(0,0);const sec=document.getElementById("view-"+v);sec.style.animation="none";void sec.offsetWidth;if(suppressNextSlide){suppressNextSlide=false}else{sec.style.animation=(dir==="back"||v==="home"?"slideBack":"slideIn")+" .45s ease both"}
+ window.scrollTo(0,0);const sec=document.getElementById("view-"+v);sec.style.animation="none";void sec.offsetWidth;if(suppressNextSlide){suppressNextSlide=false}else{sec.classList.add("no-card-anim");sec.style.animation=(dir==="back"||v==="home"?"slideBack":"slideIn")+" .32s cubic-bezier(.2,.8,.25,1) both";setTimeout(()=>sec.classList.remove("no-card-anim"),380)}
  if(sameView)navReplace();else navPush();
 }
 
@@ -439,7 +439,7 @@ function navPush(){if(window.AndroidBridge||window.__cxNavApplying||!navReady)re
 // Page badlav (show doosra view) aur PDF viewer/picker hi push karte hain,
 // taaki back step-by-step rahe: viewer -> section -> home.
 function navReplace(){if(window.AndroidBridge||window.__cxNavApplying||!navReady)return false;try{const cur=history.state&&history.state.cxState;const next=navSnapshot(cur?(cur.seq||0):0);history.replaceState({cxState:next},"",location.pathname);lastNavSeq=next.seq;return true}catch(e){return false}}
-function siteBack(){if(window.AndroidBridge){show("home");return}const cur=history.state&&history.state.cxState;if(cur&&(cur.seq||0)>0)history.back();else show("home")}
+function siteBack(){if(window.AndroidBridge){show("home",null,"back");return}const cur=history.state&&history.state.cxState;if(cur&&(cur.seq||0)>0)history.back();else show("home")}
 function navApply(s){
  const views=["home","all","pyq","essay","mcq","upload","ai","terms","privacy","disclaimer","copyright","contact","about","cookie","admin"];
  if(!s||!views.includes(s.view))s={seq:0,view:"home",engMode:false,filter:"All",typeSubject:{pyq:"All",essay:"All",mcq:"All"},search:"",viewer:null,picker:null,scrollY:0};
@@ -1042,7 +1042,7 @@ loadAdminRows();
 // In the app a small update shows a centre popup with the list and only a
 // Refresh button (no Cancel/Later); tapping it refreshes the whole app.
 // The big native APK update popup (Update/Later) stays separate in the app.
-const SITE_VERSION="2026-12-23-pdf-close-one-rise-1";
+const SITE_VERSION="2026-12-23-back-slide-speed-1";
 let siteUpdatePending=null,siteUpdateChecking=false,siteUpdateShownFor="";
 function siteUpdateBusy(){return !!currentViewer||(typeof pendingFiles!=="undefined"&&Object.keys(pendingFiles).length>0)}
 function refreshSiteNow(target){

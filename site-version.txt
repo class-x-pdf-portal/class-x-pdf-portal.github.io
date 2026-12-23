@@ -1,2 +1,3 @@
-2026-12-23-pdf-close-one-rise-1
-• PDF close karne par card sirf ek baar neeche se upar aayenge, do jhatke nahi lagenge
+2026-12-23-back-slide-speed-1
+• Back button ab turant kaam karega, 1 second atka nahi rahega
+• Page khulne par daayen se baayen aur back par baayen se daayen slide animation aayega
