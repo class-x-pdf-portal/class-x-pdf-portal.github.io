@@ -1,4 +1,3 @@
-2026-12-23-app-menu-order-1
-• App menu mein Notification, Check for Update aur Share ab Information se upar hain
-• Download App se naya CX Portal v4.1 milega
-• App ke andar Update popup aayega, Update dabane par naya version install hoga
+2026-12-23-website-refresh-web-1
+• Website ke neeche Refresh Web aur Download All button app jaise ek line mein hain
+• App aur shortcut mein Refresh App pehle jaisa hi hai
