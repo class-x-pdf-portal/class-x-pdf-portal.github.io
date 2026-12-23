@@ -1,2 +1,5 @@
-2026-12-23-title-diamond-centre-1
+2026-12-23-views-style-final-1
+• PDF card par views mein upar chhoti aankh aur neeche count dikhega
+• Views button par tap karne se kuch nahi khulega, card par kahin aur tap karne se PDF khulega
+• Website, shortcut aur app teeno se views count honge
 • Title ke neeche line ka diamond bilkul line ke beech centre mein kar diya
