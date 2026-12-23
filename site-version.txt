@@ -1,4 +1,3 @@
-2026-12-23-app-medium-menu-1
-• Android app mein three-line menu ab Open English Medium button ke left hisse mein hai
-• Menu ke andar pehle wali saari cheezein waisi hi hain
-• Upar wali row mein ab Share App sahi fit hoga
+2026-12-23-app-top-row-1
+• Android app ke upar wali row mein ab Join PDF Group, Search, Upload, Profile aur Share App paanchon dikhenge
+• Three-line menu medium button ke left mein hi rahega

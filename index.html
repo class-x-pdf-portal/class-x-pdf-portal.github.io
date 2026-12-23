@@ -1195,7 +1195,7 @@ loadAdminRows();
 // In the app a small update shows a centre popup with the list and only a
 // Refresh button (no Cancel/Later); tapping it refreshes the whole app.
 // The big native APK update popup (Update/Later) stays separate in the app.
-const SITE_VERSION="2026-12-23-app-medium-menu-1";
+const SITE_VERSION="2026-12-23-app-top-row-1";
 let siteUpdatePending=null,siteUpdateChecking=false,siteUpdateShownFor="";
 function siteUpdateBusy(){return !!currentViewer||(typeof pendingFiles!=="undefined"&&Object.keys(pendingFiles).length>0)}
 function refreshSiteNow(target){
@@ -1265,8 +1265,18 @@ render();
   var sb=document.getElementById("appShareBtn");
   if(!sb){sb=document.createElement("button");sb.id="appShareBtn";sb.type="button";sb.className="btn top-side";sb.setAttribute("aria-label","Share App");sb.title="Share App";sb.innerHTML='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg><span>Share App</span>';sb.onclick=function(e){e.preventDefault();if(window.AndroidBridge&&AndroidBridge.shareApp)AndroidBridge.shareApp()};}
   else if(sb.className!=="btn top-side"){sb.className="btn top-side";sb.removeAttribute("style");}
+  /* Share App button ko top row mein jodna zaroori hai: pehle yeh banta
+     tha lekin page mein judta nahi tha, isliye app mein dikhta hi nahi
+     tha aur Join PDF Group poori jagah le leta tha. */
+  if(sb.parentNode!==top)top.appendChild(sb);
   var home=document.getElementById("backBtn").style.display==="none";
+  /* Home par paanchon pakke: Join PDF Group | Search | Upload | Profile
+     | Share App. Doosre page par back | Search | Upload | Profile. */
+  var jb=document.getElementById("joinGroupBtn");if(jb)jb.style.display=home?"flex":"none";
+  ["searchBtn","topBtn","adminBtn"].forEach(function(id){var el=document.getElementById(id);if(el){el.removeAttribute("style");el.style.display="flex"}});
   sb.style.display=home?"flex":"none";
+  var sw=document.getElementById("shareWebsiteBtn");if(sw)sw.style.display="none";
+  var da=document.getElementById("downloadAppBtn");if(da)da.style.display="none";
   var order=["backBtn","joinGroupBtn","searchBtn","topBtn","adminBtn","appShareBtn","shareWebsiteBtn","downloadAppBtn"].map(function(id){return document.getElementById(id)}).filter(Boolean);
   var current=[].slice.call(top.children);
   var same=order.length===current.length&&order.every(function(el,i){return el===current[i]});
