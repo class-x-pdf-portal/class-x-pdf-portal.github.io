@@ -1,2 +1,4 @@
-2026-12-23-first-open-no-anim-1
-• Pehli baar website/app/shortcut khulne par PDF card upar-neeche animation nahi karega, glitch band
+2026-12-23-all-glitch-fix-1
+• Pehli baar khulne par PDF card baar-baar upar-neeche nahi hoga
+• Page slide ke baad aur PDF band karne par peeche koi extra animation nahi hoga
+• Same page dobara khulne par slide aur scroll glitch band
