@@ -1,2 +1,2 @@
-2026-12-23-cx-portal-name-1
-• App aur shortcut ka naam CX Portal ho gaya hai
+2026-12-23-admin-type-separate-1
+• Admin panel mein Notes, QA, MCQ, Essay aur PYQ alag-alag ho gaye hain
