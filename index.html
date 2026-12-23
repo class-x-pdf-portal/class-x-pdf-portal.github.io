@@ -412,6 +412,9 @@ document.addEventListener("keydown",()=>{if(pdfsLoaded)endFirstOpen()},true);
 function isEng(p){return /english|eng[_ ]?medium/i.test(p.name)}
 function isAdvanced(p){return /advanced/i.test(p.name)||p.subject==="Eng Advanced Math"}
 function isProgramme(p){return /programme|routine|time[ _-]?table/i.test((p.name||"")+" "+(p.file||""))}
+// Bhai ne photo wala Maths Pre Final paper home par sabse pehle manga hai:
+// yeh PYQ tab mein bhi rahega aur home Latest PDFs mein pehla card hoga.
+function isHomeFirst(p){return /maths[ _-]?pre[ _-]?final[ _-]?exam[ _-]?2026[ _-]?pyq/i.test((p.name||"")+" "+(p.file||""))}
 function applyProgramme(p){if(isProgramme(p)){p.subject="Programme";p.type="notes";if(/hslc|examination|board/i.test((p.name||"")+" "+(p.file||""))&&!/unit test|bongaigaon/i.test((p.name||"")+" "+(p.file||""))){const y=((p.name||"")+" "+(p.file||"")).match(/20\d\d/);p.name="HSLC Examination "+(y?y[0]:"2027")+" Programme.pdf"}}return p}
 function mediumPdfs(){return pdfs.filter(p=>isProgramme(p)||p.subject==="English"||(engMode?isEng(p):!isEng(p)))}
 let mediumBusy=false,mediumToken=0,mediumPdfLoading=false;
@@ -578,7 +581,7 @@ function isPdfType(p,t){
  return pdfType(p)===t;
 }
 
-function serialSort(list){const key=p=>{const n=p.name.replace(/_/g," ");const multi=isProgramme(p)?-1:/all chapters|ch \d+ to \d+|ch \d+ \d+|lesson \d+ to|unit test|important qa|special|ebook|programme|syllabus/i.test(n);const m=n.match(/ch(?:apter)?\s*(\d+)/i)||n.match(/lesson\s*(\d+)/i);const ch=m?parseInt(m[1]):999;const subj=curSubjects().indexOf(isAdvanced(p)?"Eng Advanced Math":p.subject);return [multi===true?1:multi,subj<0?99:subj,ch,n]};return [...list].sort((a,b)=>{const ka=key(a),kb=key(b);for(let i=0;i<3;i++)if(ka[i]!==kb[i])return ka[i]-kb[i];return ka[3].localeCompare(kb[3])})}
+function serialSort(list){const key=p=>{const n=p.name.replace(/_/g," ");const multi=isHomeFirst(p)?-2:isProgramme(p)?-1:/all chapters|ch \d+ to \d+|ch \d+ \d+|lesson \d+ to|unit test|important qa|special|ebook|programme|syllabus/i.test(n);const m=n.match(/ch(?:apter)?\s*(\d+)/i)||n.match(/lesson\s*(\d+)/i);const ch=m?parseInt(m[1]):999;const subj=curSubjects().indexOf(isAdvanced(p)?"Eng Advanced Math":p.subject);return [multi===true?1:multi,subj<0?99:subj,ch,n]};return [...list].sort((a,b)=>{const ka=key(a),kb=key(b);for(let i=0;i<3;i++)if(ka[i]!==kb[i])return ka[i]-kb[i];return ka[3].localeCompare(kb[3])})}
 
 let currentLists={};
 function dlFileName(name){let n=String(name||"file.pdf").replace(/[\\/:*?"<>|]/g,"_");if(!/\.pdf$/i.test(n))n+=".pdf";return n}
@@ -639,7 +642,7 @@ function render(){
  else if(!q&&searchFilter){if(filter===searchFilter)filter="All";searchFilter=null}
  const words=q.split(/\s+/).filter(Boolean);
  const mp=mediumPdfs();
- const list=mp.filter(p=>q||!(isPdfType(p,"pyq")||isPdfType(p,"essay")||isPdfType(p,"mcq"))).filter(p=>q?words.every(w=>(p.name+" "+p.subject).toLowerCase().includes(w)):(isProgramme(p)?filter==="All":(filter==="All"||(filter==="Eng Advanced Math"?isAdvanced(p):p.subject===filter&&!isAdvanced(p)))));
+ const list=mp.filter(p=>q||isHomeFirst(p)||!(isPdfType(p,"pyq")||isPdfType(p,"essay")||isPdfType(p,"mcq"))).filter(p=>q?words.every(w=>(p.name+" "+p.subject).toLowerCase().includes(w)):(isProgramme(p)?filter==="All":(filter==="All"||(filter==="Eng Advanced Math"?isAdvanced(p):p.subject===filter&&!isAdvanced(p)))));
  if(mediumPdfLoading){setDl("pdfGrid",[]);setHTML("pdfGrid",PDF_LOADING_HTML)}else{setDl("pdfGrid",list);setHTML("pdfGrid",list.length?serialSort(list).map(card).join(""):pdfEmptyHTML(q?"<p style=\"font-size:13.5px;color:#555\">No results found.</p>":"<p style=\"font-size:13.5px;color:#555\">No PDFs yet. Upload to get started.</p>"))}
  const allList=mp.filter(p=>!isProgramme(p));setDl("allGrid",allList);setHTML("allGrid",allList.length?serialSort(allList).map(card).join(""):pdfEmptyHTML("<p>No PDFs yet.</p>"));
  const pyqAll=mp.filter(p=>!isProgramme(p)&&isPdfType(p,"pyq"));setHTML("pyqSubjects",typeChips("pyq",pyqAll));const pyq=byTypeSubject(pyqAll,"pyq");
@@ -1189,7 +1192,7 @@ loadAdminRows();
 // In the app a small update shows a centre popup with the list and only a
 // Refresh button (no Cancel/Later); tapping it refreshes the whole app.
 // The big native APK update popup (Update/Later) stays separate in the app.
-const SITE_VERSION="2026-12-23-maths-prefinal-pyq-1";
+const SITE_VERSION="2026-12-23-maths-prefinal-home-first-1";
 let siteUpdatePending=null,siteUpdateChecking=false,siteUpdateShownFor="";
 function siteUpdateBusy(){return !!currentViewer||(typeof pendingFiles!=="undefined"&&Object.keys(pendingFiles).length>0)}
 function refreshSiteNow(target){
