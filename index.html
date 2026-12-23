@@ -125,6 +125,9 @@ html,body{max-width:100%;overflow-x:hidden}
 .admin-row .rowbtns .btn{flex:1}
 .top.app-top{gap:4px}.top.app-top .top-side{white-space:normal!important;line-height:1.05;text-align:center}.top.app-top #joinGroupBtn,.top.app-top #appShareBtn{font-size:9.5px!important;padding:4px 2px!important;gap:3px!important}.top.app-top #joinGroupBtn svg,.top.app-top #appShareBtn svg{width:12px;height:12px}.top.app-top #appMenuBtn{flex:none;width:40px;min-width:40px;max-width:40px;height:40px;padding:0;border:0;border-radius:12px;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;cursor:pointer;box-sizing:border-box}.top.app-top #appMenuBtn span{display:block;width:20px;height:3px;background:#fff;border-radius:99px}
 @media(max-width:380px){.top.app-top #appMenuBtn{width:38px;min-width:38px;max-width:38px;height:38px}.top.app-top #joinGroupBtn,.top.app-top #appShareBtn{font-size:9px!important}}
+#mediumRow{position:relative;margin-bottom:12px}
+#mediumMenuBtn{position:absolute;left:0;top:0;bottom:0;width:64px;padding:0;border:0;background:transparent;display:none;flex-direction:column;align-items:center;justify-content:center;gap:5px;cursor:pointer;box-sizing:border-box;z-index:2}
+#mediumMenuBtn span{display:block;width:22px;height:3px;background:#fff;border-radius:99px}
 </style>
 <style>
 /* Subject card jitna rounded corner (14px) sab card/button shape par same */
@@ -132,7 +135,7 @@ html,body{max-width:100%;overflow-x:hidden}
 .top .top-icon,.top .top-side,.top input,#searchRow #search,#searchClose,#siteAnnouncement,
 [id^="dlAll-"],[id^="row-dlAll-"] button,#viewerExitFullscreen,#picker>div,#pickerOptions button,
 #detectResult input,#detectResult button,.admin-row input,.admin-row select,#view-admin input,
-#appMenuBtn,#pyqSubjects button,#essaySubjects button,#mcqSubjects button,#qaSubjects button{border-radius:14px!important}
+#appMenuBtn,#mediumMenuBtn,#pyqSubjects button,#essaySubjects button,#mcqSubjects button,#qaSubjects button{border-radius:14px!important}
 </style>
 <style>
 /* Har button tap par saaf dabne ka feel: chhota hoga + halka gehra dikhega.
@@ -192,7 +195,7 @@ html.cx-app-like input,html.cx-app-like textarea,html.cx-app-like select,html.cx
 <div id="searchRow"><input id="search" type="search" enterkeyhint="search" placeholder="Search PDFs..." oninput="render()" onfocus="searchMode(true)" onblur="setTimeout(()=>searchMode(false),200)" onkeydown="if(event.key==='Enter'){event.preventDefault();doSearch()}"><button class="btn" id="searchClose" aria-label="Close search" title="Close search" onclick="closeSearch()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
 <script>window.__cxShortcut=!!((window.matchMedia&&matchMedia("(display-mode: standalone)").matches)||window.navigator.standalone);window.isAppLike=function(){return !!window.AndroidBridge||window.__cxShortcut};if(window.isAppLike()){document.documentElement.classList.add("cx-app-like");var _cxEditable=function(t){return t&&t.closest&&t.closest("input,textarea,select,[contenteditable='true']")};document.addEventListener("contextmenu",function(e){if(!_cxEditable(e.target))e.preventDefault()},true);document.addEventListener("selectstart",function(e){if(!_cxEditable(e.target))e.preventDefault()},true)}async function shareAppLink(){var link="https://class-x-pdf-portal.github.io/download-app.html";if(navigator.share){try{await navigator.share({title:"CLASS X PORTAL App",text:"CLASS X PORTAL App download karo",url:link})}catch(e){}return}try{await navigator.clipboard.writeText(link);alert("App link copied")}catch(e){alert(link)}}if(window.isAppLike()){var _dab=document.getElementById("downloadAppBtn");if(_dab&&window.AndroidBridge)_dab.style.display="none";if(_dab&&window.__cxShortcut&&!window.AndroidBridge){_dab.removeAttribute("download");_dab.href="#";_dab.setAttribute("aria-label","Share App");_dab.title="Share App";_dab.innerHTML='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg><span>Share App</span>';_dab.onclick=function(e){e.preventDefault();shareAppLink()}}var _swb=document.getElementById("shareWebsiteBtn");if(_swb)_swb.style.display="none";var _jgb=document.getElementById("joinGroupBtn");if(_jgb)_jgb.style.display="flex"}</script>
 <section id="view-home">
-<button class="btn" id="mediumBtn" style="width:100%;padding:13px 2px;font-size:15px;margin-bottom:12px" onclick="toggleMedium()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" style="vertical-align:-4px;margin-right:8px"><path d="M12 6c-2-2-6-2-8-1v14c2-1 6-1 8 1 2-2 6-2 8-1V5c-2-1-6-1-8 1zM12 6v14"/></svg>Open English Medium &nbsp;&gt;</button>
+<div id="mediumRow"><button class="btn" id="mediumBtn" style="width:100%;padding:13px 2px;font-size:15px" onclick="toggleMedium()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" style="vertical-align:-4px;margin-right:8px"><path d="M12 6c-2-2-6-2-8-1v14c2-1 6-1 8 1 2-2 6-2 8-1V5c-2-1-6-1-8 1zM12 6v14"/></svg>Open English Medium &nbsp;&gt;</button><button id="mediumMenuBtn" type="button" aria-label="Menu" title="Menu" onclick="event.preventDefault();event.stopPropagation();if(window.AndroidBridge&&AndroidBridge.openMenu)AndroidBridge.openMenu()"><span></span><span></span><span></span></button></div>
 <div class="subjects" id="subjectCards"></div>
 <div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:8px;margin-bottom:12px">
 <button class="btn" style="padding:11px 2px;font-size:13.5px" onclick="show('pyq')">PYQ</button>
@@ -1192,7 +1195,7 @@ loadAdminRows();
 // In the app a small update shows a centre popup with the list and only a
 // Refresh button (no Cancel/Later); tapping it refreshes the whole app.
 // The big native APK update popup (Update/Later) stays separate in the app.
-const SITE_VERSION="2026-12-23-maths-prefinal-home-first-1";
+const SITE_VERSION="2026-12-23-app-medium-menu-1";
 let siteUpdatePending=null,siteUpdateChecking=false,siteUpdateShownFor="";
 function siteUpdateBusy(){return !!currentViewer||(typeof pendingFiles!=="undefined"&&Object.keys(pendingFiles).length>0)}
 function refreshSiteNow(target){
@@ -1245,24 +1248,26 @@ navInit();
 render();
 </script>
 <button id="topArrow" onclick="window.scrollTo({top:0,behavior:'smooth'})" style="display:none;position:fixed;right:16px;bottom:24px;width:54px;height:54px;border-radius:50%;background:#000;color:#fff;border:none;font-size:28px;font-weight:900;z-index:90;box-shadow:0 4px 14px rgba(0,0,0,.3)">&#8593;</button><script>window.addEventListener("scroll",()=>{const a=document.getElementById("topArrow"),d=window.scrollY>600?"block":"none";if(a.style.display!==d)a.style.display=d},{passive:true})</script><script>
-// App ka purana code menu ko search box ke pehle lagane ki koshish karta hai;
-// search box ab alag row mein hai, isliye woh fail ho jata tha aur menu ke
-// saath Share App bhi gayab ho jata tha. Website khud dono button bana kar
-// sahi jagah rakhti hai, taaki naya APK install na karna pade.
+// Android app mein three-line menu ab medium button (Open English/Assamese
+// Medium) ke left hisse mein hai, Bhai ke kehne par. Menu ke andar pehle
+// wali saari cheezein waisi hi hain (AndroidBridge.openMenu wahi purana
+// drawer kholta hai). Top row wala purana menu hata diya, taaki upar
+// Join PDF Group | Search | Upload | Profile | Share App sahi fit ho.
+// Website aur shortcut par yeh menu nahi dikhta, sirf Android app mein.
 (function(){
  function ensureAppButtons(){
   if(!window.AndroidBridge)return;
   var top=document.querySelector(".top");if(!top)return;
   top.classList.add("app-top");
-  var mb=document.getElementById("appMenuBtn");
-  if(!mb){mb=document.createElement("button");mb.id="appMenuBtn";mb.type="button";mb.setAttribute("aria-label","Menu");mb.title="Menu";mb.innerHTML="<span></span><span></span><span></span>";mb.onclick=function(e){e.preventDefault();if(window.AndroidBridge&&AndroidBridge.openMenu)AndroidBridge.openMenu()};}
+  var oldMb=document.getElementById("appMenuBtn");if(oldMb)oldMb.remove();
+  var mb=document.getElementById("mediumMenuBtn");
+  if(mb)mb.style.display="flex";
   var sb=document.getElementById("appShareBtn");
   if(!sb){sb=document.createElement("button");sb.id="appShareBtn";sb.type="button";sb.className="btn top-side";sb.setAttribute("aria-label","Share App");sb.title="Share App";sb.innerHTML='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg><span>Share App</span>';sb.onclick=function(e){e.preventDefault();if(window.AndroidBridge&&AndroidBridge.shareApp)AndroidBridge.shareApp()};}
   else if(sb.className!=="btn top-side"){sb.className="btn top-side";sb.removeAttribute("style");}
   var home=document.getElementById("backBtn").style.display==="none";
-  mb.style.display=home?"flex":"none";
   sb.style.display=home?"flex":"none";
-  var order=["backBtn","joinGroupBtn","appMenuBtn","searchBtn","topBtn","adminBtn","appShareBtn","shareWebsiteBtn","downloadAppBtn"].map(function(id){return document.getElementById(id)}).filter(Boolean);
+  var order=["backBtn","joinGroupBtn","searchBtn","topBtn","adminBtn","appShareBtn","shareWebsiteBtn","downloadAppBtn"].map(function(id){return document.getElementById(id)}).filter(Boolean);
   var current=[].slice.call(top.children);
   var same=order.length===current.length&&order.every(function(el,i){return el===current[i]});
   if(!same)order.forEach(function(el){top.appendChild(el)});

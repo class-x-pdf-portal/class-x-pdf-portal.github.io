@@ -1,3 +1,4 @@
-2026-12-23-maths-prefinal-home-first-1
-• Maths Pre Final Exam 2026 PYQ ab home page par sabse pehle dikhega
-• Yeh PDF PYQ tab mein bhi rahega
+2026-12-23-app-medium-menu-1
+• Android app mein three-line menu ab Open English Medium button ke left hisse mein hai
+• Menu ke andar pehle wali saari cheezein waisi hi hain
+• Upar wali row mein ab Share App sahi fit hoga
