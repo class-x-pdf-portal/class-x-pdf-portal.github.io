@@ -1,6 +1,8 @@
-2026-12-23-new-pdf-live-popup-1
-• Naya PDF upload hote hi khuli hui website, app aur shortcut mein chhota popup dikhega, bina refresh kiye
-• Popup par tap karne se wahi naya PDF khul jayega
+2026-12-23-new-pdf-full-popup-1
+• Naya PDF upload hote hi khuli hui website, app aur shortcut mein wahi PDF full popup mein khul jayega, bina refresh kiye
+• Popup ke upar "New PDF Uploaded" likha aayega
+• Popup mein Share, Download, Full Screen aur Close — sab option rahenge, jaise PDF kholne par hote hain
+• Ek saath kai PDF upload hon to upar kul number likha aayega aur latest PDF khulega, baki list mein milenge
 • Naya PDF list mein bhi bina refresh aa jayega
 • Views ab har baar har phone par live badha dikhega — koi kisi bhi PDF par tap kare to khuli hui har website, app aur shortcut mein ek-ek karke +1 animation ke saath views badhega, kabhi miss nahi hoga
 • 1K se upar wale PDF par bhi +1 animation saaf dikhega — PDF band/back karne par views button ke upar bada +1 aayega, chahe 1.2K se 1.3K na bhi ho

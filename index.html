@@ -90,17 +90,11 @@ section{animation:none}
 .btn:active,.subject:active,.menu:active{transform:scale(.94)}
 .subject.active{animation:none}
 #side{transition:transform .3s ease}
-/* Naya PDF live popup: chhota black-white popup, website/app/shortcut teeno mein */
-#newPdfPopup{position:fixed;left:12px;right:12px;bottom:calc(env(safe-area-inset-bottom,0px) + 14px);z-index:130;max-width:520px;margin:0 auto;background:#000;color:#fff;border:2px solid #000;border-radius:14px;box-shadow:0 14px 36px rgba(0,0,0,.32);display:none;align-items:stretch;overflow:hidden;transform:translateY(18px);opacity:0;transition:transform .28s ease,opacity .28s ease}
-#newPdfPopup.show{display:flex;transform:none;opacity:1}
-#newPdfPopupMain{flex:1;min-width:0;display:flex;align-items:center;gap:11px;padding:12px 6px 12px 13px;background:#000;color:#fff;border:0;text-align:left;cursor:pointer}
-#newPdfPopupIcon{width:38px;height:38px;flex:none;border:2px solid #fff;border-radius:12px;display:flex;align-items:center;justify-content:center;background:#fff;color:#000}
-#newPdfPopupText{flex:1;min-width:0}
-#newPdfPopupTitle{display:block;font-size:14.5px;font-weight:800;line-height:1.25}
-#newPdfPopupName{display:block;font-size:12.5px;line-height:1.35;color:#e8e8e8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
-#newPdfPopupHint{display:block;font-size:11px;line-height:1.3;color:#bbb;margin-top:2px}
-#newPdfPopupClose{width:42px;flex:none;background:#000;color:#fff;border:0;font-size:22px;line-height:1;cursor:pointer}
-@media(prefers-reduced-motion:reduce){#newPdfPopup{transition:none}}
+/* Naya PDF full popup: viewer ke upar kaala "New PDF Uploaded" banner,
+   website/app/shortcut teeno mein. Share/Download/Full Screen/Close
+   viewer ke wahi option rahenge jo normal PDF kholne par aate hain. */
+#viewerNewPdfBanner{display:none;background:#000;color:#fff;text-align:center;padding:9px 12px;font-size:14px;font-weight:800;letter-spacing:.2px;line-height:1.3;flex-shrink:0}
+#viewerNewPdfBanner.show{display:block}
 </style>
 <style>
 .top .btn{height:42px;min-width:108px;display:flex;align-items:center;justify-content:center;box-sizing:border-box}
@@ -289,6 +283,7 @@ html.cx-app-like input,html.cx-app-like textarea,html.cx-app-like select,html.cx
 <button class="btn" id="viewerFullscreen" aria-label="Full Screen" title="Full Screen" onclick="toggleViewerFullscreen()" style="width:42px;height:38px;padding:0;display:flex;align-items:center;justify-content:center;flex:none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5"/></svg></button>
 <button class="btn" id="viewerClose" aria-label="Close PDF" title="Close PDF" style="width:42px;height:38px;padding:0;display:flex;align-items:center;justify-content:center;flex:none" onclick="closeViewer()"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
 </div>
+<div id="viewerNewPdfBanner" role="status" aria-live="polite"></div>
 <button id="viewerExitFullscreen" aria-label="Exit Full Screen" title="Exit Full Screen" onclick="exitViewerFullscreen()" style="display:none;position:fixed;top:10px;right:10px;z-index:130;width:42px;height:42px;padding:0;border:0;border-radius:12px;background:rgba(0,0,0,.75);align-items:center;justify-content:center;cursor:pointer;-webkit-tap-highlight-color:transparent"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3v5H3M16 3v5h5M8 21v-5H3M16 21v-5h5"/></svg></button>
 <div id="viewerPages" style="flex:1;overflow:auto;background:#f2f2f2;padding:0;text-align:center;position:relative;touch-action:none;overscroll-behavior:contain;overflow-anchor:none;-webkit-overflow-scrolling:touch;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none"></div>
 </div>
@@ -331,11 +326,13 @@ document.addEventListener("touchmove",e=>{if(e.touches&&e.touches.length>1&&!inV
 document.addEventListener("dblclick",e=>{if(!inViewer(e))e.preventDefault()},{passive:false});
 document.addEventListener("wheel",e=>{if(e.ctrlKey&&!inViewer(e))e.preventDefault()},{passive:false});})();
 let viewerFullscreen=false,viewerFsNative=false;
-function viewerFsEls(){return{v:document.getElementById("viewer"),card:document.getElementById("viewerCard"),bar:document.getElementById("viewerBar"),xb:document.getElementById("viewerExitFullscreen")}}
+function viewerFsEls(){return{v:document.getElementById("viewer"),card:document.getElementById("viewerCard"),bar:document.getElementById("viewerBar"),banner:document.getElementById("viewerNewPdfBanner"),xb:document.getElementById("viewerExitFullscreen")}}
 function applyViewerFullscreenUI(on){const e=viewerFsEls();if(!e.v||!e.card)return;viewerFullscreen=on;
- if(on){e.v.style.padding="0";e.v.style.background="#000";e.card.style.maxWidth="none";e.card.style.width="100%";e.card.style.height="100dvh";e.card.style.borderRadius="0";if(e.bar)e.bar.style.display="none";if(e.xb)e.xb.style.display="flex"}
- else{e.v.style.padding="";e.v.style.background="rgba(0,0,0,.55)";e.card.style.maxWidth="900px";e.card.style.width="100%";e.card.style.height="";e.card.style.borderRadius="14px";if(e.bar)e.bar.style.display="flex";if(e.xb)e.xb.style.display="none"}
+ if(on){e.v.style.padding="0";e.v.style.background="#000";e.card.style.maxWidth="none";e.card.style.width="100%";e.card.style.height="100dvh";e.card.style.borderRadius="0";if(e.bar)e.bar.style.display="none";if(e.banner)e.banner.style.display="none";if(e.xb)e.xb.style.display="flex"}
+ else{e.v.style.padding="";e.v.style.background="rgba(0,0,0,.55)";e.card.style.maxWidth="900px";e.card.style.width="100%";e.card.style.height="";e.card.style.borderRadius="14px";if(e.bar)e.bar.style.display="flex";if(e.banner)e.banner.style.display="";if(e.xb)e.xb.style.display="none"}
  requestAnimationFrame(()=>layoutViewerZoom())}
+function setViewerNewPdfBanner(text){const b=document.getElementById("viewerNewPdfBanner");if(!b)return;if(text){b.textContent=text;b.classList.add("show")}else{b.textContent="";b.classList.remove("show")}b.style.display=""}
+(function(){const bar=document.getElementById("viewerBar"),b=document.getElementById("viewerNewPdfBanner");if(!bar||!b||!window.MutationObserver)return;new MutationObserver(()=>{b.style.display=bar.style.display==="none"?"none":""}).observe(bar,{attributes:true,attributeFilter:["style"]})})();
 function enterViewerFullscreen(){applyViewerFullscreenUI(true);const e=viewerFsEls();
  try{const r=e.v.requestFullscreen?e.v.requestFullscreen():(e.v.webkitRequestFullscreen?e.v.webkitRequestFullscreen():null);if(r&&r.catch)r.catch(()=>{})}catch(err){}}
 function exitViewerFullscreen(){if(!viewerFullscreen)return;applyViewerFullscreenUI(false);
@@ -347,9 +344,9 @@ document.addEventListener("fullscreenchange",()=>{const e=viewerFsEls();
 if(window.AndroidBridge){const _fb=document.getElementById("viewerFullscreen");if(_fb)_fb.style.display="none"}
 
 try{const _sp=new URLSearchParams(location.search).get("pdf");if(_sp){document.getElementById("viewer").style.display="flex";document.getElementById("viewerName").textContent=_sp.replace(/_/g," ").replace(/\.pdf$/i,"");document.getElementById("viewerPages").innerHTML="<div style='padding:60px 30px;text-align:center'><span style='width:34px;height:34px;border:4px solid #ddd;border-top-color:#000;border-radius:50%;display:inline-block;animation:spin .8s linear infinite'></span><p>Loading PDF...</p></div>";document.body.style.overflow="hidden"}}catch(e){}
-async function openViewer(file,name){
+async function openViewer(file,name,newPdfLabel){
  if(typeof navSaveScroll==="function")navSaveScroll();
- currentViewer={file:file,name:name};setNativePdfZoom(true);
+ currentViewer={file:file,name:name};setViewerNewPdfBanner(newPdfLabel||"");setNativePdfZoom(true);
  if(typeof navPush==="function")navPush();
  const token=++viewerToken;
  const vv=document.getElementById("viewer");vv.classList.remove("closing");vv.style.display="flex";
@@ -393,7 +390,7 @@ let suppressNextSlide=false;
 // PDF close par background mein koi animation nahi hoga: sirf popup
 // chhote animation ke saath band hoga, peeche ke card waise ke waise rahenge.
 function stopBackgroundCardAnim(){try{const sec=document.getElementById("view-"+currentView);if(!sec)return;sec.querySelectorAll(".card").forEach(c=>{c.style.animation="none"});sec.classList.remove("no-card-anim")}catch(e){}}
-function closeViewer(){const st=history.state&&history.state.cxState;if(!window.AndroidBridge&&!window.__cxNavApplying&&st&&st.viewer&&(st.seq||0)>0&&currentViewer){history.back();return}currentViewer=null;exitViewerFullscreen();setNativePdfZoom(false);stopViewerInertia();const t=++viewerToken;const v=document.getElementById("viewer");v.classList.add("closing");
+function closeViewer(){const st=history.state&&history.state.cxState;if(!window.AndroidBridge&&!window.__cxNavApplying&&st&&st.viewer&&(st.seq||0)>0&&currentViewer){history.back();return}currentViewer=null;setViewerNewPdfBanner("");exitViewerFullscreen();setNativePdfZoom(false);stopViewerInertia();const t=++viewerToken;const v=document.getElementById("viewer");v.classList.add("closing");
  setTimeout(()=>{if(t!==viewerToken)return;v.style.display="none";v.classList.remove("closing");document.getElementById("viewerPages").innerHTML="";viewerZoom=1;document.body.style.overflow="";stopBackgroundCardAnim();if(typeof playQueuedViewAnims==="function")playQueuedViewAnims();if(typeof maybeShowNewPdfPopup==="function")maybeShowNewPdfPopup();if(window.__cxCheckSiteUpdate)window.__cxCheckSiteUpdate()},260)}
 let pickerTarget=null;
 function openPicker(target,title,options){if(typeof navSaveScroll==="function")navSaveScroll();pickerState={target:target,title:title,options:[...options]};if(typeof navPush==="function")navPush();pickerTarget=target;document.getElementById("pickerTitle").textContent=title;
@@ -401,7 +398,7 @@ function openPicker(target,title,options){if(typeof navSaveScroll==="function")n
  document.getElementById("pickerOptions").innerHTML=options.map(o=>`<button onclick="pickOption('${o}')" style="display:block;width:100%;text-align:left;padding:14px;margin-bottom:8px;border:1px solid ${o===cur?"#000":"#ddd"};border-radius:18px;background:${o===cur?"#000":"#fff"};color:${o===cur?"#fff":"#111"};font-size:16px;cursor:pointer">${o}</button>`).join("");
  const pp=document.getElementById("picker");pp.classList.remove("closing");pp.style.display="flex"}
 function pickOption(v){const t=document.getElementById(pickerTarget);t.dataset.manual="1";t.value=v;document.getElementById(pickerTarget+"Btn").textContent=v;closePicker();const m=pickerTarget.match(/^(?:subj|type|med)-(p\d+)$/);if(m&&typeof refreshUploadName==="function")refreshUploadName(m[1])}
-function closePicker(){const st=history.state&&history.state.cxState;if(!window.AndroidBridge&&!window.__cxNavApplying&&st&&st.picker&&(st.seq||0)>0&&pickerState){history.back();return}pickerState=null;const t=++pickerToken;const p=document.getElementById("picker");p.classList.add("closing");setTimeout(()=>{if(t!==pickerToken)return;p.style.display="none";p.classList.remove("closing")},220)}
+function closePicker(){const st=history.state&&history.state.cxState;if(!window.AndroidBridge&&!window.__cxNavApplying&&st&&st.picker&&(st.seq||0)>0&&pickerState){history.back();return}pickerState=null;const t=++pickerToken;const p=document.getElementById("picker");p.classList.add("closing");setTimeout(()=>{if(t!==pickerToken)return;p.style.display="none";p.classList.remove("closing");if(typeof maybeShowNewPdfPopup==="function")maybeShowNewPdfPopup()},220)}
 </script>
 </main>
 <script>
@@ -797,10 +794,14 @@ window.addEventListener("focus",()=>{pollPdfViewCounts();connectLiveViews()});
 window.addEventListener("pageshow",()=>{pollPdfViewCounts();connectLiveViews();processViewAnims()});
 window.addEventListener("online",()=>{pollPdfViewCounts();connectLiveViews();flushPendingViewSends()});
 
-/* ===== NAYA PDF LIVE POPUP (Bhai, 2026-12-23) =====
+/* ===== NAYA PDF FULL POPUP (Bhai, 2026-12-23) =====
    Naya PDF upload hote hi khuli hui har website, app aur shortcut mein
-   chhota popup dikhega, bina refresh kiye. Popup par tap karne se wahi
-   naya PDF khulega. Naya PDF list mein bhi bina refresh aa jayega.
+   wahi PDF full popup mein khul jayega, bina refresh kiye. Popup ke
+   upar "New PDF Uploaded" likha aayega aur Share, Download, Full
+   Screen, Close — sab option rahenge, jaise normal PDF kholne par
+   aate hain. Ek saath kai PDF upload hon to upar kul number likha
+   aayega (jaise "3 New PDFs Uploaded") aur latest PDF khulega, baki
+   list mein milenge. Naya PDF list mein bhi bina refresh aa jayega.
    Live khabar Supabase Realtime broadcast (classx-new-pdf) se aati hai;
    saath mein har 4 second mein sirf nayi PDF rows ka halka check bhi hai,
    taaki Muse/script se upload ho ya live connection kabhi toote to bhi
@@ -809,9 +810,11 @@ window.addEventListener("online",()=>{pollPdfViewCounts();connectLiveViews();flu
    nahi dikhega. Purane PDF, hidden PDF aur -vN replacement (jaise
    watermark badalna) par popup nahi aayega. Apne phone se upload karne
    par apne phone par popup nahi aayega, doosre khule phone par aayega.
-   PDF khula ho to popup queue mein rahega aur back/close par dikhega. */
+   PDF ya picker khula ho, ya page chhupa ho, to popup queue mein
+   rahega aur back/close ya page wapas khulne par dikhega. Auto popup
+   user ka tap nahi hai, isliye isse views count nahi badhega. */
 let newPdfLastId=null,newPdfBaselineReady=false,newPdfPollBusy=false,newPdfPollAgain=false;
-let newPdfQueue=[],newPdfShowing=null,newPdfPopupTimer=0,newPdfCollectTimer=0;
+let newPdfQueue=[],newPdfCollectTimer=0;
 const newPdfSeenIds=new Set(),newPdfOwnKeys=new Map();
 function newPdfIsBot(){try{return /bot|crawl|spider|headless|python|curl|wget/i.test(navigator.userAgent)||!!navigator.webdriver}catch(e){return false}}
 function newPdfBaseName(name){return String(name||"").replace(/-v\d+(\.pdf)$/i,"$1")}
@@ -852,52 +855,22 @@ function normalizeLivePdfRow(x){
  applyCleanName(p);
  return p;
 }
-function ensureNewPdfPopup(){
- let el=document.getElementById("newPdfPopup");
- if(el)return el;
- el=document.createElement("div");
- el.id="newPdfPopup";el.setAttribute("role","status");el.setAttribute("aria-live","polite");
- el.innerHTML='<button type="button" id="newPdfPopupMain" aria-label="Open new PDF">'
-  +'<span id="newPdfPopupIcon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M12 18v-6"/><path d="M9 15l3 3 3-3"/></svg></span>'
-  +'<span id="newPdfPopupText"><span id="newPdfPopupTitle">New PDF uploaded</span>'
-  +'<span id="newPdfPopupName"></span><span id="newPdfPopupHint">Tap to open</span></span></button>'
-  +'<button type="button" id="newPdfPopupClose" aria-label="Close">&times;</button>';
- document.body.appendChild(el);
- document.getElementById("newPdfPopupMain").onclick=()=>{
-  const batch=newPdfShowing;hideNewPdfPopup();
-  if(batch&&batch.length){const p=batch[batch.length-1];openViewer(p.file,p.name);countPdfView(p.name)}
- };
- document.getElementById("newPdfPopupClose").onclick=e=>{e.stopPropagation();hideNewPdfPopup()};
- return el;
-}
-function hideNewPdfPopup(){
- clearTimeout(newPdfPopupTimer);newPdfPopupTimer=0;newPdfShowing=null;
- const el=document.getElementById("newPdfPopup");
- if(el)el.classList.remove("show");
- setTimeout(maybeShowNewPdfPopup,320);
-}
 function queueNewPdfPopup(p){
  if(!p||newPdfQueue.some(x=>x.id===p.id))return;
  newPdfQueue.push(p);
  clearTimeout(newPdfCollectTimer);
- /* Ek saath kai PDF upload hon to ek hi popup mein gin kar dikhao,
-    har PDF ke liye alag popup baar-baar nahi aayega. */
+ /* Ek saath kai PDF upload hon to ek hi full popup aayega, upar kul
+    number likha hoga aur latest PDF khulega; har PDF ke liye alag
+    popup baar-baar nahi aayega. */
  newPdfCollectTimer=setTimeout(maybeShowNewPdfPopup,900);
 }
 function maybeShowNewPdfPopup(){
- if(newPdfShowing||!newPdfQueue.length)return;
+ if(!newPdfQueue.length)return;
  if(document.hidden||currentViewer||(typeof pickerState!=="undefined"&&pickerState))return;
  const batch=newPdfQueue.splice(0,newPdfQueue.length);
- newPdfShowing=batch;
- const el=ensureNewPdfPopup();
  const latest=batch[batch.length-1];
- document.getElementById("newPdfPopupTitle").textContent=batch.length>1?(batch.length+" new PDFs uploaded"):"New PDF uploaded";
- document.getElementById("newPdfPopupName").textContent=newPdfDisplayName(latest.name);
- document.getElementById("newPdfPopupHint").textContent=batch.length>1?("Tap to open latest PDF"):"Tap to open";
- el.classList.remove("show");
- requestAnimationFrame(()=>requestAnimationFrame(()=>el.classList.add("show")));
- clearTimeout(newPdfPopupTimer);
- newPdfPopupTimer=setTimeout(hideNewPdfPopup,9000);
+ const label=batch.length>1?(batch.length+" New PDFs Uploaded"):"New PDF Uploaded";
+ openViewer(latest.file,latest.name,label);
 }
 function processLivePdfRows(rows){
  if(!Array.isArray(rows)||!rows.length)return;
@@ -971,10 +944,10 @@ async function pollNewPdfs(){
 setInterval(pollNewPdfs,4000);
 setTimeout(()=>{if(!newPdfBaselineReady){newPdfBaselineReady=true;pollNewPdfs()}},20000);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden){pollNewPdfs();maybeShowNewPdfPopup()}});
-window.addEventListener("focus",pollNewPdfs);
+window.addEventListener("focus",()=>{pollNewPdfs();maybeShowNewPdfPopup()});
 window.addEventListener("pageshow",()=>{pollNewPdfs();maybeShowNewPdfPopup()});
 window.addEventListener("online",pollNewPdfs);
-/* ===== NAYA PDF LIVE POPUP END ===== */
+/* ===== NAYA PDF FULL POPUP END ===== */
 
 function card(p){const inApp=!!window.AndroidBridge;
  return `<div class="card${inApp?"":" compact"}" onclick="cardOpen(this)" data-file="${esc(p.file)}" data-name="${esc(p.name)}"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><span style="background:#eee;font-size:8px;white-space:nowrap;letter-spacing:1px;padding:4px 7px;border-radius:5px">${esc(p.subject.toUpperCase())}</span><span aria-label="PDF" title="PDF" style="display:inline-flex;flex:none;line-height:0"><img src="data:image/png;base64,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" alt="PDF" width="18" height="22" style="display:block;width:18px;height:22px;object-fit:contain"></span></div>${(!isProgramme(p)&&isPdfType(p,"pyq")&&/HSLC[ _]20\d\d[ _]PYQ|HSLC[ _]2026[ _]Set[ _]A[ _]PYQ|Pre[ _]Final[ _]Exam[ _]20\d\d[ _]PYQ|Assamese-MIL|Assamese MIL PYQ/i.test(p.name+" "+(p.file||"")))?'<div style="margin-bottom:8px;display:flex;gap:6px;flex-wrap:nowrap;align-items:center;width:100%"><span style="flex:1;text-align:center;background:#000;color:#fff;font-size:8px;font-weight:700;letter-spacing:.5px;padding:4px 7px;border-radius:99px;white-space:nowrap">PYQ</span><span style="background:#5a3c14;color:#fff;font-size:8px;font-weight:700;letter-spacing:.5px;padding:4px 7px;border-radius:99px;white-space:nowrap;flex:1;text-align:center">ONLY QUESTION</span></div>':(!isProgramme(p)&&isPdfType(p,"pyq"))?'<div style="margin-bottom:8px;display:flex;gap:6px;flex-wrap:nowrap;align-items:center;width:100%"><span style="flex:1;text-align:center;background:#000;color:#fff;font-size:8px;font-weight:700;letter-spacing:.5px;padding:4px 7px;border-radius:99px;white-space:nowrap">PYQ</span><span style="background:#008c00;color:#fff;font-size:8px;font-weight:700;letter-spacing:.5px;padding:4px 7px;border-radius:99px;white-space:nowrap;flex:1;text-align:center">WITH ANSWER</span></div>':''}<h4>${esc(p.name.replace(/-v\d+(\.pdf)$/i,"$1").replace(/\.pdf$/i,"").replace(/_/g," "))}</h4>${inApp?`<p>${p.pages||""} ${p.size||""}</p>`:""}<div class="actions"><button type="button" class="btn view-btn" onclick="event.stopPropagation()" style="background:#fff;color:#000;border:2px solid #000;flex-direction:column;gap:1px;line-height:1" aria-label="PDF views" title="Views"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex:none;display:block"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg><span class="view-count" data-view-count="${esc(pdfViewKey(p.name))}" style="display:block;font-size:9.5px;font-weight:700;line-height:1;letter-spacing:-.2px">${fmtViewCount(pdfViewCounts[pdfViewKey(p.name)]||0,pdfViewKey(p.name))}</span></button><button class="btn" onclick="event.stopPropagation();downloadPdf(this.dataset.file,this.dataset.name,this)" data-file="${esc(p.file)}" data-name="${esc(p.name)}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12M6 11l6 6 6-6M4 21h16"/></svg></button><button class="btn" style="background:#fff;color:#000;border:2px solid #000;" onclick="event.stopPropagation();sharePdf(this.dataset.file,this.dataset.name)" data-file="${esc(p.file)}" data-name="${esc(p.name)}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.5 10.5l7-4M8.5 13.5l7 4"/></svg></button></div></div>`;
@@ -1651,7 +1624,7 @@ loadAdminRows();
 // In the app a small update shows a centre popup with the list and only a
 // Refresh button (no Cancel/Later); tapping it refreshes the whole app.
 // The big native APK update popup (Update/Later) stays separate in the app.
-const SITE_VERSION="2026-12-23-new-pdf-live-popup-1";
+const SITE_VERSION="2026-12-23-new-pdf-full-popup-1";
 let siteUpdatePending=null,siteUpdateChecking=false,siteUpdateShownFor="";
 function siteUpdateBusy(){return !!currentViewer||(typeof pendingFiles!=="undefined"&&Object.keys(pendingFiles).length>0)}
 function refreshSiteNow(target){
