@@ -1,4 +1,4 @@
-2026-12-23-pdf-close-share-swap-1
-• PDF khulne par Share button sabse left mein hai, jahan pehle Close tha
-• Close button sabse right mein hai, jahan pehle Download tha
-• Download button Share ki purani jagah par hai
+2026-12-23-watermark-class-x-portal-1
+• PDF ke neeche watermark badal gaya, Downloaded from hat gaya
+• Sirf CLASS X PORTAL bada aur centre mein hai
+• Neeche website link pehle jaise size mein centre mein hai
