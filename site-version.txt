@@ -1,2 +1,2 @@
-2026-12-22-no-copy-app-1
-• Shortcut aur app mein text dabakar rakhne par copy wala option nahi aayega
+2026-12-23-pdf-close-rise-1
+• PDF close karne par page side se slide nahi hoga, card neeche se upar ek-ek karke aayenge
