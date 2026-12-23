@@ -137,6 +137,16 @@ html,body{max-width:100%;overflow-x:hidden}
 #appMenuBtn,#pyqSubjects button,#essaySubjects button,#mcqSubjects button{border-radius:14px!important}
 </style>
 <style>
+/* Har button tap par saaf dabne ka feel: chhota hoga + halka gehra dikhega.
+   iPhone Safari mein sirf :active bharosemand nahi, isliye neeche wala
+   script tap par .cx-pressed class bhi lagata hai. */
+button,a.btn,.subject,.chip,aside a,footer a,.drop,[role="button"]{-webkit-tap-highlight-color:transparent;transition:transform .12s ease,filter .12s ease,opacity .12s ease,background .2s ease,color .2s ease,box-shadow .12s ease}
+button:not(:disabled):active,a.btn:active,.subject:active,.chip:active,aside a:active,footer a:active,.drop:active,[role="button"]:active,
+button:not(:disabled).cx-pressed,a.btn.cx-pressed,.subject.cx-pressed,.chip.cx-pressed,aside a.cx-pressed,footer a.cx-pressed,.drop.cx-pressed,[role="button"].cx-pressed{transform:scale(.93)!important;filter:brightness(.78)!important;opacity:.88!important;box-shadow:inset 0 2px 8px rgba(0,0,0,.28)!important}
+#backBtn.cx-pressed{transition:transform .12s ease,filter .12s ease,opacity .12s ease!important}
+@media (prefers-reduced-motion:reduce){button,a.btn,.subject,.chip,aside a,footer a,.drop,[role="button"]{transition:none}}
+</style>
+<style>
 /* Shortcut/app mein long-press text copy band; likhne wale box mein copy/paste chalega */
 html.cx-app-like body,html.cx-app-like body *:not(input):not(textarea):not(select):not([contenteditable="true"]){-webkit-user-select:none!important;user-select:none!important;-webkit-touch-callout:none!important}
 html.cx-app-like input,html.cx-app-like textarea,html.cx-app-like select,html.cx-app-like [contenteditable="true"]{-webkit-user-select:text!important;user-select:text!important;-webkit-touch-callout:default!important}
@@ -1031,7 +1041,7 @@ loadAdminRows();
 // In the app a small update shows a centre popup with the list and only a
 // Refresh button (no Cancel/Later); tapping it refreshes the whole app.
 // The big native APK update popup (Update/Later) stays separate in the app.
-const SITE_VERSION="2026-12-23-pdf-close-rise-1";
+const SITE_VERSION="2026-12-23-button-tap-feel-1";
 let siteUpdatePending=null,siteUpdateChecking=false,siteUpdateShownFor="";
 function siteUpdateBusy(){return !!currentViewer||(typeof pendingFiles!=="undefined"&&Object.keys(pendingFiles).length>0)}
 function refreshSiteNow(target){
@@ -1108,6 +1118,35 @@ render();
  }
  ensureAppButtons();
  setInterval(ensureAppButtons,400);
+})();
+</script><script>
+/* Button tap feel: dabate hi effect, chhota tap bhi kam se kam 190ms dikhe
+   taaki aankh ko saaf pata chale ki button daba hai. Koi click roka nahi jata. */
+(function(){
+ var SEL='button,a.btn,.subject,.chip,aside a,footer a,.drop,[role="button"]';
+ var timers=new WeakMap(),starts=new WeakMap(),active=new Set();
+ function target(e){var t=e.target&&e.target.closest?e.target.closest(SEL):null;
+  if(!t||t.disabled||t.getAttribute('aria-disabled')==='true')return null;return t}
+ function press(e){var t=target(e);if(!t)return;
+  var old=timers.get(t);if(old){clearTimeout(old);timers.delete(t)}
+  starts.set(t,Date.now());active.add(t);t.classList.add('cx-pressed')}
+ function release(e){var t=target(e);
+  /* Ungli button ke bahar uth jaye to bhi daba hua button chhoot jaye */
+  var list=t?[t]:Array.from(active);if(!list.length)return;
+  list.forEach(function(el){
+   var wait=Math.max(0,190-(Date.now()-(starts.get(el)||0)));
+   var old=timers.get(el);if(old)clearTimeout(old);
+   timers.set(el,setTimeout(function(){el.classList.remove('cx-pressed');active.delete(el);timers.delete(el)},wait))})}
+ document.addEventListener('pointerdown',press,{passive:true});
+ document.addEventListener('pointerup',release,{passive:true});
+ document.addEventListener('pointercancel',release,{passive:true});
+ document.addEventListener('pointerleave',release,{passive:true});
+ /* Purane browser / keyboard ke liye bhi wahi feel */
+ document.addEventListener('touchstart',press,{passive:true});
+ document.addEventListener('touchend',release,{passive:true});
+ document.addEventListener('touchcancel',release,{passive:true});
+ document.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' ')press(e)});
+ document.addEventListener('keyup',release);
 })();
 </script></body>
 </html>

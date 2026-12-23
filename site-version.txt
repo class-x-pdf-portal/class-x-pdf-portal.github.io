@@ -1,2 +1,3 @@
-2026-12-23-pdf-close-rise-1
+2026-12-23-button-tap-feel-1
+• Kisi bhi button par tap karne se dabne ka saaf feel dikhega
 • PDF close karne par page side se slide nahi hoga, card neeche se upar ek-ek karke aayenge
