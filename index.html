@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="cx-first-open">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
@@ -84,7 +84,7 @@ h2{font-size:22px;margin-bottom:5px}.sub{color:#555;margin-bottom:14px;font-size
 #viewer{animation:fadeBg .25s ease both;padding:calc(env(safe-area-inset-top,0px) + 12px) 8px calc(env(safe-area-inset-bottom,0px) + 12px)}#viewerCard{height:100%}
 #viewer>div{animation:viewerPop .35s cubic-bezier(.2,.9,.3,1.2) both}
 section{animation:fadeUp .35s ease both}
-.no-card-anim .card{animation:none!important}.card{animation:fadeUp .4s ease both;transition:transform .2s ease,box-shadow .2s ease}
+.no-card-anim .card{animation:none!important}html.cx-first-open section,html.cx-first-open .card,html.cx-first-open .grid{animation:none!important}.card{animation:fadeUp .4s ease both;transition:transform .2s ease,box-shadow .2s ease}
 .card:hover{transform:translateY(-3px);box-shadow:0 8px 22px rgba(0,0,0,.12)}
 .btn,.subject,.menu{transition:transform .15s ease,background .2s ease,color .2s ease}
 .btn:active,.subject:active,.menu:active{transform:scale(.94)}
@@ -390,6 +390,17 @@ const HIDE_DUP2=["Assamese_Ch_1_Bargeet_MCQ.pdf","Assamese_Ch_2_Zikir_MCQ.pdf","
 let pdfs=[],filter="All",engMode=false,pdfsLoaded=false,pdfLoadFailed=false;
 const PDF_LOADING_HTML='<div class="pdf-loading" role="status" aria-live="polite"><span class="spinner"></span><span>Loading PDFs...</span></div>';
 function pdfEmptyHTML(emptyMsg){if(!pdfsLoaded)return PDF_LOADING_HTML;if(pdfLoadFailed&&!pdfs.length)return "<p style=\"font-size:13.5px;color:#555\">PDFs could not load. Please refresh.</p>";return emptyMsg}
+// Pehli baar open (website/app/shortcut) par PDF card ka alag animation
+// nahi hoga. Load ke time render kai baar hota hai (cache, phir asli list,
+// phir admin rows) aur har baar card fadeUp dobara chal kar 3-4 baar
+// upar-neeche glitch karta tha. Isliye cx-first-open class load ke dauran
+// section/card/grid animation band rakhti hai. Pehle tap (PDF load ke baad)
+// ya page badlav (show) par class hat ti hai; hatane se pehle maujooda
+// card/section par inline animation:none lagta hai taaki class hat-te hi
+// fadeUp dobara na chal jaye. Uske baad slide/subject animation pehle jaisa.
+function endFirstOpen(){const h=document.documentElement;if(!h.classList.contains("cx-first-open"))return;document.querySelectorAll("section,.card,.grid").forEach(el=>{el.style.animation="none"});h.classList.remove("cx-first-open")}
+document.addEventListener("pointerdown",()=>{if(pdfsLoaded)endFirstOpen()},true);
+document.addEventListener("keydown",()=>{if(pdfsLoaded)endFirstOpen()},true);
 function isEng(p){return /english|eng[_ ]?medium/i.test(p.name)}
 function isAdvanced(p){return /advanced/i.test(p.name)||p.subject==="Eng Advanced Math"}
 function isProgramme(p){return /programme|routine|time[ _-]?table/i.test((p.name||"")+" "+(p.file||""))}
@@ -416,7 +427,7 @@ if(shared){const _sb=shared.replace(/-v\d+(\.pdf)$/i,"$1");const p=pdfs.find(x=>
 let currentView="home";
 function menuOrBack(){if(currentView!=="home"){show("home")}else{toggleMenu()}}
 function toggleMenu(){document.getElementById("side").classList.toggle("open");document.getElementById("backdrop").classList.toggle("show")}
-function show(v,el,dir){const sameView=currentView===v;navSaveScroll();currentView=v;document.getElementById("backBtn").style.display=v==="home"?"none":"flex";var _sw=document.getElementById("shareWebsiteBtn");if(_sw)_sw.style.display=(v==="home"&&!window.isAppLike())?"flex":"none";var _jg=document.getElementById("joinGroupBtn");if(_jg)_jg.style.display=(v==="home"&&window.isAppLike())?"flex":"none";var _da=document.getElementById("downloadAppBtn");if(_da)_da.style.display=(v==="home"&&!window.AndroidBridge)?"flex":"none";var _sr=document.getElementById("searchRow");if(_sr)_sr.classList.remove("open");
+function show(v,el,dir){if(!window.__cxNavApplying)endFirstOpen();const sameView=currentView===v;navSaveScroll();currentView=v;document.getElementById("backBtn").style.display=v==="home"?"none":"flex";var _sw=document.getElementById("shareWebsiteBtn");if(_sw)_sw.style.display=(v==="home"&&!window.isAppLike())?"flex":"none";var _jg=document.getElementById("joinGroupBtn");if(_jg)_jg.style.display=(v==="home"&&window.isAppLike())?"flex":"none";var _da=document.getElementById("downloadAppBtn");if(_da)_da.style.display=(v==="home"&&!window.AndroidBridge)?"flex":"none";var _sr=document.getElementById("searchRow");if(_sr)_sr.classList.remove("open");
  ["home","all","pyq","essay","mcq","upload","ai","terms","privacy","disclaimer","copyright","contact","about","cookie","admin"].forEach(x=>document.getElementById("view-"+x).style.display=x===v?"block":"none");
  document.querySelectorAll("aside a").forEach(a=>a.classList.remove("active"));
  if(el)el.classList.add("active");
@@ -1042,7 +1053,7 @@ loadAdminRows();
 // In the app a small update shows a centre popup with the list and only a
 // Refresh button (no Cancel/Later); tapping it refreshes the whole app.
 // The big native APK update popup (Update/Later) stays separate in the app.
-const SITE_VERSION="2026-12-23-slide-no-card-rise-1";
+const SITE_VERSION="2026-12-23-first-open-no-anim-1";
 let siteUpdatePending=null,siteUpdateChecking=false,siteUpdateShownFor="";
 function siteUpdateBusy(){return !!currentViewer||(typeof pendingFiles!=="undefined"&&Object.keys(pendingFiles).length>0)}
 function refreshSiteNow(target){
