@@ -1,5 +1,5 @@
-2026-12-23-views-live-1
-• Views ab live badhega — koi PDF tap kare to dusre phone par bina refresh kiye views badha dikhega
+2026-12-23-views-live-animation-1
+• Views ab animation ke saath live badhega — koi PDF tap kare to khuli hui har website, app aur shortcut mein us PDF ke views button par +1 animation ke saath count badha dikhega, bina refresh kiye
 • Har PDF ka views count 100 se 500 ke beech random number se shuru hoga, jaise 152, 287, 431, 486
 • Home ke sabse upar wale 3 PDF ka views 1K ke paar dikhega
 • PDF jitni baar khulega, har baar views count badhega — ek hi aadmi baar-baar khole to bhi
