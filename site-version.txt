@@ -1,4 +1,6 @@
-2026-12-23-views-style-final-1
+2026-12-23-views-100plus-1
+• Har PDF ka views count 100+ se shuru hoga
+• PDF jitni baar khulega, har baar views count badhega — ek hi aadmi baar-baar khole to bhi
 • PDF card par views mein upar chhoti aankh aur neeche count dikhega
 • Views button par tap karne se kuch nahi khulega, card par kahin aur tap karne se PDF khulega
 • Website, shortcut aur app teeno se views count honge

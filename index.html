@@ -533,25 +533,29 @@ async function sharePdf(url,name){
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 
 // PDF view count (Bhai, 2026-12-23): card par views button ke alawa
-// kahin bhi tap karne se PDF khulega aur 1 view gina jayega; views
-// button par upar chhoti aankh aur neeche count dikhega, us par tap
-// karne se kuch nahi khulega
-// (0, 999, 1.2K, 12K, 1.2M style mein). Har view Supabase mein ek
+// kahin bhi tap karne se PDF khulega aur har tap par 1 view gina
+// jayega — ek hi aadmi 100 ya 1000 baar khole to bhi har baar
+// gina jayega, koi rok/dedupe nahi. Views button par upar chhoti
+// aankh aur neeche count dikhega, us par tap karne se kuch nahi
+// khulega. Har PDF ka count 100+ se shuru hoga (pehle se 100 base,
+// phir har click par 101, 102... 1.2K, 12K, 1.2M style mein).
+// Har view Supabase mein ek
 // type="visit", subject="PdfViews" row hai, isliye woh PDF list mein
 // nahi aata aur new-PDF notification bhi nahi bhejta. Download/Share
 // tap par view nahi ginta. Shared link se PDF khulne par bhi 1 view.
 let pdfViewCounts={};
 try{pdfViewCounts=JSON.parse(localStorage.getItem("cxPdfViewCounts")||"{}")||{}}catch(e){pdfViewCounts={}}
 function pdfViewKey(name){return String(name||"").replace(/-v\d+(\.pdf)$/i,"$1").replace(/\.pdf$/i,"").replace(/[_-]+/g," ").replace(/\s+/g," ").trim().toLowerCase()}
-function fmtViewCount(n){n=+n||0;if(n<1000)return String(n);const u=n<1000000?["K",1000]:["M",1000000];const v=n/u[1];let t=v<10?v.toFixed(1):String(Math.round(v));if(t.endsWith(".0"))t=t.slice(0,-2);return t+u[0]}
+const VIEW_BASE=100;
+function fmtViewCount(n){n=+n||0;if(n<=0)return VIEW_BASE+"+";n+=VIEW_BASE;if(n<1000)return String(n);const u=n<1000000?["K",1000]:["M",1000000];const v=n/u[1];let t=v<10?v.toFixed(1):String(Math.round(v));if(t.endsWith(".0"))t=t.slice(0,-2);return t+u[0]}
 function paintViewCounts(){document.querySelectorAll("[data-view-count]").forEach(el=>{el.textContent=fmtViewCount(pdfViewCounts[el.getAttribute("data-view-count")]||0)})}
 let lastViewCountAt={};
 function countPdfView(name){
  const key=pdfViewKey(name);if(!key)return;
- const now=Date.now();if(now-(lastViewCountAt[key]||0)<2000)return;lastViewCountAt[key]=now;
+ if(/bot|crawl|spider|headless|python|curl|wget/i.test(navigator.userAgent)||navigator.webdriver)return;
+ lastViewCountAt[key]=Date.now();
  pdfViewCounts[key]=(pdfViewCounts[key]||0)+1;paintViewCounts();
  try{localStorage.setItem("cxPdfViewCounts",JSON.stringify(pdfViewCounts))}catch(e){}
- if(/bot|crawl|spider|headless|python|curl|wget/i.test(navigator.userAgent)||navigator.webdriver)return;
  try{fetch(SB_URL+"/rest/v1/pdfs",{method:"POST",headers:{apikey:SB_KEY,Authorization:"Bearer "+SB_KEY,"Content-Type":"application/json"},body:JSON.stringify({name:key,subject:"PdfViews",type:"visit",size:"",file_url:""}),keepalive:true}).catch(()=>{})}catch(e){}
 }
 function cardOpen(el){countPdfView(el.dataset.name);openViewer(el.dataset.file,el.dataset.name)}
@@ -1242,7 +1246,7 @@ loadAdminRows();
 // In the app a small update shows a centre popup with the list and only a
 // Refresh button (no Cancel/Later); tapping it refreshes the whole app.
 // The big native APK update popup (Update/Later) stays separate in the app.
-const SITE_VERSION="2026-12-23-views-style-final-1";
+const SITE_VERSION="2026-12-23-views-100plus-1";
 let siteUpdatePending=null,siteUpdateChecking=false,siteUpdateShownFor="";
 function siteUpdateBusy(){return !!currentViewer||(typeof pendingFiles!=="undefined"&&Object.keys(pendingFiles).length>0)}
 function refreshSiteNow(target){
