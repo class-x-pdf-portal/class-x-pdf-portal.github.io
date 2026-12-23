@@ -1,4 +1,3 @@
-2026-12-23-all-glitch-fix-1
-• Pehli baar khulne par PDF card baar-baar upar-neeche nahi hoga
-• Page slide ke baad aur PDF band karne par peeche koi extra animation nahi hoga
-• Same page dobara khulne par slide aur scroll glitch band
+2026-12-23-pyq-slide-no-rise-1
+• PYQ/Essay/MCQ slide ke baad PDF card upar nahi aayega
+• Sirf page daayen-baayen slide hoga, card par koi animation nahi
