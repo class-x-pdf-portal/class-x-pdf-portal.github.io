@@ -1,4 +1,7 @@
-2026-12-23-views-live-har-baar-1
+2026-12-23-new-pdf-live-popup-1
+• Naya PDF upload hote hi khuli hui website, app aur shortcut mein chhota popup dikhega, bina refresh kiye
+• Popup par tap karne se wahi naya PDF khul jayega
+• Naya PDF list mein bhi bina refresh aa jayega
 • Views ab har baar har phone par live badha dikhega — koi kisi bhi PDF par tap kare to khuli hui har website, app aur shortcut mein ek-ek karke +1 animation ke saath views badhega, kabhi miss nahi hoga
 • 1K se upar wale PDF par bhi +1 animation saaf dikhega — PDF band/back karne par views button ke upar bada +1 aayega, chahe 1.2K se 1.3K na bhi ho
 • Har PDF ka views count 100 se 500 ke beech random number se shuru hoga, jaise 152, 287, 431, 486
