@@ -1,3 +1,4 @@
-2026-12-23-website-refresh-web-1
-• Website ke neeche Refresh Web aur Download All button app jaise ek line mein hain
-• App aur shortcut mein Refresh App pehle jaisa hi hai
+2026-12-23-pdf-close-share-swap-1
+• PDF khulne par Share button sabse left mein hai, jahan pehle Close tha
+• Close button sabse right mein hai, jahan pehle Download tha
+• Download button Share ki purani jagah par hai

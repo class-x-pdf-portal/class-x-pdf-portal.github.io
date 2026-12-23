@@ -271,11 +271,11 @@ html.cx-app-like input,html.cx-app-like textarea,html.cx-app-like select,html.cx
 <div id="viewer" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:100;align-items:center;justify-content:center" onclick="if(event.target===this)closeViewer()">
 <div id="viewerCard" style="background:#fff;border-radius:14px;width:100%;max-width:900px;display:flex;flex-direction:column;overflow:hidden">
 <div id="viewerBar" style="display:flex;gap:8px;align-items:center;padding:10px;flex-shrink:0;border-bottom:1px solid #e5e5e5">
-<button class="btn" style="width:42px;height:38px;padding:0;display:flex;align-items:center;justify-content:center" onclick="closeViewer()"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
-<b id="viewerName" style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"></b>
 <button class="btn" id="viewerShare" aria-label="Share PDF" title="Share PDF" style="width:42px;height:38px;padding:0;display:flex;align-items:center;justify-content:center;flex:none;background:#fff;color:#000;border:2px solid #000"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.5 10.5l7-4M8.5 13.5l7 4"/></svg></button>
-<button class="btn" id="viewerFullscreen" aria-label="Full Screen" title="Full Screen" onclick="toggleViewerFullscreen()" style="width:42px;height:38px;padding:0;display:flex;align-items:center;justify-content:center;flex:none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5"/></svg></button>
+<b id="viewerName" style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"></b>
 <button class="btn" id="viewerDownload" aria-label="Download PDF" title="Download PDF" style="width:42px;height:38px;padding:0;display:flex;align-items:center;justify-content:center;flex:none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12M6 11l6 6 6-6M4 21h16"/></svg></button>
+<button class="btn" id="viewerFullscreen" aria-label="Full Screen" title="Full Screen" onclick="toggleViewerFullscreen()" style="width:42px;height:38px;padding:0;display:flex;align-items:center;justify-content:center;flex:none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5"/></svg></button>
+<button class="btn" id="viewerClose" aria-label="Close PDF" title="Close PDF" style="width:42px;height:38px;padding:0;display:flex;align-items:center;justify-content:center;flex:none" onclick="closeViewer()"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
 </div>
 <button id="viewerExitFullscreen" aria-label="Exit Full Screen" title="Exit Full Screen" onclick="exitViewerFullscreen()" style="display:none;position:fixed;top:10px;right:10px;z-index:130;width:42px;height:42px;padding:0;border:0;border-radius:12px;background:rgba(0,0,0,.75);align-items:center;justify-content:center;cursor:pointer;-webkit-tap-highlight-color:transparent"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3v5H3M16 3v5h5M8 21v-5H3M16 21v-5h5"/></svg></button>
 <div id="viewerPages" style="flex:1;overflow:auto;background:#f2f2f2;padding:0;text-align:center;position:relative;touch-action:none;overscroll-behavior:contain;overflow-anchor:none;-webkit-overflow-scrolling:touch;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none"></div>
@@ -1195,7 +1195,7 @@ loadAdminRows();
 // In the app a small update shows a centre popup with the list and only a
 // Refresh button (no Cancel/Later); tapping it refreshes the whole app.
 // The big native APK update popup (Update/Later) stays separate in the app.
-const SITE_VERSION="2026-12-23-website-refresh-web-1";
+const SITE_VERSION="2026-12-23-pdf-close-share-swap-1";
 let siteUpdatePending=null,siteUpdateChecking=false,siteUpdateShownFor="";
 function siteUpdateBusy(){return !!currentViewer||(typeof pendingFiles!=="undefined"&&Object.keys(pendingFiles).length>0)}
 function refreshSiteNow(target){
